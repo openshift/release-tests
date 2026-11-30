@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.61
 created_at: '2026-11-25T17:00:13Z'
-updated_at: '2026-11-30T12:17:00Z'
+updated_at: '2026-11-30T12:17:32Z'
 metadata:
   jira_ticket: ART-26581
   advisory_ids:
@@ -80,26 +80,30 @@ tasks:
     2026-11-30T09:53:24Z: INFO: task [Stage Testing] status is changed to [In Progress]
 - name: analyze-promoted-build
   status: In Progress
-  started_at: '2026-11-30T09:14:18Z'
+  started_at: '2026-11-30T12:17:32Z'
   completed_at: null
   result: |-
-    DAY-7 UPDATE (2026-11-30T09:13Z). Still held pending release lead decision, but the evidentiary basis has CHANGED and is now much stronger. Log access is no longer the gating need.
+    DAY-7 REANALYSIS (2026-11-30T12:17Z) - supersedes every earlier note on this task, including my own from 09:13Z today. Still held pending release lead decision. Recommendation is unchanged (ACCEPT) but the reasoning behind it is entirely replaced, because the argument this task has relied on all week is invalid.
 
-    NEW DECISIVE EVIDENCE - a version-boundary natural experiment. Comparing all attempts (first+retries) on the record branch, same day and same qe-private-deck fleet:
-      2026-11-29: 4.13 0/15 success, 4.18 0/12 | 4.19 7/12, 4.20 6/10, 4.21 7/8, 4.22 5/6
-      2026-11-30: 4.18 0/6            | 4.22 1/2
-      2026-11-28: 4.12 0/15, 4.14 0/18 | 5.0 3/12
-    A clean pass/fail boundary at 4.18/4.19, reproduced on three separate days. Lines <=4.18 are at 0% across four unrelated version lines; lines >=4.19 run normally alongside them.
+    METHODOLOGY CORRECTION - THE LOAD-BEARING ERROR. Every prior note treated "zero JUnit artifacts on all 9 attempts" as evidence the jobs died before testing. That inference does not hold. upgrade-from-stable-* jobs NEVER populate testResultSummary, including when they PASS: 4.19 succ/183m/nojunit, 4.20 succ/169m/nojunit, 4.21 succ/167m/nojunit, 4.22 succ/233m/nojunit (aws); 4.19 succ/171m, 4.20 succ/168m, 4.21 succ/169m, 4.22 succ/221m, 5.0 succ/233m (gcp). All three of 4.18.61's blocking jobs are upgrade variants, so their missing JUnit is the normal state of that job family and carries no diagnostic information. The 2026-11-27 note that claimed to have "validated the baseline" against 4.19 nightly 2026-11-24-024702 drew the comparison against non-upgrade jobs and so compared unlike with unlike.
 
-    WHY THIS SETTLES INFRA vs PRODUCT: 4.12, 4.13, 4.14, 4.17 and 4.18 carry entirely unrelated payloads. They cannot share a product regression. A defect scoped to older release branches in the CI tooling can produce exactly this pattern. This is stronger evidence than a build log would have been, because it isolates the variable (branch age) rather than describing one failure.
+    WHAT THE EVIDENCE ACTUALLY SHOWS. Two distinct infrastructure failure modes on branches <=4.18, neither a product regression:
+    (1) GCP install failures. GCP jobs on 4.12/4.13/4.14/4.17/4.18 are 0/6 each, no JUnit, 35-142m against 168-221m for a passing GCP run on >=4.19. The suite never starts. On >=4.19 this occurs occasionally and clears on retry; on old branches it never clears.
+    (2) Jobs failing with passing tests. On the 11-29 4.18 nightly, azure-ipi-fips reported 105 tests / 0 failures / 0 errors and aws-ipi-disruptive 8 tests / 0 failures - and BOTH were marked failure. aws-ipi had only 2/105 failures, both ROSA/OSD sig-network-edge (ALBO install 51189, ExtDNS 48138). The 4.18 branch's test content is healthy; something after the tests is failing the job.
 
-    CORRECTS TWO EARLIER CLAIMS: (1) the 2026-11-26 framing of an eight-line fleet-wide outage was right about infra but wrong about scope - newer lines recovered on 11-27 and only old branches remain broken; (2) the 2026-11-30T08:41Z "fleet recovered, 30-37% per-attempt success, retry worthwhile" note does NOT apply to 4.18, whose rate is 0%. Attempt 3 (Prow 18d051ac) was therefore not the favourable retry it was believed to be.
+    MAPPING TO 4.18.61's THREE BLOCKING JOBS (normal upgrade runtime ~170-220m):
+    - upgrade-from-stable-4.17-aws-ipi 64/66/47m - roughly a third of normal length; the 4.17 nightly in the same window died at an almost identical 64/66/67m, as did its other job types (~55-65m), which is the outage-window signature.
+    - upgrade-from-stable-4.18-gcp-ipi 56/56/58m - mode (1), GCP install.
+    - upgrade-from-stable-4.18-azure-ipi-fips 213/197/191m - full length, then failed; matches mode (2).
+    All three are explicable as infrastructure. None requires a product defect.
 
-    4.18.61 EVIDENCE UNCHANGED: aggregated=true, accepted=false; 3 QE blocking jobs 0/3 BO3 (9/9), zero JUnit, all attempts 2026-11-25T23:23Z - 11-26T03:28Z, wholly inside the outage window. Contrast still holds: this payload's Release Controller upgrade and upgrade-minor jobs Succeeded on public Prow, and image-consistency-check passed on public Prow (855 images, 0 unhealthy). Failures track the fleet and the branch, never the payload.
+    UNCHANGED CORROBORATION: this payload's Release Controller upgrade and upgrade-minor jobs Succeeded on public Prow, and image-consistency-check passed on public Prow (855 images, 0 unhealthy). Failures track the fleet and branch, never the payload.
 
-    ASSESSMENT: RECOMMEND ACCEPT - waivable QE CI infrastructure defect scoped to branches <=4.18. Confidence HIGH (raised from the earlier hold).
+    ASSESSMENT: RECOMMEND ACCEPT - waivable CI infrastructure defects on branches <=4.18. Confidence HIGH, and now resting on positive evidence (passing test suites inside failing jobs) rather than on the absence of an artifact that was never going to be present.
 
-    CRITICAL PATH WARNING: waiving this does NOT unblock the release. stage-testing runs the 4.18 branch on the same affected fleet and is expected to keep failing until the CI defect is fixed; it must pass before change-advisory-status. With release date 2026-Dec-03 and approval due ~Dec-02, the CI/QE platform escalation - not this waiver - is the schedule risk.
+    NOTE ON LOG ACCESS: the blocker filed 2026-11-26 asks for gs://qe-private-deck logs before waiving. Re-verified today - anonymous GCS and the deck UI both return 403. The question that access was meant to settle has now been answered from the record branch instead, so it need no longer gate the decision.
+
+    CRITICAL PATH UNCHANGED: stage-testing must still pass before change-advisory-status. Attempt 3 (Prow 18d051ac) was at 72+ minutes and still running at 09:53Z, already well past the ~51m and ~47.5m at which attempts 1 and 2 died. Release 2026-Dec-03, approval due ~Dec-02.
 - name: analyze-candidate-build
   status: In Progress
   started_at: '2026-11-26T11:20:25Z'
