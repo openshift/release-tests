@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.16.76
 created_at: '2026-11-26T23:00:10Z'
-updated_at: '2026-11-30T13:57:44Z'
+updated_at: '2026-11-30T13:58:01Z'
 metadata:
   jira_ticket: ART-26617
   advisory_ids:
@@ -63,4 +63,19 @@ tasks:
     2026-11-30T13:57:41Z: INFO: Triggered image consistency check Prow job: 7295f9a1-8473-43ca-abbd-099e5a656bb5
     2026-11-30T13:57:41Z: INFO: Prow job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2127401731854700544
     2026-11-30T13:57:43Z: INFO: sent slack message to <#team-qe-release>
+- name: stage-testing
+  status: In Progress
+  started_at: '2026-11-30T13:57:50Z'
+  completed_at: null
+  result: |-
+    2026-11-30T13:57:50Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-11-30T13:57:50Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-11-30T13:57:51Z: INFO: Initialized StateBox for release 4.16.76 at openshift/release-tests/z-stream/_releases/4.16/statebox/4.16.76.yaml
+    2026-11-30T13:57:51Z: INFO: Triggering stage testing Prow job
+    2026-11-30T13:57:52Z: INFO: Loaded state from _releases/4.16/statebox/4.16.76.yaml (SHA: 2a55a7ae)
+    2026-11-30T13:57:52Z: INFO: Stage release succeeded (verified by label)
+    2026-11-30T13:57:52Z: INFO: task [Stage Testing] status is changed to [In Progress]
+    2026-11-30T13:57:57Z: INFO: Triggered stage testing Prow job: 2c131dea-4bff-4a2e-b507-5bb63144bf38
+    2026-11-30T13:57:57Z: INFO: Prow job URL: https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.16-stage-testing-e2e-aws-ipi/2127401800599343104
+    2026-11-30T13:57:59Z: INFO: sent slack message to <#team-qe-release>
 issues: []
