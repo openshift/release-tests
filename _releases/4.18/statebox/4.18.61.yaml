@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.61
 created_at: '2026-11-25T17:00:13Z'
-updated_at: '2026-11-30T22:39:41Z'
+updated_at: '2026-11-30T22:40:18Z'
 metadata:
   jira_ticket: ART-26581
   advisory_ids:
@@ -266,3 +266,21 @@ issues:
   blocker: true
   related_tasks:
   - stage-testing
+- issue: 'ROOT CAUSE CONFIRMED for the GCP blocking job (1 of 3). openshift/release
+    PR #89570 (open) documents with direct GCS log evidence that Red Hat IT began
+    enforcing org policy customConstraints/custom.denyCostlyMachineTypes on the gcp-sustaining-autorelease-412
+    cluster profile ~2026-11-23 (last clean run 11-10). Jobs die in ipi-install-install
+    with "googleapi: Error 412: Operation denied by org policy", before the payload
+    is pulled - hence no JUnit. Matches 4.18.61''s upgrade-from-stable-4.18-gcp-ipi
+    exactly (0/3, 56-58m, no JUnit). Also explains the measured 4.18/4.19 boundary,
+    which is about CLUSTER PROFILES not branch age: <=4.18 use aws/gcp-sustaining-autorelease-412
+    + openshift-org-azure; >=4.19 use aws/gcp/azure-autorelease-qe. PR expanded 2026-11-30T14:06Z
+    to cover 4.12-4.18, patching all three 4.18 configs with COMPUTE_NODE_TYPE/CONTROL_PLANE_NODE_TYPE
+    e2-standard-8. STILL OPEN - needs merge then re-trigger. Does NOT cover stage-testing
+    or the aws/azure blocking jobs.'
+  reported_at: '2026-11-30T22:40:18Z'
+  resolved: false
+  resolution: null
+  blocker: false
+  related_tasks:
+  - analyze-promoted-build
