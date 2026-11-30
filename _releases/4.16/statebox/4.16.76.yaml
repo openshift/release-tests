@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.16.76
 created_at: '2026-11-26T23:00:10Z'
-updated_at: '2026-11-30T16:42:48Z'
+updated_at: '2026-11-30T16:43:50Z'
 metadata:
   jira_ticket: ART-26617
   advisory_ids:
@@ -53,9 +53,20 @@ tasks:
 - name: image-consistency-check
   status: Pass
   started_at: '2026-11-30T13:57:33Z'
-  completed_at: '2026-11-30T16:42:48Z'
-  result: Prow job 7295f9a1-8473-43ca-abbd-099e5a656bb5 completed SUCCESS (passed=true).
-    Verified via GCS finished.json (MCP poll hit 300s idle timeout).
+  completed_at: '2026-11-30T16:43:49Z'
+  result: |-
+    2026-11-30T16:37:07Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-11-30T16:37:07Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-11-30T16:37:09Z: INFO: Initialized StateBox for release 4.16.76 at openshift/release-tests/z-stream/_releases/4.16/statebox/4.16.76.yaml
+    2026-11-30T16:37:09Z: INFO: Checking image consistency check Prow job status for job ID: 7295f9a1-8473-43ca-abbd-099e5a656bb5
+    2026-11-30T16:37:09Z: INFO: Job state: success, URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2127401731854700544
+    2026-11-30T16:37:09Z: INFO: Starting image health check for shipment MR 1259
+    2026-11-30T16:37:09Z: INFO: Stage release succeeded (verified by label)
+    2026-11-30T16:37:09Z: INFO: Processing MR 1259
+    2026-11-30T16:37:12Z: INFO: Found 850 images to check
+    2026-11-30T16:43:49Z: INFO: Completed image health check. Scanned 850 images, found 0 unhealthy
+    2026-11-30T16:43:49Z: INFO: Added image health summary to MR 1259
+    2026-11-30T16:43:49Z: INFO: task [Image Consistency Check] status is changed to [Pass]
 - name: stage-testing
   status: Pass
   started_at: '2026-11-30T13:57:50Z'
