@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.61
 created_at: '2026-11-25T17:00:13Z'
-updated_at: '2026-11-30T09:12:35Z'
+updated_at: '2026-11-30T09:13:53Z'
 metadata:
   jira_ticket: ART-26581
   advisory_ids:
@@ -206,3 +206,21 @@ issues:
   related_tasks:
   - stage-testing
   resolved_at: '2026-11-30T08:41:44Z'
+- issue: 'CORRECTION to the "fleet recovered" note of 2026-11-30T08:41Z: QE CI recovery
+    is version-scoped, NOT fleet-wide. Branches <=4.18 have NOT recovered. Same-day
+    record-branch data (all attempts): 11-29: 4.13 0/15, 4.18 0/12 vs 4.19 7/12, 4.20
+    6/10, 4.21 7/8, 4.22 5/6. 11-30: 4.18 0/6 vs 4.22 1/2. 11-28: 4.12 0/15, 4.14
+    0/18 vs 5.0 3/12. Clean 4.18/4.19 boundary on three separate days. The 30-37%
+    figure was dominated by >=4.19 lines; 4.18 per-attempt success is 0%, so stage-testing
+    retries are expected to fail, not 1-in-3 gambles. ESCALATION: five unrelated payload
+    lines (4.12/4.13/4.14/4.17/4.18) at 100% failure while newer lines pass cannot
+    be a product regression - this is a branch-scoped CI defect in qe-private-deck
+    jobs for older branches (candidates: ci-operator step or job template dropping
+    old-branch support, rotated credential/cluster profile, installer vs cloud-API
+    incompatibility). Needs CI/QE platform ownership; release-side retries will not
+    clear it.'
+  reported_at: '2026-11-30T09:13:53Z'
+  resolved: false
+  resolution: null
+  blocker: true
+  related_tasks: []
