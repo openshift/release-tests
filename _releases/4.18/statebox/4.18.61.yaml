@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.61
 created_at: '2026-11-25T17:00:13Z'
-updated_at: '2026-11-30T12:17:48Z'
+updated_at: '2026-11-30T12:18:40Z'
 metadata:
   jira_ticket: ART-26581
   advisory_ids:
@@ -243,3 +243,22 @@ issues:
   blocker: true
   related_tasks: []
   resolved_at: '2026-11-30T12:17:00Z'
+- issue: 'stage-testing attempt 3 FAILED: Prow job 18d051ac, 2026-11-30T08:41:27Z-10:01:38Z
+    (80m11s). Fresh blocker per the attempt-2 resolution. Three attempts, three failures:
+    13c9bdaf ~51m (11-26), 7befc735 ~47.5m (11-27), 18d051ac ~80m (11-30). NEW SIGNAL
+    - the failure point MOVED: attempt 3 ran ~30m longer than both predecessors, so
+    the 11-27 "deterministic failure at a fixed stage" read no longer holds; it got
+    further and still failed. Fits the pattern now established for branches <=4.18:
+    on the 11-29 4.18 nightly, azure-ipi-fips passed 105/105 and aws-ipi-disruptive
+    8/8 yet both jobs reported failure, putting the defect in a post-test/teardown
+    step, not the tests or the payload. Root cause unconfirmed - gs://qe-private-deck
+    returned 403 again today (anonymous GCS and deck UI); GCS_CRED_FILE unset. stage-testing
+    is now the sole gating task; release 2026-Dec-03, approval due ~Dec-02. A fourth
+    blind retry is of doubtful value - needs CI/QE platform ownership or an explicit
+    QE decision.'
+  reported_at: '2026-11-30T12:18:40Z'
+  resolved: false
+  resolution: null
+  blocker: true
+  related_tasks:
+  - stage-testing
