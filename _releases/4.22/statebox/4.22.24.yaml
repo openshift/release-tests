@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.22.24
 created_at: '2026-11-25T18:00:16Z'
-updated_at: '2026-11-30T06:19:58Z'
+updated_at: '2026-11-30T10:50:47Z'
 metadata:
   jira_ticket: ART-26580
   advisory_ids:
@@ -120,24 +120,42 @@ tasks:
     2026-11-26T05:11:20Z: INFO: Signature check PASSED
     2026-11-26T05:11:20Z: INFO: task [Image Signed Check] status is changed to [Pass]
 - name: change-advisory-status
-  status: In Progress
+  status: Pass
   started_at: '2026-11-30T06:19:48Z'
-  completed_at: null
+  completed_at: '2026-11-30T10:50:46Z'
   result: |-
-    2026-11-30T06:19:48Z: INFO: task [Change Advisory Status] status is changed to [In Progress]
-    2026-11-30T06:19:53Z: INFO: rpm advisory does not have RHCOS build, skip checking kernel tag
-    2026-11-30T06:19:53Z: INFO: RHCOS nvr is rhcos-x86_64-4.22.9.8.202611232150-0
-    2026-11-30T06:19:53Z: INFO: The commit metadata is kernel-5.14.0-687.69.1.el9_8
-    2026-11-30T06:19:54Z: INFO: Tags of this build is [{'arches': '', 'id': 121309, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'early-kernel-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 169769, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.8.0-z', 'perm': 'trusted', 'perm_id': 6}, {'arches': '', 'id': 169772, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.8.0-z-candidate', 'perm': 'rhel9-gate', 'perm_id': 81}, {'arches': '', 'id': 176466, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.22-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 179159, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.23-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 179436, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-5.0-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 196809, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-5.1-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 206473, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-5.2-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 207027, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'RHSA-2026:102710-released', 'perm': 'trusted', 'perm_id': 6}, {'arches': 'aarch64 ppc64le i686 x86_64 s390x', 'id': 207301, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'kpatch-kernel-5.14.0-687.69.1.el9_8-build', 'perm': 'admin', 'perm_id': 1}]
-    2026-11-30T06:19:54Z: INFO: User group_143087_bot_e4ed5153eb7e7dfa7eb3d7901a95a6a7 has already approved MR 1252
-    2026-11-30T06:19:54Z: INFO: Successfully added QE approval to MR 1252
-    2026-11-30T06:19:55Z: INFO: Checking accessiblity of metadata url https://access.redhat.com/errata/RHSA-2026:103453
-    2026-11-30T06:19:56Z: INFO: The metadata url is not accessible
-    2026-11-30T06:19:56Z: INFO: Payload metadata URL not accessible immediately, scheduling background check...
-    2026-11-30T06:19:56Z: INFO: Environment for background process - OAR_SLACK_CHANNEL: None, OAR_SLACK_THREAD: None
-    2026-11-30T06:19:56Z: INFO: Background metadata checker process started (PID: 427827) - running independently after parent exit
-    2026-11-30T06:19:56Z: INFO: Process output redirected to: /tmp/oar_logs/metadata_checker_4.22_20261130_011956.log
-    2026-11-30T06:19:56Z: INFO: Background metadata checker process started. Task status will be updated when metadata URL becomes accessible.
+    2026-11-30T06:19:58Z: INFO: Google Sheets worksheet not found (expected for StateBox releases): cannot find template worksheet
+    2026-11-30T06:19:58Z: INFO: Scheduler lock acquired
+    2026-11-30T06:19:58Z: INFO: Scheduler started: Checking payload metadata URL every 30 minutes
+    2026-11-30T06:19:58Z: INFO: Scheduler will run until 2026-12-02 01:19:58 or until URL becomes accessible
+    2026-11-30T06:19:58Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:59:59.999944)
+    2026-11-30T06:49:58Z: INFO: Scheduler check #1: Checking payload metadata URL accessibility for release 4.22
+    2026-11-30T06:50:00Z: INFO: Scheduler check #1: Payload metadata URL still not accessible
+    2026-11-30T06:50:00Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:29:58.492226)
+    2026-11-30T07:20:00Z: INFO: Scheduler check #2: Checking payload metadata URL accessibility for release 4.22
+    2026-11-30T07:20:02Z: INFO: Scheduler check #2: Payload metadata URL still not accessible
+    2026-11-30T07:20:02Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:59:56.456416)
+    2026-11-30T07:50:02Z: INFO: Scheduler check #3: Checking payload metadata URL accessibility for release 4.22
+    2026-11-30T07:50:03Z: INFO: Scheduler check #3: Payload metadata URL still not accessible
+    2026-11-30T07:50:03Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:29:54.937343)
+    2026-11-30T08:20:03Z: INFO: Scheduler check #4: Checking payload metadata URL accessibility for release 4.22
+    2026-11-30T08:20:05Z: INFO: Scheduler check #4: Payload metadata URL still not accessible
+    2026-11-30T08:20:05Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 21:59:53.455550)
+    2026-11-30T08:50:05Z: INFO: Scheduler check #5: Checking payload metadata URL accessibility for release 4.22
+    2026-11-30T08:50:07Z: INFO: Scheduler check #5: Payload metadata URL still not accessible
+    2026-11-30T08:50:07Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 21:29:51.381074)
+    2026-11-30T09:20:07Z: INFO: Scheduler check #6: Checking payload metadata URL accessibility for release 4.22
+    2026-11-30T09:20:08Z: INFO: Scheduler check #6: Payload metadata URL still not accessible
+    2026-11-30T09:20:08Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 20:59:49.964889)
+    2026-11-30T09:50:08Z: INFO: Scheduler check #7: Checking payload metadata URL accessibility for release 4.22
+    2026-11-30T09:50:10Z: INFO: Scheduler check #7: Payload metadata URL still not accessible
+    2026-11-30T09:50:10Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 20:29:48.732279)
+    2026-11-30T10:20:10Z: INFO: Scheduler check #8: Checking payload metadata URL accessibility for release 4.22
+    2026-11-30T10:20:11Z: INFO: Scheduler check #8: Payload metadata URL still not accessible
+    2026-11-30T10:20:11Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 19:59:47.248628)
+    2026-11-30T10:50:11Z: INFO: Scheduler check #9: Checking payload metadata URL accessibility for release 4.22
+    2026-11-30T10:50:15Z: INFO: Payload metadata URL is now accessible
+    2026-11-30T10:50:46Z: INFO: Release approval completed. Payload metadata URL is now accessible and advisories have been moved to REL_PREP.
 issues:
 - issue: |
     Found 1 missed CVE tracker bugs in shipments
