@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.14.79
 created_at: '2026-11-27T19:00:07Z'
-updated_at: '2026-11-30T13:26:05Z'
+updated_at: '2026-11-30T14:12:52Z'
 metadata:
   jira_ticket: ART-26631
   advisory_ids:
@@ -55,20 +55,16 @@ tasks:
   result: Prow job 08ec48aa-f4e8-4bdd-b54d-d17be470c575 completed with result SUCCESS.
     All payload images are consistent with shipment data.
 - name: stage-testing
-  status: In Progress
+  status: Pass
   started_at: '2026-11-30T11:55:56Z'
-  completed_at: null
+  completed_at: '2026-11-30T14:12:50Z'
   result: |-
-    2026-11-30T11:55:56Z: WARNING: Optional environment variable not set: JENKINS_USER
-    2026-11-30T11:55:56Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
-    2026-11-30T11:55:58Z: INFO: Initialized StateBox for release 4.14.79 at openshift/release-tests/z-stream/_releases/4.14/statebox/4.14.79.yaml
-    2026-11-30T11:55:58Z: INFO: Triggering stage testing Prow job
-    2026-11-30T11:55:59Z: INFO: Loaded state from _releases/4.14/statebox/4.14.79.yaml (SHA: 71f98244)
-    2026-11-30T11:55:59Z: INFO: Stage release succeeded (verified by label)
-    2026-11-30T11:55:59Z: INFO: task [Stage Testing] status is changed to [In Progress]
-    2026-11-30T11:56:04Z: INFO: Triggered stage testing Prow job: a1563d4b-3b9c-4496-9f42-1b41ac9ab93c
-    2026-11-30T11:56:04Z: INFO: Prow job URL: https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.14-stage-testing-e2e-aws-ipi/2127371124936282112
-    2026-11-30T11:56:05Z: INFO: sent slack message to <#team-qe-release>
+    2026-11-30T14:12:48Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-11-30T14:12:48Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-11-30T14:12:50Z: INFO: Initialized StateBox for release 4.14.79 at openshift/release-tests/z-stream/_releases/4.14/statebox/4.14.79.yaml
+    2026-11-30T14:12:50Z: INFO: Checking stage testing Prow job status for job ID: a1563d4b-3b9c-4496-9f42-1b41ac9ab93c
+    2026-11-30T14:12:50Z: INFO: Job state: success, URL: https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.14-stage-testing-e2e-aws-ipi/2127371124936282112
+    2026-11-30T14:12:50Z: INFO: task [Stage Testing] status is changed to [Pass]
 issues:
 - issue: |
     Found 22 missed CVE tracker bugs in shipments
