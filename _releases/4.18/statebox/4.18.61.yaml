@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.61
 created_at: '2026-11-25T17:00:13Z'
-updated_at: '2026-11-30T09:53:26Z'
+updated_at: '2026-11-30T12:17:00Z'
 metadata:
   jira_ticket: ART-26581
   advisory_ids:
@@ -222,7 +222,20 @@ issues:
     incompatibility). Needs CI/QE platform ownership; release-side retries will not
     clear it.'
   reported_at: '2026-11-30T09:13:53Z'
-  resolved: false
-  resolution: null
+  resolved: true
+  resolution: 'PARTIALLY RETRACTED by its own author, same day, on deeper per-attempt
+    data. What stands: the 4.18/4.19 boundary is real for GCP - GCP jobs on 4.12/4.13/4.14/4.17/4.18
+    are 0/6 each with NO JUnit and runtimes 35-142m vs 168-221m for a passing GCP
+    run on >=4.19, i.e. install-time failures that never clear on old branches. What
+    was WRONG: treating all 4.18 failures as one infra mode. The 11-29 4.18 nightly
+    failures are full-length runs that DID emit JUnit, so the blanket "0/12 proves
+    infra" framing conflated install deaths with completed runs. The corrected reading
+    is stronger, not weaker: on 11-29 azure-ipi-fips reported 105 tests 0 failures
+    0 errors and aws-ipi-disruptive 8 tests 0 failures, yet BOTH jobs were marked
+    failure - tests pass while the job fails, so the defect sits in a post-test/teardown
+    step. aws-ipi showed only 2/105 failures, both ROSA/OSD sig-network-edge (ALBO
+    install, ExtDNS). Superseded by the methodology correction filed against analyze-promoted-build
+    regarding testResultSummary on upgrade jobs.'
   blocker: true
   related_tasks: []
+  resolved_at: '2026-11-30T12:17:00Z'
