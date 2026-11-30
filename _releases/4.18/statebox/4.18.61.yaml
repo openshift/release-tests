@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.61
 created_at: '2026-11-25T17:00:13Z'
-updated_at: '2026-11-30T09:13:53Z'
+updated_at: '2026-11-30T09:14:18Z'
 metadata:
   jira_ticket: ART-26581
   advisory_ids:
@@ -80,24 +80,26 @@ tasks:
     2026-11-30T09:12:33Z: INFO: task [Stage Testing] status is changed to [In Progress]
 - name: analyze-promoted-build
   status: In Progress
-  started_at: '2026-11-27T09:39:59Z'
+  started_at: '2026-11-30T09:14:18Z'
   completed_at: null
   result: |-
-    STILL HELD BY RELEASE LEAD pending log access (decision 2026-11-26). No change in the release's own state; the blocking condition is external.
+    DAY-7 UPDATE (2026-11-30T09:13Z). Still held pending release lead decision, but the evidentiary basis has CHANGED and is now much stronger. Log access is no longer the gating need.
 
-    DAY-4 UPDATE (2026-11-27T09:45Z): the QE CI outage continues and has NOT recovered. Zero successful QE blocking jobs anywhere on the record branch since 2026-11-24 - verified across every recorded release. Jobs started today 2026-11-27: 60 failure, 3 error, 22 pending, 0 success. The aggregator itself is healthy (record branch last updated 2026-11-27T09:39:59Z) and jobs are still being scheduled, so this is not a scheduling or aggregation stall - the jobs run and fail. A new z-stream 4.16.76 entered the same state today (3 jobs pending as of 09:29Z).
+    NEW DECISIVE EVIDENCE - a version-boundary natural experiment. Comparing all attempts (first+retries) on the record branch, same day and same qe-private-deck fleet:
+      2026-11-29: 4.13 0/15 success, 4.18 0/12 | 4.19 7/12, 4.20 6/10, 4.21 7/8, 4.22 5/6
+      2026-11-30: 4.18 0/6            | 4.22 1/2
+      2026-11-28: 4.12 0/15, 4.14 0/18 | 5.0 3/12
+    A clean pass/fail boundary at 4.18/4.19, reproduced on three separate days. Lines <=4.18 are at 0% across four unrelated version lines; lines >=4.19 run normally alongside them.
 
-    Cumulative evidence for an infrastructure cause rather than a product regression: a 0% success rate sustained over four days across version lines 4.12, 4.16, 4.18, 4.19, 4.21, 4.22, 5.0 and 5.1. No single product regression can span eight unrelated lines.
+    WHY THIS SETTLES INFRA vs PRODUCT: 4.12, 4.13, 4.14, 4.17 and 4.18 carry entirely unrelated payloads. They cannot share a product regression. A defect scoped to older release branches in the CI tooling can produce exactly this pattern. This is stronger evidence than a build log would have been, because it isolates the variable (branch age) rather than describing one failure.
 
-    Contrast - everything 4.18.61 ran OUTSIDE the qe-private-deck fleet passed: Release Controller blocking jobs (upgrade, upgrade-minor) Succeeded on public Prow, exercising the real upgrade path; image-consistency-check passed on public Prow (855 images in MR 1254, 0 unhealthy); push-to-cdn-staging passed. Failures correlate perfectly with the fleet, not the payload.
+    CORRECTS TWO EARLIER CLAIMS: (1) the 2026-11-26 framing of an eight-line fleet-wide outage was right about infra but wrong about scope - newer lines recovered on 11-27 and only old branches remain broken; (2) the 2026-11-30T08:41Z "fleet recovered, 30-37% per-attempt success, retry worthwhile" note does NOT apply to 4.18, whose rate is 0%. Attempt 3 (Prow 18d051ac) was therefore not the favourable retry it was believed to be.
 
-    EARLIER FINDINGS (unchanged). 4.18.61: aggregated=true, accepted=false. All 3 QE blocking jobs failed 0/3 BO3 (9/9 attempts): upgrade-from-stable-4.17-aws-ipi, upgrade-from-stable-4.18-azure-ipi-fips, upgrade-from-stable-4.18-gcp-ipi. Zero JUnit artifacts on any attempt. Method note: absence of testResultSummary is not by itself evidence of early job death - passing z-streams (4.15.69, 4.17.57, 4.20.30) also lack the field; but among FAILED jobs it IS populated when JUnit exists (4.19 nightly 2026-11-24-024702 has 4/6 failed jobs with summaries), so here it does mean no JUnit was produced. Runtimes were long (aws ~48-67min, gcp ~57min, azure-fips 3h12m-3h33m).
+    4.18.61 EVIDENCE UNCHANGED: aggregated=true, accepted=false; 3 QE blocking jobs 0/3 BO3 (9/9), zero JUnit, all attempts 2026-11-25T23:23Z - 11-26T03:28Z, wholly inside the outage window. Contrast still holds: this payload's Release Controller upgrade and upgrade-minor jobs Succeeded on public Prow, and image-consistency-check passed on public Prow (855 images, 0 unhealthy). Failures track the fleet and the branch, never the payload.
 
-    STILL BLOCKED ON: log access. GCS_CRED_FILE remains unset; gcloud for [EMAIL_REDACTED] now additionally requires reauthentication, and that account has no storage.objects.get on gs://qe-private-deck regardless.
+    ASSESSMENT: RECOMMEND ACCEPT - waivable QE CI infrastructure defect scoped to branches <=4.18. Confidence HIGH (raised from the earlier hold).
 
-    SCHEDULE RISK: release date 2026-Dec-03. change-advisory-status should run ~2026-Dec-02, so roughly 5 days of slack remain. stage-testing must also be re-run and pass before final approval, and it cannot pass while the fleet is down - that re-run, not the analysis hold, is now the critical path.
-
-    ASSESSMENT: QE CI infrastructure outage, waivable. Confidence HIGH. Org-wide incident warranting escalation to the CI/QE platform team independently of this release.
+    CRITICAL PATH WARNING: waiving this does NOT unblock the release. stage-testing runs the 4.18 branch on the same affected fleet and is expected to keep failing until the CI defect is fixed; it must pass before change-advisory-status. With release date 2026-Dec-03 and approval due ~Dec-02, the CI/QE platform escalation - not this waiver - is the schedule risk.
 - name: analyze-candidate-build
   status: In Progress
   started_at: '2026-11-26T11:20:25Z'
