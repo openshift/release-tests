@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.21.44
 created_at: '2026-11-25T10:44:24Z'
-updated_at: '2026-11-30T06:21:55Z'
+updated_at: '2026-11-30T10:52:35Z'
 metadata:
   jira_ticket: ART-26539
   advisory_ids:
@@ -132,24 +132,42 @@ tasks:
 
     RATIONALE FOR WAIVING THE REMAINING GAP: this candidate nightly is superseded. 4.21.44 is already promoted (phase Accepted), its promoted build was analysed and waived 2026-11-26 with every blocking job having at least one fully green execution, and manual_promotion was applied so the releasepayload carries release.openshift.io/qe_state=Accepted. Candidate-build analysis is informational and does not gate the release.
 - name: change-advisory-status
-  status: In Progress
+  status: Pass
   started_at: '2026-11-30T06:21:44Z'
-  completed_at: null
+  completed_at: '2026-11-30T10:52:35Z'
   result: |-
-    2026-11-30T06:21:44Z: INFO: task [Change Advisory Status] status is changed to [In Progress]
-    2026-11-30T06:21:50Z: INFO: rpm advisory does not have RHCOS build, skip checking kernel tag
-    2026-11-30T06:21:51Z: INFO: RHCOS nvr is rhcos-x86_64-4.21.9.6.202611240326-0
-    2026-11-30T06:21:51Z: INFO: The commit metadata is kernel-5.14.0-570.159.1.el9_6
-    2026-11-30T06:21:51Z: INFO: Tags of this build is [{'arches': '', 'id': 121309, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'early-kernel-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 147773, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.6.0-z', 'perm': 'trusted', 'perm_id': 6}, {'arches': '', 'id': 147776, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.6.0-z-candidate', 'perm': 'rhel9-gate', 'perm_id': 81}, {'arches': '', 'id': 154307, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.19-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 163378, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.20-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 171958, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.21-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 207029, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'RHSA-2026:102711-released', 'perm': 'trusted', 'perm_id': 6}, {'arches': 'aarch64 ppc64le i686 x86_64 s390x', 'id': 207303, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'kpatch-kernel-5.14.0-570.159.1.el9_6-build', 'perm': 'admin', 'perm_id': 1}]
-    2026-11-30T06:21:51Z: INFO: User group_143087_bot_e4ed5153eb7e7dfa7eb3d7901a95a6a7 has already approved MR 1237
-    2026-11-30T06:21:51Z: INFO: Successfully added QE approval to MR 1237
-    2026-11-30T06:21:53Z: INFO: Checking accessiblity of metadata url https://access.redhat.com/errata/RHSA-2026:102917
-    2026-11-30T06:21:53Z: INFO: The metadata url is not accessible
-    2026-11-30T06:21:53Z: INFO: Payload metadata URL not accessible immediately, scheduling background check...
-    2026-11-30T06:21:53Z: INFO: Environment for background process - OAR_SLACK_CHANNEL: None, OAR_SLACK_THREAD: None
-    2026-11-30T06:21:53Z: INFO: Background metadata checker process started (PID: 427860) - running independently after parent exit
-    2026-11-30T06:21:53Z: INFO: Process output redirected to: /tmp/oar_logs/metadata_checker_4.21_20261130_012153.log
-    2026-11-30T06:21:53Z: INFO: Background metadata checker process started. Task status will be updated when metadata URL becomes accessible.
+    2026-11-30T06:21:56Z: INFO: Google Sheets worksheet not found (expected for StateBox releases): cannot find template worksheet
+    2026-11-30T06:21:56Z: INFO: Scheduler lock acquired
+    2026-11-30T06:21:56Z: INFO: Scheduler started: Checking payload metadata URL every 30 minutes
+    2026-11-30T06:21:56Z: INFO: Scheduler will run until 2026-12-02 01:21:56 or until URL becomes accessible
+    2026-11-30T06:21:56Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:59:59.999940)
+    2026-11-30T06:51:56Z: INFO: Scheduler check #1: Checking payload metadata URL accessibility for release 4.21
+    2026-11-30T06:51:58Z: INFO: Scheduler check #1: Payload metadata URL still not accessible
+    2026-11-30T06:51:58Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:29:58.231250)
+    2026-11-30T07:21:58Z: INFO: Scheduler check #2: Checking payload metadata URL accessibility for release 4.21
+    2026-11-30T07:22:00Z: INFO: Scheduler check #2: Payload metadata URL still not accessible
+    2026-11-30T07:22:00Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:59:55.949182)
+    2026-11-30T07:52:00Z: INFO: Scheduler check #3: Checking payload metadata URL accessibility for release 4.21
+    2026-11-30T07:52:03Z: INFO: Scheduler check #3: Payload metadata URL still not accessible
+    2026-11-30T07:52:03Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:29:53.259474)
+    2026-11-30T08:22:03Z: INFO: Scheduler check #4: Checking payload metadata URL accessibility for release 4.21
+    2026-11-30T08:22:04Z: INFO: Scheduler check #4: Payload metadata URL still not accessible
+    2026-11-30T08:22:04Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 21:59:51.786100)
+    2026-11-30T08:52:04Z: INFO: Scheduler check #5: Checking payload metadata URL accessibility for release 4.21
+    2026-11-30T08:52:06Z: INFO: Scheduler check #5: Payload metadata URL still not accessible
+    2026-11-30T08:52:06Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 21:29:50.006693)
+    2026-11-30T09:22:06Z: INFO: Scheduler check #6: Checking payload metadata URL accessibility for release 4.21
+    2026-11-30T09:22:08Z: INFO: Scheduler check #6: Payload metadata URL still not accessible
+    2026-11-30T09:22:08Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 20:59:48.275889)
+    2026-11-30T09:52:08Z: INFO: Scheduler check #7: Checking payload metadata URL accessibility for release 4.21
+    2026-11-30T09:52:09Z: INFO: Scheduler check #7: Payload metadata URL still not accessible
+    2026-11-30T09:52:09Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 20:29:46.667906)
+    2026-11-30T10:22:09Z: INFO: Scheduler check #8: Checking payload metadata URL accessibility for release 4.21
+    2026-11-30T10:22:11Z: INFO: Scheduler check #8: Payload metadata URL still not accessible
+    2026-11-30T10:22:11Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 19:59:45.085509)
+    2026-11-30T10:52:11Z: INFO: Scheduler check #9: Checking payload metadata URL accessibility for release 4.21
+    2026-11-30T10:52:12Z: INFO: Payload metadata URL is now accessible
+    2026-11-30T10:52:35Z: INFO: Release approval completed. Payload metadata URL is now accessible and advisories have been moved to REL_PREP.
 issues:
 - issue: 'MCP server host lacks Errata authorization. The server (vm-10-0-76-71.hosted.upshift.rdu2.redhat.com)
     authenticates to Errata Tool as host service principal ''errata/vm-10-0-76-71.hosted.upshift.rdu2.redhat.com@IPA.REDHAT.COM'',
