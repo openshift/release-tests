@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.14.79
 created_at: '2026-11-27T19:00:07Z'
-updated_at: '2026-11-30T11:02:41Z'
+updated_at: '2026-11-30T11:02:46Z'
 metadata:
   jira_ticket: ART-26631
   advisory_ids:
@@ -25,6 +25,69 @@ tasks:
     2026-11-30T10:59:46Z: INFO: Added QE release lead comment to MR 1263
     2026-11-30T10:59:49Z: INFO: sent slack message to <#team-qe-release>
     2026-11-30T10:59:49Z: INFO: task [Take Ownership] status is changed to [Pass]
+- name: check-cve-tracker-bug
+  status: Fail
+  started_at: '2026-11-30T11:00:15Z'
+  completed_at: '2026-11-30T11:02:45Z'
+  result: |-
+    2026-11-30T11:00:15Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-11-30T11:00:15Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-11-30T11:00:16Z: INFO: Initialized StateBox for release 4.14.79 at openshift/release-tests/z-stream/_releases/4.14/statebox/4.14.79.yaml
+    2026-11-30T11:00:16Z: INFO: task [Check CVE Tracker Bug] status is changed to [In Progress]
+    2026-11-30T11:02:37Z: INFO: Processing MR 1263 for Jira issues
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102470 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102500 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102520 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102521 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102538 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102539 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102541 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102543 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102548 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102549 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102562 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102574 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102583 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102587 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102588 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102593 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102613 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102621 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102625 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102637 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-90233 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Missed CVE tracker bug OCPBUGS-102669 is not found in shipment data
+    2026-11-30T11:02:40Z: INFO: Found 22 missed CVE tracker bugs in shipments: ['OCPBUGS-102470', 'OCPBUGS-102500', 'OCPBUGS-102520', 'OCPBUGS-102521', 'OCPBUGS-102538', 'OCPBUGS-102539', 'OCPBUGS-102541', 'OCPBUGS-102543', 'OCPBUGS-102548', 'OCPBUGS-102549', 'OCPBUGS-102562', 'OCPBUGS-102574', 'OCPBUGS-102583', 'OCPBUGS-102587', 'OCPBUGS-102588', 'OCPBUGS-102593', 'OCPBUGS-102613', 'OCPBUGS-102621', 'OCPBUGS-102625', 'OCPBUGS-102637', 'OCPBUGS-90233', 'OCPBUGS-102669']
+    2026-11-30T11:02:41Z: INFO: Loaded state from _releases/4.14/statebox/4.14.79.yaml (SHA: 8cad2685)
+    2026-11-30T11:02:41Z: INFO: Added blocking (tasks: check-cve-tracker-bug) issue: Found 22 missed CVE tracker bugs in shipments
+
+    Missed CVE tracker bugs:
+    - OCPBUGS-102470
+    - OCPBUGS-102500
+    - OCPBUGS-102520
+    - OCPBUGS-102521
+    - OCPBUGS-102538
+    - OCPBUGS-102539
+    - OCPBUGS-102541
+    - OCPBUGS-102543
+    - OCPBUGS-102548
+    - OCPBUGS-102549
+    - OCPBUGS-102562
+    - OCPBUGS-102574
+    - OCPBUGS-102583
+    - OCPBUGS-102587
+    - OCPBUGS-102588
+    - OCPBUGS-102593
+    - OCPBUGS-102613
+    - OCPBUGS-102621
+    - OCPBUGS-102625
+    - OCPBUGS-102637
+    - OCPBUGS-90233
+    - OCPBUGS-102669
+
+    2026-11-30T11:02:44Z: INFO: Updated state file _releases/4.14/statebox/4.14.79.yaml (attempt 1)
+    2026-11-30T11:02:45Z: INFO: Created blocking issue in StateBox for 22 CVE tracker bugs
+    2026-11-30T11:02:45Z: INFO: task [Check CVE Tracker Bug] status is changed to [Fail]
 issues:
 - issue: |
     Found 22 missed CVE tracker bugs in shipments
