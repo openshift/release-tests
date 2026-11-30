@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.3
 created_at: '2026-11-25T19:00:18Z'
-updated_at: '2026-11-30T01:18:27Z'
+updated_at: '2026-11-30T01:27:08Z'
 metadata:
   jira_ticket: ART-26543
   advisory_ids:
@@ -51,13 +51,38 @@ tasks:
     2026-11-26T09:02:09Z: INFO: push job for target <cdn_stage> is COMPLETE
     2026-11-26T09:02:09Z: INFO: task [Push to CDN Staging] status is changed to [Pass]
 - name: image-consistency-check
-  status: In Progress
+  status: Pass
   started_at: '2026-11-30T01:18:24Z'
-  completed_at: null
+  completed_at: '2026-11-30T01:18:24Z'
   result: |-
-    2026-11-30T01:18:24Z: INFO: Initialized StateBox for release 5.0.3 at openshift/release-tests/z-stream/_releases/5.0/statebox/5.0.3.yaml
-    2026-11-30T01:18:25Z: INFO: Loaded state from _releases/5.0/statebox/5.0.3.yaml (SHA: e05023b6)
-    2026-11-30T01:18:25Z: INFO: Image consistency check already passed, skipping
+    2026-11-26T09:03:14Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-11-26T09:03:14Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-11-26T09:03:16Z: INFO: Initialized StateBox for release 5.0.3 at openshift/release-tests/z-stream/_releases/5.0/statebox/5.0.3.yaml
+    2026-11-26T09:03:16Z: INFO: Checking image consistency check Prow job status for job ID: 253c6726-bd89-4a19-b024-3b1e7cdacafd
+    2026-11-26T09:03:16Z: INFO: Job state: success, URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2125835696999501824
+    2026-11-26T09:03:16Z: INFO: Starting image health check for shipment MR 1235
+    2026-11-26T09:03:16Z: INFO: Stage release succeeded (verified by label)
+    2026-11-26T09:03:16Z: INFO: Processing MR 1235
+    2026-11-26T09:03:20Z: INFO: Found 868 images to check
+    2026-11-26T09:08:29Z: INFO: Completed image health check. Scanned 868 images, found 0 unhealthy
+    2026-11-26T09:08:29Z: INFO: Added image health summary to MR 1235
+    2026-11-26T09:08:29Z: INFO: task [Image Consistency Check] status is changed to [Pass]
+
+    --- PROVENANCE (restored 2026-11-30) ---
+    The log above is the genuine, unmodified CLI output of the successful run. Recovered verbatim from StateBox git history, commit faf887912d (2026-11-26T09:08:46Z) on branch z-stream, path _releases/5.0/statebox/5.0.3.yaml. It is NOT reconstructed.
+
+    Both halves of this task completed:
+    (1) CONSISTENCY - Prow job 253c6726-bd89-4a19-b024-3b1e7cdacafd, state=success (also verified directly from GCS finished.json: result=SUCCESS, passed=true). Job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2125835696999501824
+    (2) IMAGE HEALTH - ImageHealthOperator.check_image_health() ran to completion: 868 images scanned, 0 unhealthy. Independently corroborated outside StateBox by the summary comment ert-release-bot posted on shipment MR 1235, note 25565245 at 2026-11-26T09:08:43Z: "Images scanned: 868. Unhealthy components detected: 0. Health info missed: 0." Matches the 4.22.24 reference pattern (Prow job 74ab89ae, 840 images, 0 unhealthy, summary added to MR 1252).
+
+    SCAN IS CURRENT, NOT STALE: the health scan ran at 09:08 on 2026-11-26, after the last shipment content change (commit 88d7febb, OCPBUGS-136027 attached to the image shipment at 08:12:02 that same day). Everything on MR 1235 after that point is non-content: a ship-date title edit (08:18:48) and the two approvals (pruan 2026-11-25, ert-release-bot 2026-11-27T16:02:51Z). So the 868-image scan covers the shipment content that is actually shipping.
+
+    DO NOT RE-TRIGGER. Three tooling defects have corrupted this task's record; none is a real failure:
+    (1) 2026-11-26T09:03 - the status poll hit the MCP 300s idle timeout and aborted before writing, so Pass was first set manually (commit c85d10b9f5).
+    (2) 2026-11-27T07:42:40 - a trigger run (no -i) hit the "Image consistency check already passed, skipping" early return in cmd_image_consistency_check.trigger_job(). That path emits no "[status]" marker, so cli_result_callback fell through to its default and overwrote Pass -> In Progress, wiping the stored Prow job ID. A follow-up poll at 07:47:46 with the correct job ID then flipped Pass -> Fail because Gangway no longer serves an execution record ~23h old (HTTP 404/500), and check_job_status treats an unresolvable lookup as a hard Fail.
+    (3) 2026-11-30T01:18:24Z (commit e702e772f5) - the same skipping-path clobber recurred, overwriting the restored Pass record and leaving only the bare "already passed, skipping" line. That is the state this restoration corrects.
+
+    Note also that image health cannot be obtained by triggering a new job: per oar/cli/cmd_image_consistency_check.py:82-84, check_image_health() only runs inside check_job_status(job_id) once the Prow job reports success. Re-triggering would cost 90-120 minutes and re-verify work already proven complete.
 - name: stage-testing
   status: Pass
   started_at: '2026-11-26T06:14:59Z'
