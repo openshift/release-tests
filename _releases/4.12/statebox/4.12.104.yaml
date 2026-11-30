@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.12.104
 created_at: '2026-11-25T13:01:45Z'
-updated_at: '2026-11-30T20:19:24Z'
+updated_at: '2026-11-30T20:28:15Z'
 metadata:
   jira_ticket: ART-0
   advisory_ids:
@@ -72,6 +72,19 @@ tasks:
     2026-11-30T20:19:23Z: INFO: Checking stage testing Prow job status for job ID: df041b30-b02f-449b-bf6d-43eea2e5ddaf
     2026-11-30T20:19:23Z: INFO: Job state: success, URL: https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.12-stage-testing-e2e-aws-ipi/2127470544965079040
     2026-11-30T20:19:23Z: INFO: task [Stage Testing] status is changed to [Pass]
+- name: image-signed-check
+  status: Pass
+  started_at: '2026-11-30T20:28:11Z'
+  completed_at: '2026-11-30T20:28:13Z'
+  result: |-
+    2026-11-30T20:28:11Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-11-30T20:28:11Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-11-30T20:28:11Z: INFO: task [Image Signed Check] status is changed to [In Progress]
+    2026-11-30T20:28:11Z: INFO: Getting digest from https://amd64.ocp.releases.ci.openshift.org/api/v1/releasestream/4-stable/release/4.12.104
+    2026-11-30T20:28:13Z: INFO: Image Digest: sha256:550cd847b7043405af1f0b4d7e8878085429fdb100f7accf3843d076dd06c6cc
+    2026-11-30T20:28:13Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=550cd847b7043405af1f0b4d7e8878085429fdb100f7accf3843d076dd06c6cc/signature-1
+    2026-11-30T20:28:13Z: INFO: Signature check PASSED
+    2026-11-30T20:28:13Z: INFO: task [Image Signed Check] status is changed to [Pass]
 issues:
 - issue: |
     Found 1 missed CVE tracker bugs in advisories
