@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.61
 created_at: '2026-11-25T17:00:13Z'
-updated_at: '2026-12-01T11:45:56Z'
+updated_at: '2026-12-01T12:48:36Z'
 metadata:
   jira_ticket: ART-26581
   advisory_ids:
@@ -79,31 +79,28 @@ tasks:
     2026-12-01T11:45:31Z: INFO: Job state: success, URL: https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.18-stage-testing-e2e-aws-ipi/2127533081135943680
     2026-12-01T11:45:31Z: INFO: task [Stage Testing] status is changed to [Pass]
 - name: analyze-promoted-build
-  status: In Progress
+  status: Pass
   started_at: '2026-11-30T12:17:32Z'
-  completed_at: null
+  completed_at: '2026-12-01T12:48:36Z'
   result: |-
-    DAY-7 REANALYSIS (2026-11-30T12:17Z) - supersedes every earlier note on this task, including my own from 09:13Z today. Still held pending release lead decision. Recommendation is unchanged (ACCEPT) but the reasoning behind it is entirely replaced, because the argument this task has relied on all week is invalid.
+    WAIVED BY RELEASE LEAD, 2026-12-01T11:46Z. Decision taken with the evidence and its limits stated explicitly below.
 
-    METHODOLOGY CORRECTION - THE LOAD-BEARING ERROR. Every prior note treated "zero JUnit artifacts on all 9 attempts" as evidence the jobs died before testing. That inference does not hold. upgrade-from-stable-* jobs NEVER populate testResultSummary, including when they PASS: 4.19 succ/183m/nojunit, 4.20 succ/169m/nojunit, 4.21 succ/167m/nojunit, 4.22 succ/233m/nojunit (aws); 4.19 succ/171m, 4.20 succ/168m, 4.21 succ/169m, 4.22 succ/221m, 5.0 succ/233m (gcp). All three of 4.18.61's blocking jobs are upgrade variants, so their missing JUnit is the normal state of that job family and carries no diagnostic information. The 2026-11-27 note that claimed to have "validated the baseline" against 4.19 nightly 2026-11-24-024702 drew the comparison against non-upgrade jobs and so compared unlike with unlike.
+    DECISION: accept 4.18.61 despite aggregated=true / accepted=false and 3 QE blocking jobs at 0/3 BO3 (9/9 attempts). Failures assessed as CI infrastructure, not a product regression in the payload.
 
-    WHAT THE EVIDENCE ACTUALLY SHOWS. Two distinct infrastructure failure modes on branches <=4.18, neither a product regression:
-    (1) GCP install failures. GCP jobs on 4.12/4.13/4.14/4.17/4.18 are 0/6 each, no JUnit, 35-142m against 168-221m for a passing GCP run on >=4.19. The suite never starts. On >=4.19 this occurs occasionally and clears on retry; on old branches it never clears.
-    (2) Jobs failing with passing tests. On the 11-29 4.18 nightly, azure-ipi-fips reported 105 tests / 0 failures / 0 errors and aws-ipi-disruptive 8 tests / 0 failures - and BOTH were marked failure. aws-ipi had only 2/105 failures, both ROSA/OSD sig-network-edge (ALBO install 51189, ExtDNS 48138). The 4.18 branch's test content is healthy; something after the tests is failing the job.
+    EVIDENCE SUPPORTING THE WAIVER:
+    1. GCP job - root cause CONFIRMED with direct GCS log evidence via openshift/release PR #89570: Red Hat IT enforcement of org policy customConstraints/custom.denyCostlyMachineTypes on the gcp-sustaining-autorelease-412 cluster profile from ~2026-11-23. Jobs die in ipi-install-install with "googleapi: Error 412: Operation denied by org policy", before the payload is pulled. 4.18.61's upgrade-from-stable-4.18-gcp-ipi matches exactly (0/3, 56-58m, no JUnit). Fix written for 4.12-4.18 but NOT merged as of this decision.
+    2. The 4.18/4.19 pass-fail boundary measured across the record branch is explained by cluster profiles, not branch age or payload: <=4.18 run on aws/gcp-sustaining-autorelease-412 + openshift-org-azure, >=4.19 on aws/gcp/azure-autorelease-qe.
+    3. This payload passed everything run outside the affected profiles: Release Controller upgrade and upgrade-minor both Succeeded on public Prow, exercising the real upgrade path; image-consistency-check passed on public Prow (855 images in MR 1254, 0 unhealthy); push-to-cdn-staging passed.
+    4. On the 11-29 4.18 nightly, azure-ipi-fips reported 105 tests 0 failures 0 errors and aws-ipi-disruptive 8 tests (3 run, 5 skipped) 0 failures, yet both jobs were marked failure - job-level failures with healthy test content.
+    5. stage-testing subsequently PASSED on 2026-12-01T00:12Z (92m) on aws-sustaining-autorelease-412 after three failures, showing the AWS sustaining profile is serviceable and the earlier failures were transient.
 
-    MAPPING TO 4.18.61's THREE BLOCKING JOBS (normal upgrade runtime ~170-220m):
-    - upgrade-from-stable-4.17-aws-ipi 64/66/47m - roughly a third of normal length; the 4.17 nightly in the same window died at an almost identical 64/66/67m, as did its other job types (~55-65m), which is the outage-window signature.
-    - upgrade-from-stable-4.18-gcp-ipi 56/56/58m - mode (1), GCP install.
-    - upgrade-from-stable-4.18-azure-ipi-fips 213/197/191m - full length, then failed; matches mode (2).
-    All three are explicable as infrastructure. None requires a product defect.
+    LIMITS OF THE EVIDENCE - RECORDED DELIBERATELY:
+    - Only 1 of the 3 blocking jobs has a confirmed root cause. The aws (aws-sustaining-autorelease-412) and azure-ipi-fips (openshift-org-azure) failures remain UNEXPLAINED.
+    - No Prow log was ever obtained for any failed job. gs://qe-private-deck returned 403 throughout (anonymous GCS, deck UI, and the lead's account); GCS_CRED_FILE was never set. Every conclusion about aws and azure is inference from timings and cross-line comparison.
+    - stage-testing's pass unblocked the release but explained nothing; its three prior failures have no diagnosis.
+    - Two earlier analyses of this task were retracted on 2026-11-30 - notably the claim that missing JUnit proved early job death, which is void because upgrade-from-stable-* jobs never emit testResultSummary even when they pass. Readers should not rely on notes superseded above.
 
-    UNCHANGED CORROBORATION: this payload's Release Controller upgrade and upgrade-minor jobs Succeeded on public Prow, and image-consistency-check passed on public Prow (855 images, 0 unhealthy). Failures track the fleet and branch, never the payload.
-
-    ASSESSMENT: RECOMMEND ACCEPT - waivable CI infrastructure defects on branches <=4.18. Confidence HIGH, and now resting on positive evidence (passing test suites inside failing jobs) rather than on the absence of an artifact that was never going to be present.
-
-    NOTE ON LOG ACCESS: the blocker filed 2026-11-26 asks for gs://qe-private-deck logs before waiving. Re-verified today - anonymous GCS and the deck UI both return 403. The question that access was meant to settle has now been answered from the record branch instead, so it need no longer gate the decision.
-
-    CRITICAL PATH UNCHANGED: stage-testing must still pass before change-advisory-status. Attempt 3 (Prow 18d051ac) was at 72+ minutes and still running at 09:53Z, already well past the ~51m and ~47.5m at which attempts 1 and 2 died. Release 2026-Dec-03, approval due ~Dec-02.
+    RESIDUAL RISK ACCEPTED: 4.18.61 ships without QE blocking-test coverage on aws and azure upgrade paths for this payload. Mitigation relied upon is the public-Prow Release Controller upgrade coverage in point 3.
 - name: analyze-candidate-build
   status: In Progress
   started_at: '2026-11-26T11:20:25Z'
