@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.61
 created_at: '2026-11-25T17:00:13Z'
-updated_at: '2026-11-30T22:40:18Z'
+updated_at: '2026-12-01T11:45:32Z'
 metadata:
   jira_ticket: ART-26581
   advisory_ids:
@@ -68,20 +68,16 @@ tasks:
     2026-11-26T11:26:51Z: INFO: Added image health summary to MR 1254
     2026-11-26T11:26:51Z: INFO: task [Image Consistency Check] status is changed to [Pass]
 - name: stage-testing
-  status: In Progress
+  status: Pass
   started_at: '2026-11-30T22:39:29Z'
-  completed_at: null
+  completed_at: '2026-12-01T11:45:31Z'
   result: |-
-    2026-11-30T22:39:29Z: WARNING: Optional environment variable not set: JENKINS_USER
-    2026-11-30T22:39:29Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
-    2026-11-30T22:39:31Z: INFO: Initialized StateBox for release 4.18.61 at openshift/release-tests/z-stream/_releases/4.18/statebox/4.18.61.yaml
-    2026-11-30T22:39:31Z: INFO: Triggering stage testing Prow job
-    2026-11-30T22:39:32Z: INFO: Loaded state from _releases/4.18/statebox/4.18.61.yaml (SHA: 23a45f2b)
-    2026-11-30T22:39:32Z: INFO: Stage release succeeded (verified by label)
-    2026-11-30T22:39:32Z: INFO: task [Stage Testing] status is changed to [In Progress]
-    2026-11-30T22:39:37Z: INFO: Triggered stage testing Prow job: c430d346-4fab-4b1f-91e4-4a6e53527ce4
-    2026-11-30T22:39:37Z: INFO: Prow job URL: https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.18-stage-testing-e2e-aws-ipi/2127533081135943680
-    2026-11-30T22:39:39Z: INFO: sent slack message to <#team-qe-release>
+    2026-12-01T11:45:29Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-12-01T11:45:29Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-12-01T11:45:30Z: INFO: Initialized StateBox for release 4.18.61 at openshift/release-tests/z-stream/_releases/4.18/statebox/4.18.61.yaml
+    2026-12-01T11:45:30Z: INFO: Checking stage testing Prow job status for job ID: c430d346-4fab-4b1f-91e4-4a6e53527ce4
+    2026-12-01T11:45:31Z: INFO: Job state: success, URL: https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.18-stage-testing-e2e-aws-ipi/2127533081135943680
+    2026-12-01T11:45:31Z: INFO: task [Stage Testing] status is changed to [Pass]
 - name: analyze-promoted-build
   status: In Progress
   started_at: '2026-11-30T12:17:32Z'
