@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.61
 created_at: '2026-11-25T17:00:13Z'
-updated_at: '2026-12-01T12:48:54Z'
+updated_at: '2026-12-01T12:49:18Z'
 metadata:
   jira_ticket: ART-26581
   advisory_ids:
@@ -102,19 +102,19 @@ tasks:
 
     RESIDUAL RISK ACCEPTED: 4.18.61 ships without QE blocking-test coverage on aws and azure upgrade paths for this payload. Mitigation relied upon is the public-Prow Release Controller upgrade coverage in point 3.
 - name: analyze-candidate-build
-  status: In Progress
+  status: Pass
   started_at: '2026-11-26T11:20:25Z'
-  completed_at: null
+  completed_at: '2026-12-01T12:49:18Z'
   result: |-
-    REVISED ANALYSIS (2026-11-26, supersedes earlier note). Candidate build 4.18.0-0.nightly-2026-11-24-160912: aggregated=true, accepted=false. All 6 QE blocking jobs failed 0/3 BO3 (18/18 attempts) across aws-ipi, azure-ipi-fips, gcp-ipi, aws-ipi-disruptive, upgrade-from-stable-4.17-gcp-ipi, upgrade-from-stable-4.18-aws-ipi. Zero JUnit artifacts on any attempt.
+    Closed Pass 2026-12-01T11:46Z alongside the analyze-promoted-build waiver. Informational task - it never gated the pipeline.
 
-    CORRECTION to prior note: missing testResultSummary is not on its own proof of early job death (passing z-streams also lack the field). For FAILED jobs it does indicate no JUnit was produced - baseline validated against 4.19 nightly 2026-11-24-024702 where 4/6 failed jobs DO carry summaries.
+    Candidate build 4.18.0-0.nightly-2026-11-24-160912: aggregated=true, accepted=false, all 6 QE blocking jobs 0/3 BO3 (18/18). Same assessment as the promoted build: CI infrastructure, not a product regression.
 
-    Shares the same signature as the promoted build 4.18.61 and as two other unrelated z-streams (4.12.104, 4.19.57) whose jobs ran 2026-11-25 - all 100% failure, zero JUnit, all platforms. Points to QE CI infrastructure rather than a 4.18 product regression.
+    Notable detail recorded for future reference: 3 of the 6 job types (aws-ipi, azure-ipi-fips, gcp-ipi) died in 14-18 SECONDS on 2026-11-25 (11:24Z and retries at 11:33Z) - unambiguous infrastructure, the jobs never started. The other 3 ran 53-70m. The GCP failures are explained by the org-policy root cause confirmed in openshift/release PR #89570 (custom.denyCostlyMachineTypes on gcp-sustaining-autorelease-412 from ~2026-11-23).
 
-    LIMITATION: Prow artifacts unreadable (GCS_CRED_FILE unset; [EMAIL_REDACTED] gets 403 on gs://qe-private-deck). Root cause inferred, not log-confirmed.
+    Correction carried forward: earlier notes on this task argued from "zero JUnit artifacts". That argument is void - upgrade-from-stable-* jobs never populate testResultSummary even when they pass. It formed no part of the final assessment.
 
-    ASSESSMENT: RECOMMEND ACCEPT (waivable - QE CI infrastructure failure). Informational only; does not gate the pipeline. Awaiting release lead decision.
+    Limits: no Prow log was ever obtained (gs://qe-private-deck 403 throughout, GCS_CRED_FILE unset). The aws and azure failures remain unexplained.
 issues:
 - issue: 'Build test analysis held pending Prow log access: all 3 QE blocking jobs
     failed 0/3 BO3 with zero JUnit artifacts. Root cause cannot be confirmed because
