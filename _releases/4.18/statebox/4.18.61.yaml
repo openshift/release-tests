@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.61
 created_at: '2026-11-25T17:00:13Z'
-updated_at: '2026-12-01T12:48:36Z'
+updated_at: '2026-12-01T12:48:54Z'
 metadata:
   jira_ticket: ART-26581
   advisory_ids:
@@ -127,11 +127,23 @@ issues:
     read access, or have ART/CI supply build-log.txt for the 3 failed jobs, then confirm
     infra vs product regression before waiving.'
   reported_at: '2026-11-26T11:56:16Z'
-  resolved: false
-  resolution: null
+  resolved: true
+  resolution: 'Closed on 2026-12-01T11:46Z by release lead decision to waive analyze-promoted-build,
+    NOT because the log access it requested was obtained. Recording this honestly:
+    gs://qe-private-deck returned 403 throughout (anonymous GCS, deck UI and the lead''s
+    account) and GCS_CRED_FILE was never set, so no Prow log for any failed job was
+    ever read. What changed is that the infra-vs-product question was answered by
+    other means for one of the three jobs: openshift/release PR #89570 supplies direct
+    GCS log evidence that org policy customConstraints/custom.denyCostlyMachineTypes
+    on the gcp-sustaining-autorelease-412 profile kills these jobs in ipi-install-install
+    from ~2026-11-23, matching the GCP blocking job exactly; and the measured 4.18/4.19
+    boundary is explained by cluster profiles rather than payload. The aws and azure
+    failures remain unexplained and the waiver was taken with that gap stated. See
+    the analyze-promoted-build task result for the full decision record and its limits.'
   blocker: true
   related_tasks:
   - analyze-promoted-build
+  resolved_at: '2026-12-01T12:48:54Z'
 - issue: 'Automation: oar image-consistency-check status query hangs. Calling it with
     job_id ebbad08c-273f-4508-857c-c2e65b1342ae produced no output for 300s and was
     aborted twice, leaving the task stuck at In Progress in StateBox. The underlying
