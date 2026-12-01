@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.16.76
 created_at: '2026-11-26T23:00:10Z'
-updated_at: '2026-11-30T16:43:50Z'
+updated_at: '2026-12-01T15:00:45Z'
 metadata:
   jira_ticket: ART-26617
   advisory_ids:
@@ -78,4 +78,14 @@ tasks:
     2026-11-30T16:42:24Z: INFO: Checking stage testing Prow job status for job ID: 2c131dea-4bff-4a2e-b507-5bb63144bf38
     2026-11-30T16:42:24Z: INFO: Job state: success, URL: https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.16-stage-testing-e2e-aws-ipi/2127401800599343104
     2026-11-30T16:42:24Z: INFO: task [Stage Testing] status is changed to [Pass]
+- name: analyze-promoted-build
+  status: Pass
+  started_at: '2026-11-30T18:27:08Z'
+  completed_at: '2026-11-30T18:27:08Z'
+  result: |-
+    Promoted build 4.16.76 gate: aggregated=true, accepted=false (3/3 blocking jobs failed BO3 0/3). Deep investigation across 12 total job executions (4 attempts per job, including manual retries on 2026-11-30) found NO product-related failures:
+    - GCP (upgrade-from-stable-4.16-gcp-ipi-f999): root cause was GCP org policy customConstraints/custom.denyCostlyMachineTypes blocking installer machine type. Fixed upstream via openshift/release PR #89570 (merged 2026-11-30T18:27:08Z, pins e2-standard-8). Retry after merge: ipi-install-install and full test/upgrade suite PASSED cleanly; only send-results-to-reportportal failed again (see below).
+    - AWS (upgrade-from-stable-4.15-aws-ipi-f999): attempt 1 had a real transient infra install failure (ipi-install-install); attempts 2-4 (incl. manual retry) passed the full test/upgrade suite cleanly, only send-results-to-reportportal failed.
+    - Azure FIPS (upgrade-from-stable-4.16-azure-ipi-fips-f999): all 4/4 attempts passed the full test/upgrade/FIPS suite cleanly; only send-results-to-reportportal failed every time.
+    Common failure across 9/12 runs: gcloud auth activate-service-account --key-file /var/run/datarouter/gcs_sa_openshift-ci-private never succeeds (10 retries over ~20min, then step times out). Confirmed persistent CI infrastructure credential issue (not ReportPortal server, not product), reproduced identically across 3 platforms over 2026-11-27 to 2026-11-30. WAIVED by release lead (macastil) on 2026-11-30 based on this evidence. Pipeline intentionally held before image-signed-check/change-advisory-status pending TFA execution by release lead.
 issues: []
