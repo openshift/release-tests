@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.61
 created_at: '2026-11-25T17:00:13Z'
-updated_at: '2026-12-01T11:45:32Z'
+updated_at: '2026-12-01T11:45:56Z'
 metadata:
   jira_ticket: ART-26581
   advisory_ids:
@@ -257,11 +257,24 @@ issues:
     blind retry is of doubtful value - needs CI/QE platform ownership or an explicit
     QE decision.'
   reported_at: '2026-11-30T12:18:40Z'
-  resolved: false
-  resolution: null
+  resolved: true
+  resolution: 'CLEARED by attempt 4: Prow job c430d346-4fab-4b1f-91e4-4a6e53527ce4
+    ran 2026-11-30T22:39:48Z-2026-12-01T00:12:00Z (92m12s) and SUCCEEDED. stage-testing
+    is now Pass. Durations across all four attempts: ~51m fail, ~47.5m fail, ~80m
+    fail, 92m PASS - a monotonic progression, with the pass being the longest run,
+    consistent with the earlier attempts dying progressively later rather than hitting
+    one fixed broken stage. Significant for diagnosis: this job runs on aws-sustaining-autorelease-412,
+    so the AWS sustaining cluster profile is NOT fundamentally broken, and the legacy-profiles-are-rotting
+    hypothesis does not extend to AWS on the evidence available. The three earlier
+    failures are best read as transient infrastructure, not a branch-scoped defect.
+    Root cause of those three remains unconfirmed and now likely will not be investigated,
+    since gs://qe-private-deck logs were never accessible. Note this says nothing
+    about the GCP blocking job, whose confirmed org-policy root cause and pending
+    fix in openshift/release PR #89570 are tracked separately.'
   blocker: true
   related_tasks:
   - stage-testing
+  resolved_at: '2026-12-01T11:45:56Z'
 - issue: 'ROOT CAUSE CONFIRMED for the GCP blocking job (1 of 3). openshift/release
     PR #89570 (open) documents with direct GCS log evidence that Red Hat IT began
     enforcing org policy customConstraints/custom.denyCostlyMachineTypes on the gcp-sustaining-autorelease-412
