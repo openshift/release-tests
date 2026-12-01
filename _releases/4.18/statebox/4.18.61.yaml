@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.61
 created_at: '2026-11-25T17:00:13Z'
-updated_at: '2026-12-01T12:49:18Z'
+updated_at: '2026-12-01T12:49:31Z'
 metadata:
   jira_ticket: ART-26581
   advisory_ids:
@@ -115,6 +115,19 @@ tasks:
     Correction carried forward: earlier notes on this task argued from "zero JUnit artifacts". That argument is void - upgrade-from-stable-* jobs never populate testResultSummary even when they pass. It formed no part of the final assessment.
 
     Limits: no Prow log was ever obtained (gs://qe-private-deck 403 throughout, GCS_CRED_FILE unset). The aws and azure failures remain unexplained.
+- name: image-signed-check
+  status: Pass
+  started_at: '2026-12-01T12:49:28Z'
+  completed_at: '2026-12-01T12:49:29Z'
+  result: |-
+    2026-12-01T12:49:28Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-12-01T12:49:28Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-12-01T12:49:28Z: INFO: task [Image Signed Check] status is changed to [In Progress]
+    2026-12-01T12:49:28Z: INFO: Getting digest from https://amd64.ocp.releases.ci.openshift.org/api/v1/releasestream/4-stable/release/4.18.61
+    2026-12-01T12:49:29Z: INFO: Image Digest: sha256:ebf942cf4845cc4ecf37f790926cf12ed80abe0f2f6396ca8866d35f7fcc4d08
+    2026-12-01T12:49:29Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=ebf942cf4845cc4ecf37f790926cf12ed80abe0f2f6396ca8866d35f7fcc4d08/signature-1
+    2026-12-01T12:49:29Z: INFO: Signature check PASSED
+    2026-12-01T12:49:29Z: INFO: task [Image Signed Check] status is changed to [Pass]
 issues:
 - issue: 'Build test analysis held pending Prow log access: all 3 QE blocking jobs
     failed 0/3 BO3 with zero JUnit artifacts. Root cause cannot be confirmed because
