@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.12.104
 created_at: '2026-11-25T13:01:45Z'
-updated_at: '2026-11-30T20:28:15Z'
+updated_at: '2026-12-01T14:17:49Z'
 metadata:
   jira_ticket: ART-0
   advisory_ids:
@@ -85,6 +85,26 @@ tasks:
     2026-11-30T20:28:13Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=550cd847b7043405af1f0b4d7e8878085429fdb100f7accf3843d076dd06c6cc/signature-1
     2026-11-30T20:28:13Z: INFO: Signature check PASSED
     2026-11-30T20:28:13Z: INFO: task [Image Signed Check] status is changed to [Pass]
+- name: analyze-promoted-build
+  status: Pass
+  started_at: '2026-12-01T14:17:49Z'
+  completed_at: '2026-12-01T14:17:49Z'
+  result: |-
+    All 3 QE blocking platforms (AWS, Azure, GCP) now have clean test coverage against stable 4.12.104.
+
+    Original Nov 25 attempts (aws-ipi-f999, gcp-ipi-custom-type-f999, azure-upi-f999, all upgrade-from-stable-4.12) failed 3/3 BO3 due to infra issues, not product defects:
+    - AWS: sustaining-aws-412 DNS/bootstrap failure (Test Platform team confirmed fixed).
+    - GCP: customConstraints/custom.denyCostlyMachineTypes org policy blocking custom-4-16384 machine type (fixed via openshift/release#89570, merged 2026-11-30).
+    - Azure: same infra-class failure pattern, not individually root-caused.
+
+    Re-run against 4.12.104 after fixes landed:
+    - AWS upgrade (job e7e9c4db): 100% clean, 0 failures.
+    - AWS e2e (job dc081325): 2 LEVEL0/High test failures (OCP-48138, OCP-51189) - confirmed non-product: job sets SKIP_QE_APP_REGISTRY=true, so QE catalog source never deployed, causing ALBO/ExtDNS operator subscription failures. Same known gap previously seen on 4.20.48.
+    - Azure upgrade (job 87ed5776): 100% clean, 0 failures. Only send-results-to-reportportal failed (known ReportPortal decommissioning issue, disregarded per release lead).
+    - GCP upgrade retry 1 (job 905b1e4a): install succeeded (confirms machine-type fix works), but job failed on unrelated node DiskPressure eviction before test content ran.
+    - GCP upgrade retry 2 (job fbd6fed4): 100% clean, every step including full upgrade sequence succeeded. Only send-results-to-reportportal failed (same ReportPortal issue, disregarded).
+
+    Conclusion: zero product-blocking failures across all platforms. The only LEVEL0 failures found (OCP-48138, OCP-51189) are a pre-existing CI job-configuration gap, not a 4.12.104 defect. Release lead approved proceeding.
 issues:
 - issue: |
     Found 1 missed CVE tracker bugs in advisories
