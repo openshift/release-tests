@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.12.104
 created_at: '2026-11-25T13:01:45Z'
-updated_at: '2026-12-01T14:18:06Z'
+updated_at: '2026-12-02T08:26:08Z'
 metadata:
   jira_ticket: ART-0
   advisory_ids:
@@ -113,6 +113,27 @@ tasks:
     Informational/parallel track - does not gate the pipeline per workflow spec. Candidate nightly 4.12.0-0.nightly-2026-11-25-074700's own informing jobs (aws-sdn-serial, driver-toolkit, fips-scan, metal-ipi-ovn-ipv4/ipv6) all passed cleanly at promotion time.
 
     Marked Pass alongside analyze-promoted-build based on the same comprehensive re-test evidence gathered against the promoted stable build 4.12.104: all 3 QE blocking platforms (AWS, Azure, GCP) clean after infra fixes (sustaining-aws-412 DNS issue, GCP denyCostlyMachineTypes org policy via openshift/release#89570). Only non-product finding: 2 LEVEL0/High failures (OCP-48138, OCP-51189) on AWS e2e, confirmed caused by SKIP_QE_APP_REGISTRY=true in that job's config (QE catalog source not deployed), not a payload defect. See analyze-promoted-build result for full details.
+- name: change-advisory-status
+  status: In Progress
+  started_at: '2026-12-02T08:25:58Z'
+  completed_at: null
+  result: |-
+    2026-12-02T08:25:58Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-12-02T08:25:58Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-12-02T08:25:58Z: INFO: task [Change Advisory Status] status is changed to [In Progress]
+    2026-12-02T08:26:03Z: INFO: rpm advisory does not have RHCOS build, skip checking kernel tag
+    2026-12-02T08:26:03Z: INFO: RHCOS nvr is rhcos-x86_64-412.86.202611210344-0
+    2026-12-02T08:26:04Z: INFO: The commit metadata is kernel-4.18.0-372.229.1.el8_6
+    2026-12-02T08:26:04Z: INFO: Tags of this build is [{'arches': '', 'id': 85369, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-8.6.0-z-candidate', 'perm': 'rhel8-gate', 'perm_id': 65}, {'arches': '', 'id': 106214, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.12-rhel-8-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 121309, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'early-kernel-candidate', 'perm': None, 'perm_id': None}]
+    2026-12-02T08:26:05Z: INFO: Successfully approved MR 1255
+    2026-12-02T08:26:05Z: INFO: Successfully added QE approval to MR 1255
+    2026-12-02T08:26:06Z: INFO: Checking accessiblity of metadata url https://access.redhat.com/errata/RHSA-2026:103514
+    2026-12-02T08:26:06Z: INFO: The metadata url is not accessible
+    2026-12-02T08:26:06Z: INFO: Payload metadata URL not accessible immediately, scheduling background check...
+    2026-12-02T08:26:06Z: INFO: Environment for background process - OAR_SLACK_CHANNEL: None, OAR_SLACK_THREAD: None
+    2026-12-02T08:26:06Z: INFO: Background metadata checker process started (PID: 457214) - running independently after parent exit
+    2026-12-02T08:26:06Z: INFO: Process output redirected to: /tmp/oar_logs/metadata_checker_4.12_20261202_032606.log
+    2026-12-02T08:26:07Z: INFO: Background metadata checker process started. Task status will be updated when metadata URL becomes accessible.
 issues:
 - issue: |
     Found 1 missed CVE tracker bugs in advisories
