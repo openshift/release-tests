@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.16.76
 created_at: '2026-11-26T23:00:10Z'
-updated_at: '2026-12-01T16:45:44Z'
+updated_at: '2026-12-02T14:36:51Z'
 metadata:
   jira_ticket: ART-26617
   advisory_ids:
@@ -98,4 +98,17 @@ tasks:
     - GCP (gcp-ipi-f999, upgrade-from-stable-4.15-gcp-ipi-f999): same GCP org policy block as promoted build (customConstraints/custom.denyCostlyMachineTypes). Already fixed upstream via openshift/release PR #89570 (merged 2026-11-30, after this candidate run of 2026-11-26) - expected resolved for future candidate builds.
     - Azure FIPS (azure-ipi-fips-f999): only job that ran the real test suite. 19-21/102 openshift-extended-test failures, 100% identical failure set across both completed attempts (19/19 overlap) - deterministic, not flaky. Root cause confirmed via extended.log: oc exec calls panic with "opensslcrypto: can't initialize OpenSSL : openssl: can't retrieve OpenSSL version", exit code 255. This is a known class of issue (Go strictfipsruntime binaries failing to dynamically load libcrypto.so on FIPS-enabled hosts) - matches Red Hat Bugzilla RHEL-45931 (OCP 4.17 CI aws-e2e-fips jobs, same panic, same exit code 255, golang-1.22.4-2.el9) and openshift/external-dns-operator PR #600 (same panic class, fixed by adding openssl-libs to image). Test automation/FIPS-runtime tooling issue, not a storage CSI driver or OpenShift product defect. Panic observed across unrelated test areas too (etcd, OLM, monitoring, cert-manager) whenever oc exec is used, confirming it is not storage-specific.
     WAIVED by release lead (macastil) on 2026-12-01 based on this evidence. Pipeline intentionally held before image-signed-check/change-advisory-status pending explicit release lead confirmation (TFA execution in progress).
+- name: image-signed-check
+  status: Pass
+  started_at: '2026-12-02T14:36:47Z'
+  completed_at: '2026-12-02T14:36:49Z'
+  result: |-
+    2026-12-02T14:36:47Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-12-02T14:36:47Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-12-02T14:36:47Z: INFO: task [Image Signed Check] status is changed to [In Progress]
+    2026-12-02T14:36:47Z: INFO: Getting digest from https://amd64.ocp.releases.ci.openshift.org/api/v1/releasestream/4-stable/release/4.16.76
+    2026-12-02T14:36:49Z: INFO: Image Digest: sha256:a99a7082834b7fd9598c008ca19a53137dda75085ffd6d5b78a77e5d2685a729
+    2026-12-02T14:36:49Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=a99a7082834b7fd9598c008ca19a53137dda75085ffd6d5b78a77e5d2685a729/signature-1
+    2026-12-02T14:36:49Z: INFO: Signature check PASSED
+    2026-12-02T14:36:49Z: INFO: task [Image Signed Check] status is changed to [Pass]
 issues: []
