@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.14.79
 created_at: '2026-11-27T19:00:07Z'
-updated_at: '2026-12-01T16:22:36Z'
+updated_at: '2026-12-02T19:38:00Z'
 metadata:
   jira_ticket: ART-26631
   advisory_ids:
@@ -95,6 +95,27 @@ tasks:
     2026-12-01T16:22:35Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=90031ea7350b484ed4cf8d83f23a70b06ba17f1a11416685bd43aa963ac1cd3b/signature-1
     2026-12-01T16:22:35Z: INFO: Signature check PASSED
     2026-12-01T16:22:35Z: INFO: task [Image Signed Check] status is changed to [Pass]
+- name: change-advisory-status
+  status: In Progress
+  started_at: '2026-12-02T19:37:50Z'
+  completed_at: null
+  result: |-
+    2026-12-02T19:37:50Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-12-02T19:37:50Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-12-02T19:37:50Z: INFO: task [Change Advisory Status] status is changed to [In Progress]
+    2026-12-02T19:37:55Z: INFO: rpm advisory does not have RHCOS build, skip checking kernel tag
+    2026-12-02T19:37:55Z: INFO: RHCOS nvr is rhcos-x86_64-414.92.202611251728-0
+    2026-12-02T19:37:55Z: INFO: The commit metadata is kernel-5.14.0-284.205.1.el9_2
+    2026-12-02T19:37:55Z: INFO: Tags of this build is [{'arches': '', 'id': 107800, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.2.0-z-candidate', 'perm': 'rhel9-gate', 'perm_id': 81}, {'arches': '', 'id': 114086, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.13-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 119081, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.14-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 121309, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'early-kernel-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 121788, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.15-rhel-9-candidate', 'perm': None, 'perm_id': None}]
+    2026-12-02T19:37:56Z: INFO: Successfully approved MR 1263
+    2026-12-02T19:37:56Z: INFO: Successfully added QE approval to MR 1263
+    2026-12-02T19:37:57Z: INFO: Checking accessiblity of metadata url https://access.redhat.com/errata/RHSA-2026:104058
+    2026-12-02T19:37:57Z: INFO: The metadata url is not accessible
+    2026-12-02T19:37:57Z: INFO: Payload metadata URL not accessible immediately, scheduling background check...
+    2026-12-02T19:37:57Z: INFO: Environment for background process - OAR_SLACK_CHANNEL: None, OAR_SLACK_THREAD: None
+    2026-12-02T19:37:57Z: INFO: Background metadata checker process started (PID: 464399) - running independently after parent exit
+    2026-12-02T19:37:57Z: INFO: Process output redirected to: /tmp/oar_logs/metadata_checker_4.14_20261202_143757.log
+    2026-12-02T19:37:58Z: INFO: Background metadata checker process started. Task status will be updated when metadata URL becomes accessible.
 issues:
 - issue: |
     Found 22 missed CVE tracker bugs in shipments
