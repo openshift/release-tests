@@ -53,7 +53,28 @@
         "jobStartTime": "2026-12-03T05:24:06Z",
         "jobID": "fbdeb7a1-5900-4dba-b105-b59021de8035",
         "jobURL": "https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-azure-ipi-fips-f999/2128359600720711680",
-        "jobState": "pending"
+        "jobState": "success",
+        "jobCompletionTime": "2026-12-03T08:49:42Z",
+        "testResultSummary": {
+          "openshift-extended-test": {
+            "total": 113,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 32
+          },
+          "cucushift-e2e": {
+            "total": 20,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "openshift-extended-test-supplementary": {
+            "total": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        }
       },
       "retriedJobs": []
     },
@@ -63,9 +84,47 @@
         "jobStartTime": "2026-12-03T05:24:11Z",
         "jobID": "d7d394e8-f72f-4142-8cbf-e74783794869",
         "jobURL": "https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-gcp-ipi-f999/2128359622006804480",
-        "jobState": "pending"
+        "jobState": "failure",
+        "jobCompletionTime": "2026-12-03T08:30:43Z",
+        "testResultSummary": {
+          "openshift-extended-test": {
+            "total": 113,
+            "failures": 2,
+            "errors": 0,
+            "skipped": 29,
+            "failingScenarios": [
+              "[sig-networking] SDN udn/default multicast Author:yingwang-LEVEL0-High-78447-udn pods should/should not receive multicast traffic when enable/disable multicast.",
+              "[sig-operators] OLM v1 opeco should Author:xzha-LEVEL0-ROSA-OSD_CCS-ARO-ConnectedOnly-NonHyperShiftHOST-High-74948-catalog offer the operator content through https server"
+            ]
+          },
+          "cucushift-e2e": {
+            "total": 20,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "openshift-extended-test-supplementary": {
+            "total": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        }
       },
-      "retriedJobs": []
+      "retriedJobs": [
+        {
+          "jobStartTime": "2026-12-03T09:33:34Z",
+          "jobID": "2e7e47de-51a5-4d04-9fd3-754eb7d62bc0",
+          "jobURL": "https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-gcp-ipi-f999/2128422380157014016",
+          "jobState": "pending"
+        },
+        {
+          "jobStartTime": "2026-12-03T09:33:39Z",
+          "jobID": "70efec5e-a2c3-444e-a6cc-ed2235b12473",
+          "jobURL": "https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-gcp-ipi-f999/2128422401464078336",
+          "jobState": "pending"
+        }
+      ]
     },
     {
       "jobName": "periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-aws-ipi-disruptive-f999",
