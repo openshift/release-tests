@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.17.61
 created_at: '2026-12-02T13:00:10Z'
-updated_at: '2026-12-03T14:42:06Z'
+updated_at: '2026-12-03T14:45:59Z'
 metadata:
   jira_ticket: ART-26766
   advisory_ids:
@@ -53,13 +53,20 @@ tasks:
 - name: image-consistency-check
   status: Pass
   started_at: '2026-12-03T05:25:15Z'
-  completed_at: '2026-12-03T05:36:51Z'
-  result: 'Prow job 39719605-3883-4ae3-8047-1099f4b099cc completed SUCCESS. Job: periodic-ci-openshift-release-tests-main-image-consistency-check
-    build 2128359901167095808. Started 2026-12-03T05:25:18Z, finished 2026-12-03T05:36:51Z
-    (11 min). Verified directly from GCS finished.json: {"passed": true, "result":
-    "SUCCESS"}. Status recorded via oar_update_task_status because oar_image_consistency_check
-    status-check calls exceeded the 300s MCP idle timeout twice without returning;
-    the underlying job result is authoritative and unambiguous.'
+  completed_at: '2026-12-03T14:45:58Z'
+  result: |-
+    2026-12-03T14:36:42Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-12-03T14:36:42Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-12-03T14:36:44Z: INFO: Initialized StateBox for release 4.17.61 at openshift/release-tests/z-stream/_releases/4.17/statebox/4.17.61.yaml
+    2026-12-03T14:36:44Z: INFO: Checking image consistency check Prow job status for job ID: 39719605-3883-4ae3-8047-1099f4b099cc
+    2026-12-03T14:36:44Z: INFO: Job state: success, URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2128359901167095808
+    2026-12-03T14:36:44Z: INFO: Starting image health check for shipment MR 1289
+    2026-12-03T14:36:44Z: INFO: Stage release succeeded (verified by label)
+    2026-12-03T14:36:44Z: INFO: Processing MR 1289
+    2026-12-03T14:36:48Z: INFO: Found 854 images to check
+    2026-12-03T14:45:58Z: INFO: Completed image health check. Scanned 854 images, found 0 unhealthy
+    2026-12-03T14:45:58Z: INFO: Added image health summary to MR 1289
+    2026-12-03T14:45:58Z: INFO: task [Image Consistency Check] status is changed to [Pass]
 - name: stage-testing
   status: Pass
   started_at: '2026-12-03T05:25:36Z'
