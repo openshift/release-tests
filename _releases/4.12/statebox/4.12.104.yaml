@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.12.104
 created_at: '2026-11-25T13:01:45Z'
-updated_at: '2026-12-02T08:26:08Z'
+updated_at: '2026-12-03T08:58:48Z'
 metadata:
   jira_ticket: ART-0
   advisory_ids:
@@ -114,26 +114,162 @@ tasks:
 
     Marked Pass alongside analyze-promoted-build based on the same comprehensive re-test evidence gathered against the promoted stable build 4.12.104: all 3 QE blocking platforms (AWS, Azure, GCP) clean after infra fixes (sustaining-aws-412 DNS issue, GCP denyCostlyMachineTypes org policy via openshift/release#89570). Only non-product finding: 2 LEVEL0/High failures (OCP-48138, OCP-51189) on AWS e2e, confirmed caused by SKIP_QE_APP_REGISTRY=true in that job's config (QE catalog source not deployed), not a payload defect. See analyze-promoted-build result for full details.
 - name: change-advisory-status
-  status: In Progress
+  status: Pass
   started_at: '2026-12-02T08:25:58Z'
-  completed_at: null
+  completed_at: '2026-12-03T08:58:47Z'
   result: |-
-    2026-12-02T08:25:58Z: WARNING: Optional environment variable not set: JENKINS_USER
-    2026-12-02T08:25:58Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
-    2026-12-02T08:25:58Z: INFO: task [Change Advisory Status] status is changed to [In Progress]
-    2026-12-02T08:26:03Z: INFO: rpm advisory does not have RHCOS build, skip checking kernel tag
-    2026-12-02T08:26:03Z: INFO: RHCOS nvr is rhcos-x86_64-412.86.202611210344-0
-    2026-12-02T08:26:04Z: INFO: The commit metadata is kernel-4.18.0-372.229.1.el8_6
-    2026-12-02T08:26:04Z: INFO: Tags of this build is [{'arches': '', 'id': 85369, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-8.6.0-z-candidate', 'perm': 'rhel8-gate', 'perm_id': 65}, {'arches': '', 'id': 106214, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.12-rhel-8-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 121309, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'early-kernel-candidate', 'perm': None, 'perm_id': None}]
-    2026-12-02T08:26:05Z: INFO: Successfully approved MR 1255
-    2026-12-02T08:26:05Z: INFO: Successfully added QE approval to MR 1255
-    2026-12-02T08:26:06Z: INFO: Checking accessiblity of metadata url https://access.redhat.com/errata/RHSA-2026:103514
-    2026-12-02T08:26:06Z: INFO: The metadata url is not accessible
-    2026-12-02T08:26:06Z: INFO: Payload metadata URL not accessible immediately, scheduling background check...
-    2026-12-02T08:26:06Z: INFO: Environment for background process - OAR_SLACK_CHANNEL: None, OAR_SLACK_THREAD: None
-    2026-12-02T08:26:06Z: INFO: Background metadata checker process started (PID: 457214) - running independently after parent exit
-    2026-12-02T08:26:06Z: INFO: Process output redirected to: /tmp/oar_logs/metadata_checker_4.12_20261202_032606.log
-    2026-12-02T08:26:07Z: INFO: Background metadata checker process started. Task status will be updated when metadata URL becomes accessible.
+    2026-12-02T08:26:11Z: INFO: Google Sheets worksheet not found (expected for StateBox releases): cannot find worksheet 4.12.104 in report doc
+    2026-12-02T08:26:11Z: INFO: Scheduler lock acquired
+    2026-12-02T08:26:11Z: INFO: Scheduler started: Checking payload metadata URL every 30 minutes
+    2026-12-02T08:26:11Z: INFO: Scheduler will run until 2026-12-04 03:26:11 or until URL becomes accessible
+    2026-12-02T08:26:11Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:59:59.999946)
+    2026-12-02T08:56:11Z: INFO: Scheduler check #1: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T08:56:12Z: INFO: Scheduler check #1: Payload metadata URL still not accessible
+    2026-12-02T08:56:12Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:29:58.496152)
+    2026-12-02T09:26:12Z: INFO: Scheduler check #2: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T09:26:14Z: INFO: Scheduler check #2: Payload metadata URL still not accessible
+    2026-12-02T09:26:14Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:59:56.835106)
+    2026-12-02T09:56:14Z: INFO: Scheduler check #3: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T09:56:15Z: INFO: Scheduler check #3: Payload metadata URL still not accessible
+    2026-12-02T09:56:15Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:29:55.467761)
+    2026-12-02T10:26:15Z: INFO: Scheduler check #4: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T10:26:17Z: INFO: Scheduler check #4: Payload metadata URL still not accessible
+    2026-12-02T10:26:17Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 21:59:54.026658)
+    2026-12-02T10:56:17Z: INFO: Scheduler check #5: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T10:56:18Z: INFO: Scheduler check #5: Payload metadata URL still not accessible
+    2026-12-02T10:56:18Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 21:29:52.895323)
+    2026-12-02T11:26:18Z: INFO: Scheduler check #6: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T11:26:20Z: INFO: Scheduler check #6: Payload metadata URL still not accessible
+    2026-12-02T11:26:20Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 20:59:51.216157)
+    2026-12-02T11:56:20Z: INFO: Scheduler check #7: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T11:56:21Z: INFO: Scheduler check #7: Payload metadata URL still not accessible
+    2026-12-02T11:56:21Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 20:29:49.475843)
+    2026-12-02T12:26:21Z: INFO: Scheduler check #8: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T12:26:23Z: INFO: Scheduler check #8: Payload metadata URL still not accessible
+    2026-12-02T12:26:23Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 19:59:47.786376)
+    2026-12-02T12:56:23Z: INFO: Scheduler check #9: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T12:56:31Z: INFO: Scheduler check #9: Payload metadata URL still not accessible
+    2026-12-02T12:56:31Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 19:29:40.020671)
+    2026-12-02T13:26:31Z: INFO: Scheduler check #10: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T13:26:33Z: INFO: Scheduler check #10: Payload metadata URL still not accessible
+    2026-12-02T13:26:33Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 18:59:37.640556)
+    2026-12-02T13:56:33Z: INFO: Scheduler check #11: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T13:56:35Z: INFO: Scheduler check #11: Payload metadata URL still not accessible
+    2026-12-02T13:56:35Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 18:29:35.941171)
+    2026-12-02T14:26:35Z: INFO: Scheduler check #12: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T14:26:36Z: INFO: Scheduler check #12: Payload metadata URL still not accessible
+    2026-12-02T14:26:36Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 17:59:34.779153)
+    2026-12-02T14:56:36Z: INFO: Scheduler check #13: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T14:56:37Z: INFO: Scheduler check #13: Payload metadata URL still not accessible
+    2026-12-02T14:56:37Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 17:29:33.409912)
+    2026-12-02T15:26:37Z: INFO: Scheduler check #14: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T15:26:40Z: INFO: Scheduler check #14: Payload metadata URL still not accessible
+    2026-12-02T15:26:40Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 16:59:30.929677)
+    2026-12-02T15:56:40Z: INFO: Scheduler check #15: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T15:56:42Z: INFO: Scheduler check #15: Payload metadata URL still not accessible
+    2026-12-02T15:56:42Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 16:29:28.803812)
+    2026-12-02T16:26:42Z: INFO: Scheduler check #16: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T16:26:44Z: INFO: Scheduler check #16: Payload metadata URL still not accessible
+    2026-12-02T16:26:44Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 15:59:27.222856)
+    2026-12-02T16:56:44Z: INFO: Scheduler check #17: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T16:56:45Z: INFO: Scheduler check #17: Payload metadata URL still not accessible
+    2026-12-02T16:56:45Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 15:29:25.813850)
+    2026-12-02T17:26:45Z: INFO: Scheduler check #18: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T17:26:47Z: INFO: Scheduler check #18: Payload metadata URL still not accessible
+    2026-12-02T17:26:47Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 14:59:24.246213)
+    2026-12-02T17:57:04Z: INFO: Scheduler check #19: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T17:57:06Z: INFO: Scheduler check #19: Payload metadata URL still not accessible
+    2026-12-02T17:57:06Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 14:29:04.839725)
+    2026-12-02T18:27:06Z: INFO: Scheduler check #20: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T18:27:07Z: INFO: Scheduler check #20: Payload metadata URL still not accessible
+    2026-12-02T18:27:07Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 13:59:03.389495)
+    2026-12-02T18:57:07Z: INFO: Scheduler check #21: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T18:57:09Z: INFO: Scheduler check #21: Payload metadata URL still not accessible
+    2026-12-02T18:57:09Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 13:29:01.693887)
+    2026-12-02T19:27:09Z: INFO: Scheduler check #22: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T19:27:10Z: INFO: Scheduler check #22: Payload metadata URL still not accessible
+    2026-12-02T19:27:10Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 12:59:00.448545)
+    2026-12-02T19:57:10Z: INFO: Scheduler check #23: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T19:57:12Z: INFO: Scheduler check #23: Payload metadata URL still not accessible
+    2026-12-02T19:57:12Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 12:28:58.786689)
+    2026-12-02T20:27:12Z: INFO: Scheduler check #24: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T20:27:14Z: INFO: Scheduler check #24: Payload metadata URL still not accessible
+    2026-12-02T20:27:14Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 11:58:56.385566)
+    2026-12-02T20:57:14Z: INFO: Scheduler check #25: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T20:57:16Z: INFO: Scheduler check #25: Payload metadata URL still not accessible
+    2026-12-02T20:57:16Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 11:28:54.580447)
+    2026-12-02T21:27:16Z: INFO: Scheduler check #26: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T21:27:18Z: INFO: Scheduler check #26: Payload metadata URL still not accessible
+    2026-12-02T21:27:18Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 10:58:53.122466)
+    2026-12-02T21:57:18Z: INFO: Scheduler check #27: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T21:57:19Z: INFO: Scheduler check #27: Payload metadata URL still not accessible
+    2026-12-02T21:57:19Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 10:28:51.544875)
+    2026-12-02T22:27:19Z: INFO: Scheduler check #28: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T22:27:22Z: INFO: Scheduler check #28: Payload metadata URL still not accessible
+    2026-12-02T22:27:22Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 9:58:49.286798)
+    2026-12-02T22:57:22Z: INFO: Scheduler check #29: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T22:57:23Z: INFO: Scheduler check #29: Payload metadata URL still not accessible
+    2026-12-02T22:57:23Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 9:28:47.683940)
+    2026-12-02T23:27:23Z: INFO: Scheduler check #30: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T23:27:25Z: INFO: Scheduler check #30: Payload metadata URL still not accessible
+    2026-12-02T23:27:25Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 8:58:46.067428)
+    2026-12-02T23:57:25Z: INFO: Scheduler check #31: Checking payload metadata URL accessibility for release 4.12
+    2026-12-02T23:57:26Z: INFO: Scheduler check #31: Payload metadata URL still not accessible
+    2026-12-02T23:57:26Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 8:28:44.320943)
+    2026-12-03T00:27:26Z: INFO: Scheduler check #32: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T00:27:28Z: INFO: Scheduler check #32: Payload metadata URL still not accessible
+    2026-12-03T00:27:28Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 7:58:42.569869)
+    2026-12-03T00:57:28Z: INFO: Scheduler check #33: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T00:57:30Z: INFO: Scheduler check #33: Payload metadata URL still not accessible
+    2026-12-03T00:57:30Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 7:28:40.622432)
+    2026-12-03T01:27:30Z: INFO: Scheduler check #34: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T01:27:32Z: INFO: Scheduler check #34: Payload metadata URL still not accessible
+    2026-12-03T01:27:32Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 6:58:38.993548)
+    2026-12-03T01:57:32Z: INFO: Scheduler check #35: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T01:57:34Z: INFO: Scheduler check #35: Payload metadata URL still not accessible
+    2026-12-03T01:57:34Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 6:28:36.972894)
+    2026-12-03T02:27:34Z: INFO: Scheduler check #36: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T02:27:36Z: INFO: Scheduler check #36: Payload metadata URL still not accessible
+    2026-12-03T02:27:36Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 5:58:35.112152)
+    2026-12-03T02:57:36Z: INFO: Scheduler check #37: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T02:57:37Z: INFO: Scheduler check #37: Payload metadata URL still not accessible
+    2026-12-03T02:57:37Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 5:28:33.700655)
+    2026-12-03T03:27:37Z: INFO: Scheduler check #38: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T03:27:39Z: INFO: Scheduler check #38: Payload metadata URL still not accessible
+    2026-12-03T03:27:39Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 4:58:31.966752)
+    2026-12-03T03:57:39Z: INFO: Scheduler check #39: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T03:57:40Z: INFO: Scheduler check #39: Payload metadata URL still not accessible
+    2026-12-03T03:57:40Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 4:28:30.674022)
+    2026-12-03T04:27:40Z: INFO: Scheduler check #40: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T04:27:42Z: INFO: Scheduler check #40: Payload metadata URL still not accessible
+    2026-12-03T04:27:42Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 3:58:28.862383)
+    2026-12-03T04:57:42Z: INFO: Scheduler check #41: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T04:57:44Z: INFO: Scheduler check #41: Payload metadata URL still not accessible
+    2026-12-03T04:57:44Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 3:28:27.110567)
+    2026-12-03T05:27:44Z: INFO: Scheduler check #42: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T05:27:45Z: INFO: Scheduler check #42: Payload metadata URL still not accessible
+    2026-12-03T05:27:45Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 2:58:25.651249)
+    2026-12-03T05:57:45Z: INFO: Scheduler check #43: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T05:57:47Z: INFO: Scheduler check #43: Payload metadata URL still not accessible
+    2026-12-03T05:57:47Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 2:28:23.573774)
+    2026-12-03T06:27:47Z: INFO: Scheduler check #44: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T06:27:48Z: INFO: Scheduler check #44: Payload metadata URL still not accessible
+    2026-12-03T06:27:48Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 1:58:22.479512)
+    2026-12-03T06:57:48Z: INFO: Scheduler check #45: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T06:57:50Z: INFO: Scheduler check #45: Payload metadata URL still not accessible
+    2026-12-03T06:57:50Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 1:28:21.011367)
+    2026-12-03T07:27:50Z: INFO: Scheduler check #46: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T07:27:52Z: INFO: Scheduler check #46: Payload metadata URL still not accessible
+    2026-12-03T07:27:52Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 0:58:19.276097)
+    2026-12-03T07:57:52Z: INFO: Scheduler check #47: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T07:58:03Z: INFO: Scheduler check #47: Payload metadata URL still not accessible
+    2026-12-03T07:58:03Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 0:28:07.868989)
+    2026-12-03T08:28:03Z: INFO: Scheduler check #48: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T08:28:05Z: INFO: Scheduler check #48: Payload metadata URL still not accessible
+    2026-12-03T08:28:05Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 23:58:06.261841)
+    2026-12-03T08:58:05Z: INFO: Scheduler check #49: Checking payload metadata URL accessibility for release 4.12
+    2026-12-03T08:58:06Z: INFO: Payload metadata URL is now accessible
+    2026-12-03T08:58:47Z: INFO: Release approval completed. Payload metadata URL is now accessible and advisories have been moved to REL_PREP.
 issues:
 - issue: |
     Found 1 missed CVE tracker bugs in advisories
