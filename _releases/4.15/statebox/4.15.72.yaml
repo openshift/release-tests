@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.15.72
 created_at: '2026-12-02T15:00:23Z'
-updated_at: '2026-12-04T09:08:47Z'
+updated_at: '2026-12-07T10:15:55Z'
 metadata:
   jira_ticket: ART-26765
   advisory_ids:
@@ -51,18 +51,22 @@ tasks:
     2026-12-02T15:22:47Z: INFO: push job for target <cdn_stage> is COMPLETE
     2026-12-02T15:22:47Z: INFO: task [Push to CDN Staging] status is changed to [Pass]
 - name: image-consistency-check
-  status: In Progress
+  status: Pass
   started_at: '2026-12-03T14:08:52Z'
-  completed_at: null
+  completed_at: '2026-12-07T10:15:53Z'
   result: |-
-    2026-12-03T14:08:52Z: WARNING: Optional environment variable not set: JENKINS_USER
-    2026-12-03T14:08:52Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
-    2026-12-03T14:08:54Z: INFO: Initialized StateBox for release 4.15.72 at openshift/release-tests/z-stream/_releases/4.15/statebox/4.15.72.yaml
-    2026-12-03T14:08:54Z: INFO: Loaded state from _releases/4.15/statebox/4.15.72.yaml (SHA: 341a5f32)
-    2026-12-03T14:08:54Z: INFO: task [Image Consistency Check] status is changed to [In Progress]
-    2026-12-03T14:08:59Z: INFO: Triggered image consistency check Prow job: bb236dd7-6bc9-4974-9a23-f4647a80596a
-    2026-12-03T14:08:59Z: INFO: Prow job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2128491673477451776
-    2026-12-03T14:09:01Z: INFO: sent slack message to <#team-qe-release>
+    2026-12-07T10:11:22Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-12-07T10:11:22Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-12-07T10:11:24Z: INFO: Initialized StateBox for release 4.15.72 at openshift/release-tests/z-stream/_releases/4.15/statebox/4.15.72.yaml
+    2026-12-07T10:11:24Z: INFO: Checking image consistency check Prow job status for job ID: bb236dd7-6bc9-4974-9a23-f4647a80596a
+    2026-12-07T10:11:25Z: INFO: Job state: success, URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2128491673477451776
+    2026-12-07T10:11:25Z: INFO: Starting image health check for shipment MR 1288
+    2026-12-07T10:11:25Z: INFO: Stage release succeeded (verified by label)
+    2026-12-07T10:11:25Z: INFO: Processing MR 1288
+    2026-12-07T10:11:28Z: INFO: Found 823 images to check
+    2026-12-07T10:15:53Z: INFO: Completed image health check. Scanned 823 images, found 0 unhealthy
+    2026-12-07T10:15:53Z: INFO: Added image health summary to MR 1288
+    2026-12-07T10:15:53Z: INFO: task [Image Consistency Check] status is changed to [Pass]
 - name: stage-testing
   status: Pass
   started_at: '2026-12-03T14:09:07Z'
