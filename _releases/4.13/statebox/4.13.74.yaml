@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.13.74
 created_at: '2026-12-02T15:00:09Z'
-updated_at: '2026-12-02T17:53:23Z'
+updated_at: '2026-12-07T16:05:36Z'
 metadata:
   jira_ticket: ART-26767
   advisory_ids:
@@ -50,4 +50,13 @@ tasks:
     2026-12-02T17:53:21Z: INFO: checking push job status for advisory 178561 ...
     2026-12-02T17:53:21Z: INFO: push job for target <cdn_stage> is COMPLETE
     2026-12-02T17:53:21Z: INFO: task [Push to CDN Staging] status is changed to [Pass]
+- name: analyze-candidate-build
+  status: Pass
+  started_at: '2026-12-07T16:05:36Z'
+  completed_at: '2026-12-07T16:05:36Z'
+  result: |-
+    Candidate build 4.13.0-0.nightly-2026-12-01-224308 gate: aggregated=true, accepted=false (5/5 blocking jobs failed BO3 0/3). Two distinct non-product root causes, confirmed via direct cluster/OLM evidence (not just test logs):
+    - azure-ipi-fips-f999, gcp-ipi-f999, upgrade-from-stable-4.12-gcp-ipi-f999, upgrade-from-stable-4.13-aws-ipi-f999: 0 real test failures in all 3 attempts each. Only send-results-to-reportportal failed, same gcloud auth activate-service-account --key-file /var/run/datarouter/gcs_sa_openshift-ci-private auth-timeout signature documented for 4.16.76 (2026-11-27 to 2026-11-30). Re-confirmed still active on 2026-12-04. Persistent shared CI infrastructure credential issue, not product.
+    - aws-ipi-f999: ReportPortal failure plus 2 tests failing consistently across all 4 attempts (original 3 + manual retry on 2026-12-04): Network_Edge Component_ALBO and Network_Edge Component_ExtDNS. Root cause confirmed via actual OLM Subscription status (gather-extra/subscriptions.json): ResolutionFailed/ConstraintsNotSatisfiable - "no operators found in package aws-load-balancer-operator in the catalog referenced by subscription". All 5 catalogsources on the cluster report healthy (confirmed via AllCatalogSourcesHealthy condition) - this is a catalog content gap (aws-load-balancer-operator and external-dns-operator packages absent from qe-app-registry for 4.13), not a connectivity issue, not a product defect. Root-cause-of-root-cause: main branch of openshift/openshift-tests-private already fixed this via PRs #27849/#28051 (migrated to dedicated Konflux FBC catalogsources) but it was never backported to release-4.13. Backport prepared and build-verified by release lead but could not be submitted as a PR because openshift/openshift-tests-private is archived (read-only since 2026-11-27). Escalation to ART/catalog owners pending separately, tracked outside this release.
+    WAIVED by release lead (macastil) on 2026-12-07 based on this evidence - none of the 5 job failures indicate a 4.13.74 product regression.
 issues: []
