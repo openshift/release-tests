@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.17.61
 created_at: '2026-12-02T13:00:10Z'
-updated_at: '2026-12-03T14:45:59Z'
+updated_at: '2026-12-08T11:27:12Z'
 metadata:
   jira_ticket: ART-26766
   advisory_ids:
@@ -78,4 +78,34 @@ tasks:
     2026-12-03T14:39:12Z: INFO: Checking stage testing Prow job status for job ID: c210f3a5-8026-4585-bfaa-4b22baab2f7a
     2026-12-03T14:39:12Z: INFO: Job state: success, URL: https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.17-stage-testing-e2e-aws-ipi/2128359990413496320
     2026-12-03T14:39:12Z: INFO: task [Stage Testing] status is changed to [Pass]
+- name: analyze-promoted-build
+  status: Pass
+  started_at: '2026-12-08T11:27:12Z'
+  completed_at: '2026-12-08T11:27:12Z'
+  result: |-
+    VERDICT: Pass - accepted:false is an infrastructure artifact, not a payload defect. ZERO test failures in the promoted build.
+
+    EVIDENCE
+    Test result file ocp-test-result-4.17.61-amd64.json: aggregated=true, accepted=false, 3 blocking upgrade jobs, 9/9 attempts failed (Dec 2; no re-runs since).
+    All 3 jobs failed ONLY on post-phase step 'send-results-to-reportportal' (~20m timeout each):
+     - upgrade-from-stable-4.16-aws-ipi-f999   -> pod aws-ipi-f999-send-results-to-reportportal failed (20m20s)
+     - upgrade-from-stable-4.17-azure-ipi-fips-f999 -> pod azure-ipi-fips-f999-send-results-to-reportportal failed (20m34s)
+     - upgrade-from-stable-4.17-gcp-ipi-f999   -> pod gcp-ipi-f999-send-results-to-reportportal failed (20m35s)
+    No 'openshift-e2e-test-qe-report' failure on any job. No failing test scenarios. Verified from GCS build logs (bucket qe-private-deck).
+
+    ROOT CAUSE
+    ReportPortal was permanently decommissioned 2026-11-27 (Data Router shut down 2026-11-18). Ref RHIDP-18185 "Migrate RHDH CI test reporting off ReportPortal and Data Router before the 2026-11-27 sunset" and RHIDP-18186. The openshift-tests-private CI step was not migrated, so the upload step fails unconditionally. This cannot be fixed by credential rotation and accepted:false can never flip to true for this build; retries would fail identically.
+
+    CROSS-RELEASE CONFIRMATION (not specific to 4.17.61)
+    Latest z-stream of every supported y-stream shows the identical signature - accepted=false, aggregated=true, 3/3 jobs failed, 0 test failures:
+    4.12.104, 4.13.74, 4.14.79, 4.15.72, 4.16.76, 4.17.61, 4.18.61, 4.19.57, 4.20.48, 4.21.44, 4.22.24, 5.0.3 (36 jobs, 0 test failures total).
+    Failing-pod sampling confirms send-results-to-reportportal on 4.12.104, 4.13.74, 4.16.76, 4.20.48, 4.22.24, 5.0.3.
+    Note: 4.12.104 and 4.16.76 additionally failed ipi-install-install (real install failure) - 4.17.61 did NOT.
+    Precedent: 4.13.74 and 4.15.72 were promoted to release-controller phase Accepted on 2026-12-03 carrying the same accepted:false.
+
+    CORROBORATING SUPPORTING EVIDENCE
+    image-consistency-check: 854 images scanned on shipment MR 1289, 0 unhealthy. stage-testing: SUCCESS. push-to-cdn-staging: COMPLETE both advisories. Release-controller phase for 4.17.61: Accepted.
+
+    RESIDUAL RISK
+    Upgrade test result reporting is unavailable for this release, so upgrade coverage is attested only by job-level success/failure and the absence of any failing test scenario in the aggregator record, not by a ReportPortal report. Accepted on that basis.
 issues: []
