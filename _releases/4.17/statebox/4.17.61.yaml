@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.17.61
 created_at: '2026-12-02T13:00:10Z'
-updated_at: '2026-12-08T11:27:12Z'
+updated_at: '2026-12-08T11:27:53Z'
 metadata:
   jira_ticket: ART-26766
   advisory_ids:
@@ -108,4 +108,17 @@ tasks:
 
     RESIDUAL RISK
     Upgrade test result reporting is unavailable for this release, so upgrade coverage is attested only by job-level success/failure and the absence of any failing test scenario in the aggregator record, not by a ReportPortal report. Accepted on that basis.
+- name: image-signed-check
+  status: Pass
+  started_at: '2026-12-08T11:27:51Z'
+  completed_at: '2026-12-08T11:27:52Z'
+  result: |-
+    2026-12-08T11:27:51Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-12-08T11:27:51Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-12-08T11:27:51Z: INFO: task [Image Signed Check] status is changed to [In Progress]
+    2026-12-08T11:27:51Z: INFO: Getting digest from https://amd64.ocp.releases.ci.openshift.org/api/v1/releasestream/4-stable/release/4.17.61
+    2026-12-08T11:27:52Z: INFO: Image Digest: sha256:040d13e1c28a5c127113d8e0dfccf34e75b3e759c4565b873a17a67653231898
+    2026-12-08T11:27:52Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=040d13e1c28a5c127113d8e0dfccf34e75b3e759c4565b873a17a67653231898/signature-1
+    2026-12-08T11:27:52Z: INFO: Signature check PASSED
+    2026-12-08T11:27:52Z: INFO: task [Image Signed Check] status is changed to [Pass]
 issues: []
