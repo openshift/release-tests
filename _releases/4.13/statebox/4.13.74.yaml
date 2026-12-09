@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.13.74
 created_at: '2026-12-02T15:00:09Z'
-updated_at: '2026-12-07T16:32:34Z'
+updated_at: '2026-12-09T14:37:51Z'
 metadata:
   jira_ticket: ART-26767
   advisory_ids:
@@ -60,16 +60,22 @@ tasks:
     - aws-ipi-f999: ReportPortal failure plus 2 tests failing consistently across all 4 attempts (original 3 + manual retry on 2026-12-04): Network_Edge Component_ALBO and Network_Edge Component_ExtDNS. Root cause confirmed via actual OLM Subscription status (gather-extra/subscriptions.json): ResolutionFailed/ConstraintsNotSatisfiable - "no operators found in package aws-load-balancer-operator in the catalog referenced by subscription". All 5 catalogsources on the cluster report healthy (confirmed via AllCatalogSourcesHealthy condition) - this is a catalog content gap (aws-load-balancer-operator and external-dns-operator packages absent from qe-app-registry for 4.13), not a connectivity issue, not a product defect. Root-cause-of-root-cause: main branch of openshift/openshift-tests-private already fixed this via PRs #27849/#28051 (migrated to dedicated Konflux FBC catalogsources) but it was never backported to release-4.13. Backport prepared and build-verified by release lead but could not be submitted as a PR because openshift/openshift-tests-private is archived (read-only since 2026-11-27). Escalation to ART/catalog owners pending separately, tracked outside this release.
     WAIVED by release lead (macastil) on 2026-12-07 based on this evidence - none of the 5 job failures indicate a 4.13.74 product regression.
 - name: image-consistency-check
-  status: In Progress
+  status: Pass
   started_at: '2026-12-07T16:31:47Z'
-  completed_at: null
+  completed_at: '2026-12-09T14:37:50Z'
   result: |-
-    2026-12-07T16:31:47Z: WARNING: Optional environment variable not set: JENKINS_USER
-    2026-12-07T16:31:47Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
-    2026-12-07T16:31:49Z: INFO: Initialized StateBox for release 4.13.74 at openshift/release-tests/z-stream/_releases/4.13/statebox/4.13.74.yaml
-    2026-12-07T16:31:49Z: INFO: Checking image consistency check Prow job status for job ID: 1fe808bd-83bb-45ac-9eac-70c63ed8ca2e
-    2026-12-07T16:31:49Z: INFO: Job state: pending, URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2129972642491404288
-    2026-12-07T16:31:49Z: INFO: task [Image Consistency Check] status is changed to [In Progress]
+    2026-12-09T14:36:19Z: WARNING: Optional environment variable not set: JENKINS_USER
+    2026-12-09T14:36:19Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
+    2026-12-09T14:36:21Z: INFO: Initialized StateBox for release 4.13.74 at openshift/release-tests/z-stream/_releases/4.13/statebox/4.13.74.yaml
+    2026-12-09T14:36:21Z: INFO: Checking image consistency check Prow job status for job ID: 1fe808bd-83bb-45ac-9eac-70c63ed8ca2e
+    2026-12-09T14:36:21Z: INFO: Job state: success, URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2129972642491404288
+    2026-12-09T14:36:21Z: INFO: Starting image health check for shipment MR 1290
+    2026-12-09T14:36:21Z: INFO: Stage release succeeded (verified by label)
+    2026-12-09T14:36:21Z: INFO: Processing MR 1290
+    2026-12-09T14:36:24Z: INFO: Found 239 images to check
+    2026-12-09T14:37:49Z: INFO: Completed image health check. Scanned 239 images, found 0 unhealthy
+    2026-12-09T14:37:50Z: INFO: Added image health summary to MR 1290
+    2026-12-09T14:37:50Z: INFO: task [Image Consistency Check] status is changed to [Pass]
 - name: stage-testing
   status: In Progress
   started_at: '2026-12-07T16:32:29Z'
