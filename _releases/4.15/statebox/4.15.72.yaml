@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.15.72
 created_at: '2026-12-02T15:00:23Z'
-updated_at: '2026-12-07T10:15:55Z'
+updated_at: '2026-12-09T09:50:24Z'
 metadata:
   jira_ticket: ART-26765
   advisory_ids:
@@ -78,4 +78,27 @@ tasks:
     2026-12-04T09:08:45Z: INFO: Checking stage testing Prow job status for job ID: 9ba41253-7f9f-4359-83bf-0aaca0381c9c
     2026-12-04T09:08:45Z: INFO: Job state: success, URL: https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.15-stage-testing-e2e-aws-ipi/2128491736081633280
     2026-12-04T09:08:45Z: INFO: task [Stage Testing] status is changed to [Pass]
+- name: analyze-promoted-build
+  status: Pass
+  started_at: '2026-12-09T09:50:24Z'
+  completed_at: '2026-12-09T09:50:24Z'
+  result: |-
+    WAIVED by release lead - systemic CI tooling failure, not a product defect.
+
+    Finding: all 3 blocking jobs failed BO3 (9/9 attempts) on AWS, Azure-FIPS, GCP:
+    - automated-release-stable-4.15-upgrade-from-stable-4.14-aws-ipi-f999
+    - automated-release-stable-4.15-upgrade-from-stable-4.15-azure-ipi-fips-f999
+    - automated-release-stable-4.15-upgrade-from-stable-4.15-gcp-ipi-f999
+
+    Evidence the failures are NOT specific to 4.15.72:
+    1. Cross-stream comparison of latest z-stream per branch shows a clean break at the 4.18/4.19 boundary. All of 4.12.105, 4.13.74, 4.14.80, 4.15.72, 4.16.77, 4.17.61, 4.18.62 = accepted:false with 0/3 first-attempt passes. All of 4.19.58, 4.20.49, 4.21.45, 4.22.25 = accepted:true with 3/3. Seven independent product streams cannot regress simultaneously in the same 3 upgrade jobs across 3 clouds.
+    2. Datable onset: every release tested through ~Nov 9 2026 passed 3/3; every release from Nov 25 2026 onward fails 0/3 on 4.12-4.18 (4.12.104 Nov 25, 4.18.61 Nov 25, 4.14.79 Nov 27, 4.16.76 Nov 27). A change landed between Nov 9 and Nov 25 that broke automated-release-stable-*-upgrade-* on older branches only.
+    3. Failures occur outside the test phase: on the candidate build the GCP and aws-ipi-disruptive jobs report failures=0 errors=0 in every suite yet still end jobState=failure. Upgrade jobs emit no JUnit at all, which is normal for this job type (passing 4.19/4.22 jobs also emit none).
+    4. Precedent: 4.14.79 and 4.18.61 carry the identical 0/3 signature from the Nov window and both are shipped:true (MR merged, rpm + rhcos advisories SHIPPED_LIVE).
+
+    Payload independently verified healthy: image-consistency-check scanned 823/823 images with 0 unhealthy, stage-release pipeline succeeded, stage-testing passed, push-to-cdn-staging complete, no blocking RHCOS security alerts, no new CVE tracker bugs.
+
+    Caveat: root cause of the CI tooling breakage was NOT confirmed from job logs - gs://qe-private-deck returned "Reauthentication required" and anonymous GCS/deck access returns 403. Evidence rules out a 4.15.72 product defect but does not identify what broke in the CI tooling. Recommend following up with ART/CI on the 4.12-4.18 upgrade job breakage independently of this release.
+
+    AI recommendation was RECOMMEND ACCEPT (confidence medium-high); release lead accepted.
 issues: []
