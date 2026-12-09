@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.15.72
 created_at: '2026-12-02T15:00:23Z'
-updated_at: '2026-12-09T09:50:24Z'
+updated_at: '2026-12-09T09:50:33Z'
 metadata:
   jira_ticket: ART-26765
   advisory_ids:
@@ -101,4 +101,24 @@ tasks:
     Caveat: root cause of the CI tooling breakage was NOT confirmed from job logs - gs://qe-private-deck returned "Reauthentication required" and anonymous GCS/deck access returns 403. Evidence rules out a 4.15.72 product defect but does not identify what broke in the CI tooling. Recommend following up with ART/CI on the 4.12-4.18 upgrade job breakage independently of this release.
 
     AI recommendation was RECOMMEND ACCEPT (confidence medium-high); release lead accepted.
+- name: analyze-candidate-build
+  status: Pass
+  started_at: '2026-12-09T09:50:33Z'
+  completed_at: '2026-12-09T09:50:33Z'
+  result: |-
+    WAIVED by release lead. Candidate build 4.15.0-0.nightly-2026-12-01-163138, aggregated:true accepted:false, 6 jobs failed BO3.
+
+    Two distinct failure classes:
+
+    A) Same systemic CI tooling failure as analyze-promoted-build (see that task's result for full cross-stream evidence). Affects the upgrade jobs, which produce no JUnit:
+    - stable-4.15-upgrade-from-stable-4.14-gcp-ipi-f999
+    - stable-4.15-upgrade-from-stable-4.15-aws-ipi-f999
+    Also note gcp-ipi-f999 and aws-ipi-disruptive-f999 reported failures=0 errors=0 across all suites yet still ended jobState=failure, consistent with job-level breakage outside the test phase rather than test failures.
+
+    B) A small number of genuine, platform-specific test failures - assessed as waivable:
+    - aws-ipi-f999 (openshift-extended-test 85 tests, 2 failures): [sig-network-edge] Component_ALBO OCP-51189 install aws-load-balancer-operator and controller [Serial]; [sig-network-edge] Component_ExtDNS OCP-48138 Support External DNS on AWS platform. Both are optional add-on operator/DNS integration tests, AWS-only, not core payload functionality.
+    - azure-ipi-fips-f999 (openshift-extended-test 1 failure, cucushift-e2e 1 failure): [sig-storage] OCP-66321 [LVMS] [Filesystem] [ext4] provision a PVC with fsType ext4; OCP-14688 Workloads pod scheduled on node meeting pod affinity. Azure-only, LVMS is an optional add-on; pod-affinity scheduling test is a known flake pattern.
+    None of these reproduce cross-platform and none affect core API, auth, networking, or storage of the payload itself.
+
+    This task is informational and does not gate the release; the gate is analyze-promoted-build.
 issues: []
