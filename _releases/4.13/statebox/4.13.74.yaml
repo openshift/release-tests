@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.13.74
 created_at: '2026-12-02T15:00:09Z'
-updated_at: '2026-12-09T14:45:12Z'
+updated_at: '2026-12-09T20:28:47Z'
 metadata:
   jira_ticket: ART-26767
   advisory_ids:
@@ -87,4 +87,16 @@ tasks:
     2026-12-09T14:45:10Z: INFO: Checking stage testing Prow job status for job ID: 746a716e-4c85-4c00-a7c8-9f14ad58022d
     2026-12-09T14:45:10Z: INFO: Job state: success, URL: https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.13-stage-testing-e2e-aws-ipi/2129972996620685312
     2026-12-09T14:45:10Z: INFO: task [Stage Testing] status is changed to [Pass]
+- name: analyze-promoted-build
+  status: Pass
+  started_at: '2026-12-09T20:28:47Z'
+  completed_at: '2026-12-09T20:28:47Z'
+  result: |-
+    Promoted build 4.13.74 gate: aggregated=true, accepted=false (3/3 blocking jobs failed BO3 0/3). Results ready since 2026-12-03, analyzed 2026-12-07 (delayed due to a build-promotion monitoring incident using the wrong Release Controller stream, unrelated to the gate itself):
+    - upgrade-from-stable-4.12-aws-ipi-f999: 3/3 attempts only send-results-to-reportportal failed, rest clean.
+    - upgrade-from-stable-4.13-gcp-ipi-f999: 1/3 real transient install failure + ReportPortal; 2/3 only ReportPortal.
+    - upgrade-from-stable-4.13-azure-ipi-fips-f999: 1/3 real transient install failure (bootstrap timeout, control-plane Missing PodIP/UnavailableReplicas) + ReportPortal; 2/3 only ReportPortal.
+    All 9 original attempts show the same gcloud auth activate-service-account --key-file /var/run/datarouter/gcs_sa_openshift-ci-private auth-timeout signature already documented for 4.16.76 and this release's own candidate-build gate. The isolated install failures (GCP, Azure FIPS) did not reproduce in retries - classic CI flakiness, not systemic.
+    Double-confirmation retry requested by release lead on 2026-12-09 (all 3 jobs re-triggered against the same 4.13.74 payload): results fully consistent with the above. AWS also showed cucushift-upgrade-prehealthcheck as ABORTED (not FAILED) - log confirmed all checks (MCP status, cluster operators) already PASSED before an external interrupt/termination, a cascading side effect of the same ReportPortal timeout, not a new issue. GCP repeated a real but non-reproducing install failure (same flaky pattern). Azure FIPS was fully clean except ReportPortal.
+    WAIVED by release lead (macastil) on 2026-12-09 after both the original analysis and a double-confirmation retry - no evidence of a 4.13.74 product regression across either round.
 issues: []
