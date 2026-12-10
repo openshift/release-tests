@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.13.74
 created_at: '2026-12-02T15:00:09Z'
-updated_at: '2026-12-10T02:47:05Z'
+updated_at: '2026-12-10T10:33:13Z'
 metadata:
   jira_ticket: ART-26767
   advisory_ids:
@@ -113,22 +113,97 @@ tasks:
     2026-12-09T20:30:39Z: INFO: Signature check PASSED
     2026-12-09T20:30:39Z: INFO: task [Image Signed Check] status is changed to [Pass]
 - name: change-advisory-status
-  status: In Progress
+  status: Pass
   started_at: '2026-12-10T02:46:34Z'
-  completed_at: null
+  completed_at: '2026-12-10T10:33:12Z'
   result: |-
-    2026-12-10T02:46:34Z: WARNING: Optional environment variable not set: JENKINS_USER
-    2026-12-10T02:46:34Z: WARNING: Optional environment variable not set: JENKINS_TOKEN
-    2026-12-10T02:46:34Z: INFO: task [Change Advisory Status] status is changed to [In Progress]
-    2026-12-10T02:47:00Z: INFO: rpm advisory does not have RHCOS build, skip checking kernel tag
-    2026-12-10T02:47:01Z: INFO: RHCOS nvr is rhcos-x86_64-413.92.202612011007-0
-    2026-12-10T02:47:01Z: INFO: The commit metadata is kernel-5.14.0-284.206.1.el9_2
-    2026-12-10T02:47:02Z: INFO: Tags of this build is [{'arches': '', 'id': 107797, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.2.0-z', 'perm': 'trusted', 'perm_id': 6}, {'arches': '', 'id': 107800, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.2.0-z-candidate', 'perm': 'rhel9-gate', 'perm_id': 81}, {'arches': '', 'id': 114086, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.13-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 119081, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.14-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 121309, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'early-kernel-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 121788, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.15-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 207674, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'RHSA-2026:104738-released', 'perm': 'trusted', 'perm_id': 6}]
-    2026-12-10T02:47:02Z: INFO: User group_143087_bot_e4ed5153eb7e7dfa7eb3d7901a95a6a7 has already approved MR 1290
-    2026-12-10T02:47:02Z: INFO: Successfully added QE approval to MR 1290
-    2026-12-10T02:47:03Z: INFO: Checking accessiblity of metadata url https://access.redhat.com/errata/RHSA-2026:106685
-    2026-12-10T02:47:03Z: INFO: The metadata url is not accessible
-    2026-12-10T02:47:03Z: INFO: Payload metadata URL not accessible immediately, scheduling background check...
-    2026-12-10T02:47:03Z: WARNING: Scheduler is already running for release 4.13 (lock file exists), skipping additional instance
-    2026-12-10T02:47:03Z: INFO: Not all the release resources are approved e.g. ET advisories are not updated yet. Please try again later
+    2026-12-09T20:31:26Z: INFO: Google Sheets worksheet not found (expected for StateBox releases): cannot find worksheet 4.13.74 in report doc
+    2026-12-09T20:31:26Z: INFO: Scheduler lock acquired
+    2026-12-09T20:31:26Z: INFO: Scheduler started: Checking payload metadata URL every 30 minutes
+    2026-12-09T20:31:26Z: INFO: Scheduler will run until 2026-12-11 15:31:26 or until URL becomes accessible
+    2026-12-09T20:31:26Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:59:59.999937)
+    2026-12-09T21:01:26Z: INFO: Scheduler check #1: Checking payload metadata URL accessibility for release 4.13
+    2026-12-09T21:01:28Z: INFO: Scheduler check #1: Payload metadata URL still not accessible
+    2026-12-09T21:01:28Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:29:58.648589)
+    2026-12-09T21:31:28Z: INFO: Scheduler check #2: Checking payload metadata URL accessibility for release 4.13
+    2026-12-09T21:31:29Z: INFO: Scheduler check #2: Payload metadata URL still not accessible
+    2026-12-09T21:31:29Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:59:57.428986)
+    2026-12-09T22:01:29Z: INFO: Scheduler check #3: Checking payload metadata URL accessibility for release 4.13
+    2026-12-09T22:01:31Z: INFO: Scheduler check #3: Payload metadata URL still not accessible
+    2026-12-09T22:01:31Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:29:55.603982)
+    2026-12-09T22:31:31Z: INFO: Scheduler check #4: Checking payload metadata URL accessibility for release 4.13
+    2026-12-09T22:31:32Z: INFO: Scheduler check #4: Payload metadata URL still not accessible
+    2026-12-09T22:31:32Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 21:59:54.325969)
+    2026-12-09T23:01:32Z: INFO: Scheduler check #5: Checking payload metadata URL accessibility for release 4.13
+    2026-12-09T23:01:33Z: INFO: Scheduler check #5: Payload metadata URL still not accessible
+    2026-12-09T23:01:33Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 21:29:52.943800)
+    2026-12-09T23:31:33Z: INFO: Scheduler check #6: Checking payload metadata URL accessibility for release 4.13
+    2026-12-09T23:31:35Z: INFO: Scheduler check #6: Payload metadata URL still not accessible
+    2026-12-09T23:31:35Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 20:59:51.690812)
+    2026-12-10T00:01:35Z: INFO: Scheduler check #7: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T00:01:37Z: INFO: Scheduler check #7: Payload metadata URL still not accessible
+    2026-12-10T00:01:37Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 20:29:49.356701)
+    2026-12-10T00:31:37Z: INFO: Scheduler check #8: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T00:31:39Z: INFO: Scheduler check #8: Payload metadata URL still not accessible
+    2026-12-10T00:31:39Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 19:59:47.480611)
+    2026-12-10T01:01:39Z: INFO: Scheduler check #9: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T01:01:40Z: INFO: Scheduler check #9: Payload metadata URL still not accessible
+    2026-12-10T01:01:40Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 19:29:45.763064)
+    2026-12-10T01:31:40Z: INFO: Scheduler check #10: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T01:31:42Z: INFO: Scheduler check #10: Payload metadata URL still not accessible
+    2026-12-10T01:31:42Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 18:59:44.001296)
+    2026-12-10T02:01:42Z: INFO: Scheduler check #11: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T02:01:44Z: INFO: Scheduler check #11: Payload metadata URL still not accessible
+    2026-12-10T02:01:44Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 18:29:41.818939)
+    2026-12-10T02:31:44Z: INFO: Scheduler check #12: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T02:31:46Z: INFO: Scheduler check #12: Payload metadata URL still not accessible
+    2026-12-10T02:31:46Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 17:59:40.194443)
+    2026-12-10T03:01:46Z: INFO: Scheduler check #13: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T03:01:48Z: INFO: Scheduler check #13: Payload metadata URL still not accessible
+    2026-12-10T03:01:48Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 17:29:38.574489)
+    2026-12-10T03:31:48Z: INFO: Scheduler check #14: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T03:31:50Z: INFO: Scheduler check #14: Payload metadata URL still not accessible
+    2026-12-10T03:31:50Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 16:59:36.713077)
+    2026-12-10T04:01:50Z: INFO: Scheduler check #15: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T04:01:51Z: INFO: Scheduler check #15: Payload metadata URL still not accessible
+    2026-12-10T04:01:51Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 16:29:35.052239)
+    2026-12-10T04:31:51Z: INFO: Scheduler check #16: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T04:31:53Z: INFO: Scheduler check #16: Payload metadata URL still not accessible
+    2026-12-10T04:31:53Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 15:59:33.672844)
+    2026-12-10T05:01:53Z: INFO: Scheduler check #17: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T05:01:54Z: INFO: Scheduler check #17: Payload metadata URL still not accessible
+    2026-12-10T05:01:54Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 15:29:32.571740)
+    2026-12-10T05:31:54Z: INFO: Scheduler check #18: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T05:31:55Z: INFO: Scheduler check #18: Payload metadata URL still not accessible
+    2026-12-10T05:31:55Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 14:59:31.244802)
+    2026-12-10T06:01:55Z: INFO: Scheduler check #19: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T06:01:57Z: INFO: Scheduler check #19: Payload metadata URL still not accessible
+    2026-12-10T06:01:57Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 14:29:29.673825)
+    2026-12-10T06:31:57Z: INFO: Scheduler check #20: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T06:31:58Z: INFO: Scheduler check #20: Payload metadata URL still not accessible
+    2026-12-10T06:31:58Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 13:59:27.936590)
+    2026-12-10T07:01:58Z: INFO: Scheduler check #21: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T07:02:00Z: INFO: Scheduler check #21: Payload metadata URL still not accessible
+    2026-12-10T07:02:00Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 13:29:26.466648)
+    2026-12-10T07:32:00Z: INFO: Scheduler check #22: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T07:32:01Z: INFO: Scheduler check #22: Payload metadata URL still not accessible
+    2026-12-10T07:32:01Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 12:59:25.148075)
+    2026-12-10T08:02:01Z: INFO: Scheduler check #23: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T08:02:03Z: INFO: Scheduler check #23: Payload metadata URL still not accessible
+    2026-12-10T08:02:03Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 12:29:23.513050)
+    2026-12-10T08:32:03Z: INFO: Scheduler check #24: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T08:32:04Z: INFO: Scheduler check #24: Payload metadata URL still not accessible
+    2026-12-10T08:32:04Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 11:59:22.292545)
+    2026-12-10T09:02:04Z: INFO: Scheduler check #25: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T09:02:06Z: INFO: Scheduler check #25: Payload metadata URL still not accessible
+    2026-12-10T09:02:06Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 11:29:20.595381)
+    2026-12-10T09:32:06Z: INFO: Scheduler check #26: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T09:32:07Z: INFO: Scheduler check #26: Payload metadata URL still not accessible
+    2026-12-10T09:32:07Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 10:59:19.090206)
+    2026-12-10T10:02:07Z: INFO: Scheduler check #27: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T10:02:08Z: INFO: Scheduler check #27: Payload metadata URL still not accessible
+    2026-12-10T10:02:08Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 10:29:17.800324)
+    2026-12-10T10:32:08Z: INFO: Scheduler check #28: Checking payload metadata URL accessibility for release 4.13
+    2026-12-10T10:32:10Z: INFO: Payload metadata URL is now accessible
+    2026-12-10T10:33:12Z: INFO: Release approval completed. Payload metadata URL is now accessible and advisories have been moved to REL_PREP.
 issues: []
