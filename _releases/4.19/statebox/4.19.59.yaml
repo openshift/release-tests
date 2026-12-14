@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.19.59
 created_at: '2026-12-12T06:00:12Z'
-updated_at: '2026-12-14T15:45:36Z'
+updated_at: '2026-12-14T17:57:29Z'
 metadata:
   jira_ticket: ART-27449
   advisory_ids:
@@ -85,14 +85,30 @@ tasks:
     OAR CLI failed due to code bug (missing ''return'' in recursive get_image_digest()
     call causing None digest and double-slash URL). Signature is valid.'
 - name: change-advisory-status
-  status: In Progress
+  status: Fail
   started_at: '2026-12-14T15:45:36Z'
-  completed_at: null
-  result: 'Errata Tool recovered. MR 1358 approved with QE approval label. Background
-    metadata checker running (PID 623275, log: /tmp/oar_logs/metadata_checker_4.19_20261214_104150.log).
-    Waiting for ART to trigger prod-release pipeline so metadata URL https://access.redhat.com/errata/RHSA-2026:113701
-    becomes accessible. Advisory status will move QE -> REL_PREP once URL is live.
-    Background checker polls every 30 min with 2-day timeout.'
+  completed_at: '2026-12-14T17:57:28Z'
+  result: |-
+    2026-12-14T15:41:55Z: INFO: Google Sheets worksheet not found (expected for StateBox releases): cannot find worksheet 4.19.59 in report doc
+    2026-12-14T15:41:55Z: INFO: Scheduler lock acquired
+    2026-12-14T15:41:55Z: INFO: Scheduler started: Checking payload metadata URL every 30 minutes
+    2026-12-14T15:41:55Z: INFO: Scheduler will run until 2026-12-16 10:41:55 or until URL becomes accessible
+    2026-12-14T15:41:55Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:59:59.999943)
+    2026-12-14T16:11:55Z: INFO: Scheduler check #1: Checking payload metadata URL accessibility for release 4.19
+    2026-12-14T16:11:57Z: INFO: Scheduler check #1: Payload metadata URL still not accessible
+    2026-12-14T16:11:57Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:29:58.349589)
+    2026-12-14T16:41:57Z: INFO: Scheduler check #2: Checking payload metadata URL accessibility for release 4.19
+    2026-12-14T16:41:58Z: INFO: Scheduler check #2: Payload metadata URL still not accessible
+    2026-12-14T16:41:58Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:59:56.661837)
+    2026-12-14T17:11:58Z: INFO: Scheduler check #3: Checking payload metadata URL accessibility for release 4.19
+    2026-12-14T17:12:00Z: INFO: Scheduler check #3: Payload metadata URL still not accessible
+    2026-12-14T17:12:00Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:29:54.511708)
+    2026-12-14T17:42:00Z: INFO: Scheduler check #4: Checking payload metadata URL accessibility for release 4.19
+    2026-12-14T17:42:03Z: INFO: Payload metadata URL is now accessible
+    2026-12-14T17:57:28Z: INFO: Scheduler lock released
+    2026-12-14T17:57:28Z: INFO: All scheduled jobs cleared
+    2026-12-14T17:57:28Z: ERROR: Background metadata checker failed: change advisory status failed
+    2026-12-14T17:57:28Z: ERROR: Release approval failed with error: change advisory status failed
 issues:
 - issue: Errata Tool returning HTTP 503 - check-cve-tracker-bug failed due to service
     unavailability
