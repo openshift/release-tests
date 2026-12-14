@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.19.59
 created_at: '2026-12-12T06:00:12Z'
-updated_at: '2026-12-14T22:20:14Z'
+updated_at: '2026-12-14T22:21:38Z'
 metadata:
   jira_ticket: ART-27449
   advisory_ids:
@@ -85,30 +85,23 @@ tasks:
     OAR CLI failed due to code bug (missing ''return'' in recursive get_image_digest()
     call causing None digest and double-slash URL). Signature is valid.'
 - name: change-advisory-status
-  status: Fail
+  status: Pass
   started_at: '2026-12-14T15:45:36Z'
-  completed_at: '2026-12-14T17:57:28Z'
+  completed_at: '2026-12-14T22:21:37Z'
   result: |-
-    2026-12-14T15:41:55Z: INFO: Google Sheets worksheet not found (expected for StateBox releases): cannot find worksheet 4.19.59 in report doc
-    2026-12-14T15:41:55Z: INFO: Scheduler lock acquired
-    2026-12-14T15:41:55Z: INFO: Scheduler started: Checking payload metadata URL every 30 minutes
-    2026-12-14T15:41:55Z: INFO: Scheduler will run until 2026-12-16 10:41:55 or until URL becomes accessible
-    2026-12-14T15:41:55Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:59:59.999943)
-    2026-12-14T16:11:55Z: INFO: Scheduler check #1: Checking payload metadata URL accessibility for release 4.19
-    2026-12-14T16:11:57Z: INFO: Scheduler check #1: Payload metadata URL still not accessible
-    2026-12-14T16:11:57Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:29:58.349589)
-    2026-12-14T16:41:57Z: INFO: Scheduler check #2: Checking payload metadata URL accessibility for release 4.19
-    2026-12-14T16:41:58Z: INFO: Scheduler check #2: Payload metadata URL still not accessible
-    2026-12-14T16:41:58Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:59:56.661837)
-    2026-12-14T17:11:58Z: INFO: Scheduler check #3: Checking payload metadata URL accessibility for release 4.19
-    2026-12-14T17:12:00Z: INFO: Scheduler check #3: Payload metadata URL still not accessible
-    2026-12-14T17:12:00Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:29:54.511708)
-    2026-12-14T17:42:00Z: INFO: Scheduler check #4: Checking payload metadata URL accessibility for release 4.19
-    2026-12-14T17:42:03Z: INFO: Payload metadata URL is now accessible
-    2026-12-14T17:57:28Z: INFO: Scheduler lock released
-    2026-12-14T17:57:28Z: INFO: All scheduled jobs cleared
-    2026-12-14T17:57:28Z: ERROR: Background metadata checker failed: change advisory status failed
-    2026-12-14T17:57:28Z: ERROR: Release approval failed with error: change advisory status failed
+    2026-12-14T22:20:20Z: INFO: task [Change Advisory Status] status is changed to [In Progress]
+    2026-12-14T22:20:53Z: INFO: rpm advisory does not have RHCOS build, skip checking kernel tag
+    2026-12-14T22:20:55Z: INFO: RHCOS nvr is rhcos-x86_64-4.19.9.6.202612101827-0
+    2026-12-14T22:20:55Z: INFO: The commit metadata is kernel-5.14.0-570.163.1.el9_6
+    2026-12-14T22:20:55Z: INFO: Tags of this build is [{'arches': '', 'id': 121309, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'early-kernel-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 147776, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.6.0-z-candidate', 'perm': 'rhel9-gate', 'perm_id': 81}, {'arches': '', 'id': 154307, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.19-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 163378, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.20-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 171958, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.21-rhel-9-candidate', 'perm': None, 'perm_id': None}]
+    2026-12-14T22:20:56Z: INFO: User group_143087_bot_e4ed5153eb7e7dfa7eb3d7901a95a6a7 has already approved MR 1358
+    2026-12-14T22:20:56Z: INFO: Successfully added QE approval to MR 1358
+    2026-12-14T22:20:57Z: INFO: Checking accessiblity of metadata url https://access.redhat.com/errata/RHSA-2026:113701
+    2026-12-14T22:20:57Z: INFO: The metadata url is accessible
+    2026-12-14T22:21:20Z: WARNING: cannot change state of advisory 179314 from REL_PREP to PUSH_READY, skip
+    2026-12-14T22:21:31Z: INFO: RHSA advisory 179315 does not have blocking secalert
+    2026-12-14T22:21:37Z: INFO: advisory 179315 state is updated to REL_PREP
+    2026-12-14T22:21:37Z: INFO: task [Change Advisory Status] status is changed to [Pass]
 issues:
 - issue: Errata Tool returning HTTP 503 - check-cve-tracker-bug failed due to service
     unavailability
