@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.22.26
 created_at: '2026-12-12T06:00:42Z'
-updated_at: '2026-12-14T15:40:33Z'
+updated_at: '2026-12-14T16:40:37Z'
 metadata:
   jira_ticket: ART-27452
   advisory_ids:
@@ -72,6 +72,18 @@ tasks:
   completed_at: '2026-12-14T15:40:33Z'
   result: 'Promoted build 4.22.26 test results: aggregated=true, accepted=true. All
     blocking tests passed BO3 verification.'
+- name: push-to-cdn-staging
+  status: In Progress
+  started_at: '2026-12-14T16:30:04Z'
+  completed_at: null
+  result: |-
+    2026-12-14T16:30:04Z: INFO: task [Push to CDN Staging] status is changed to [In Progress]
+    2026-12-14T16:39:38Z: INFO: checking push job status for advisory 179298 ...
+    2026-12-14T16:39:38Z: INFO: no push job found for advisory 179298
+    2026-12-14T16:39:38Z: INFO: advisory 179298 has blocking advisory []
+    2026-12-14T16:40:14Z: INFO: push job for advisory 179298 is triggered
+    2026-12-14T16:40:35Z: INFO: checking push job status for advisory 179299 ...
+    2026-12-14T16:40:35Z: INFO: push job for target <cdn_stage> is COMPLETE
 issues:
 - issue: 'Advisories in abnormal state (NEW_FILES instead of QE): 179298'
   reported_at: '2026-12-12T11:21:11Z'
