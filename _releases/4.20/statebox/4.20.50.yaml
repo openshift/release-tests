@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.20.50
 created_at: '2026-12-12T06:00:24Z'
-updated_at: '2026-12-14T15:51:06Z'
+updated_at: '2026-12-14T15:55:53Z'
 metadata:
   jira_ticket: ART-27447
   advisory_ids:
@@ -80,3 +80,15 @@ issues:
   related_tasks:
   - image-signed-check
   resolved_at: '2026-12-14T15:51:06Z'
+- issue: 'image-signed-check still fails: code fix applied to local repo (/home/cardelea/sre/release-tests)
+    but MCP server runs from /home/cloud-user/release-tests which still has unfixed
+    cmd_image_signed_check.py:46. MCP server must be restarted after deploying the
+    fix (add ''return'' before recursive get_image_digest() call on line 46). Digest
+    IS correctly retrieved (sha256:27de89704b49a890081d43ba3770b56d5f55bc14e20c9e6ce0502b393fa32a60)
+    but reformatted_digest is empty on the server side, causing URL with double slash.'
+  reported_at: '2026-12-14T15:55:53Z'
+  resolved: false
+  resolution: null
+  blocker: true
+  related_tasks:
+  - image-signed-check
