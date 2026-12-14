@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.20.50
 created_at: '2026-12-12T06:00:24Z'
-updated_at: '2026-12-12T11:50:40Z'
+updated_at: '2026-12-14T11:13:56Z'
 metadata:
   jira_ticket: ART-27447
   advisory_ids:
@@ -25,4 +25,15 @@ tasks:
     2026-12-12T11:50:36Z: INFO: Added QE release lead comment to MR 1356
     2026-12-12T11:50:39Z: INFO: sent slack message to <#team-qe-release>
     2026-12-12T11:50:39Z: INFO: task [Take Ownership] status is changed to [Pass]
+- name: image-consistency-check
+  status: In Progress
+  started_at: '2026-12-14T11:13:47Z'
+  completed_at: null
+  result: |-
+    2026-12-14T11:13:47Z: INFO: Initialized StateBox for release 4.20.50 at openshift/release-tests/z-stream/_releases/4.20/statebox/4.20.50.yaml
+    2026-12-14T11:13:48Z: INFO: Loaded state from _releases/4.20/statebox/4.20.50.yaml (SHA: 217dcfe4)
+    2026-12-14T11:13:48Z: INFO: task [Image Consistency Check] status is changed to [In Progress]
+    2026-12-14T11:13:53Z: INFO: Triggered image consistency check Prow job: e03818fb-1f7f-4210-9b5e-368ef3a26c3d
+    2026-12-14T11:13:53Z: INFO: Prow job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2132433884585922560
+    2026-12-14T11:13:55Z: INFO: sent slack message to <#team-qe-release>
 issues: []
