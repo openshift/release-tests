@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.5
 created_at: '2026-12-12T06:00:52Z'
-updated_at: '2026-12-14T15:31:33Z'
+updated_at: '2026-12-14T15:31:54Z'
 metadata:
   jira_ticket: ART-27451
   advisory_ids:
@@ -23,13 +23,15 @@ tasks:
     2026-12-14T09:53:46Z: INFO: task [Stage Testing] status is changed to [Pass]
 - name: image-consistency-check
   status: In Progress
-  started_at: '2026-12-14T13:47:18Z'
+  started_at: '2026-12-14T15:31:44Z'
   completed_at: null
   result: |-
-    2026-12-14T13:47:18Z: INFO: Initialized StateBox for release 5.0.5 at openshift/release-tests/z-stream/_releases/5.0/statebox/5.0.5.yaml
-    2026-12-14T13:47:18Z: INFO: Checking image consistency check Prow job status for job ID: c2ac275a-af84-4138-8b4a-75fe221acc40
-    2026-12-14T13:47:19Z: INFO: Job state: pending, URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2132467978397028352
-    2026-12-14T13:47:19Z: INFO: task [Image Consistency Check] status is changed to [In Progress]
+    2026-12-14T15:31:44Z: INFO: Initialized StateBox for release 5.0.5 at openshift/release-tests/z-stream/_releases/5.0/statebox/5.0.5.yaml
+    2026-12-14T15:31:45Z: INFO: Loaded state from _releases/5.0/statebox/5.0.5.yaml (SHA: e40d2d37)
+    2026-12-14T15:31:45Z: INFO: task [Image Consistency Check] status is changed to [In Progress]
+    2026-12-14T15:31:50Z: INFO: Triggered image consistency check Prow job: a8b48162-5bbc-43ba-894a-9b5376c33b21
+    2026-12-14T15:31:50Z: INFO: Prow job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2132498801313714176
+    2026-12-14T15:31:53Z: INFO: sent slack message to <#team-qe-release>
 issues:
 - issue: Errata Tool returning HTTP 503 (service under heavy load) - take-ownership
     failed due to transient Errata Tool unavailability
