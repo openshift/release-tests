@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.20.50
 created_at: '2026-12-12T06:00:24Z'
-updated_at: '2026-12-14T17:41:51Z'
+updated_at: '2026-12-14T18:17:45Z'
 metadata:
   jira_ticket: ART-27447
   advisory_ids:
@@ -78,24 +78,27 @@ tasks:
     2026-12-14T16:21:57Z: INFO: Signature check PASSED
     2026-12-14T16:21:57Z: INFO: task [Image Signed Check] status is changed to [Pass]
 - name: change-advisory-status
-  status: In Progress
+  status: Fail
   started_at: '2026-12-14T16:23:10Z'
-  completed_at: null
+  completed_at: '2026-12-14T18:17:45Z'
   result: |-
-    2026-12-14T16:23:10Z: INFO: task [Change Advisory Status] status is changed to [In Progress]
-    2026-12-14T16:29:27Z: INFO: rpm advisory does not have RHCOS build, skip checking kernel tag
-    2026-12-14T16:29:36Z: INFO: RHCOS nvr is rhcos-x86_64-4.20.9.6.202612101759-0
-    2026-12-14T16:29:36Z: INFO: The commit metadata is kernel-5.14.0-570.163.1.el9_6
-    2026-12-14T16:29:36Z: INFO: Tags of this build is [{'arches': '', 'id': 121309, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'early-kernel-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 147776, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.6.0-z-candidate', 'perm': 'rhel9-gate', 'perm_id': 81}, {'arches': '', 'id': 154307, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.19-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 163378, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.20-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 171958, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.21-rhel-9-candidate', 'perm': None, 'perm_id': None}]
-    2026-12-14T16:29:37Z: INFO: Successfully approved MR 1356
-    2026-12-14T16:29:37Z: INFO: Successfully added QE approval to MR 1356
-    2026-12-14T16:29:38Z: INFO: Checking accessiblity of metadata url https://access.redhat.com/errata/RHSA-2026:113687
-    2026-12-14T16:29:38Z: INFO: The metadata url is not accessible
-    2026-12-14T16:29:38Z: INFO: Payload metadata URL not accessible immediately, scheduling background check...
-    2026-12-14T16:29:38Z: INFO: Environment for background process - OAR_SLACK_CHANNEL: None, OAR_SLACK_THREAD: None
-    2026-12-14T16:29:38Z: INFO: Background metadata checker process started (PID: 623919) - running independently after parent exit
-    2026-12-14T16:29:38Z: INFO: Process output redirected to: /tmp/oar_logs/metadata_checker_4.20_20261214_112938.log
-    2026-12-14T16:29:39Z: INFO: Background metadata checker process started. Task status will be updated when metadata URL becomes accessible.
+    2026-12-14T16:29:43Z: INFO: Google Sheets worksheet not found (expected for StateBox releases): cannot find worksheet 4.20.50 in report doc
+    2026-12-14T16:29:43Z: INFO: Scheduler lock acquired
+    2026-12-14T16:29:43Z: INFO: Scheduler started: Checking payload metadata URL every 30 minutes
+    2026-12-14T16:29:43Z: INFO: Scheduler will run until 2026-12-16 11:29:43 or until URL becomes accessible
+    2026-12-14T16:29:43Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:59:59.999934)
+    2026-12-14T16:59:43Z: INFO: Scheduler check #1: Checking payload metadata URL accessibility for release 4.20
+    2026-12-14T16:59:46Z: INFO: Scheduler check #1: Payload metadata URL still not accessible
+    2026-12-14T16:59:46Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:29:57.731038)
+    2026-12-14T17:29:46Z: INFO: Scheduler check #2: Checking payload metadata URL accessibility for release 4.20
+    2026-12-14T17:29:47Z: INFO: Scheduler check #2: Payload metadata URL still not accessible
+    2026-12-14T17:29:47Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:59:56.013390)
+    2026-12-14T17:59:47Z: INFO: Scheduler check #3: Checking payload metadata URL accessibility for release 4.20
+    2026-12-14T17:59:49Z: INFO: Payload metadata URL is now accessible
+    2026-12-14T18:17:45Z: INFO: Scheduler lock released
+    2026-12-14T18:17:45Z: INFO: All scheduled jobs cleared
+    2026-12-14T18:17:45Z: ERROR: Background metadata checker failed: change advisory status failed
+    2026-12-14T18:17:45Z: ERROR: Release approval failed with error: change advisory status failed
 - name: check-cve-tracker-bug
   status: Pass
   started_at: '2026-12-14T17:23:11Z'
