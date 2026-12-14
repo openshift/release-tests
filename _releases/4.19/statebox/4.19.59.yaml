@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.19.59
 created_at: '2026-12-12T06:00:12Z'
-updated_at: '2026-12-14T15:45:24Z'
+updated_at: '2026-12-14T15:45:36Z'
 metadata:
   jira_ticket: ART-27449
   advisory_ids:
@@ -86,23 +86,13 @@ tasks:
     call causing None digest and double-slash URL). Signature is valid.'
 - name: change-advisory-status
   status: In Progress
-  started_at: '2026-12-14T15:37:14Z'
+  started_at: '2026-12-14T15:45:36Z'
   completed_at: null
-  result: |-
-    2026-12-14T15:37:14Z: INFO: task [Change Advisory Status] status is changed to [In Progress]
-    2026-12-14T15:41:37Z: INFO: rpm advisory does not have RHCOS build, skip checking kernel tag
-    2026-12-14T15:41:47Z: INFO: RHCOS nvr is rhcos-x86_64-4.19.9.6.202612101827-0
-    2026-12-14T15:41:47Z: INFO: The commit metadata is kernel-5.14.0-570.163.1.el9_6
-    2026-12-14T15:41:48Z: INFO: Tags of this build is [{'arches': '', 'id': 121309, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'early-kernel-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 147776, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.6.0-z-candidate', 'perm': 'rhel9-gate', 'perm_id': 81}, {'arches': '', 'id': 154307, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.19-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 163378, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.20-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 171958, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.21-rhel-9-candidate', 'perm': None, 'perm_id': None}]
-    2026-12-14T15:41:48Z: INFO: Successfully approved MR 1358
-    2026-12-14T15:41:48Z: INFO: Successfully added QE approval to MR 1358
-    2026-12-14T15:41:49Z: INFO: Checking accessiblity of metadata url https://access.redhat.com/errata/RHSA-2026:113701
-    2026-12-14T15:41:50Z: INFO: The metadata url is not accessible
-    2026-12-14T15:41:50Z: INFO: Payload metadata URL not accessible immediately, scheduling background check...
-    2026-12-14T15:41:50Z: INFO: Environment for background process - OAR_SLACK_CHANNEL: None, OAR_SLACK_THREAD: None
-    2026-12-14T15:41:50Z: INFO: Background metadata checker process started (PID: 623275) - running independently after parent exit
-    2026-12-14T15:41:50Z: INFO: Process output redirected to: /tmp/oar_logs/metadata_checker_4.19_20261214_104150.log
-    2026-12-14T15:41:50Z: INFO: Background metadata checker process started. Task status will be updated when metadata URL becomes accessible.
+  result: 'Errata Tool recovered. MR 1358 approved with QE approval label. Background
+    metadata checker running (PID 623275, log: /tmp/oar_logs/metadata_checker_4.19_20261214_104150.log).
+    Waiting for ART to trigger prod-release pipeline so metadata URL https://access.redhat.com/errata/RHSA-2026:113701
+    becomes accessible. Advisory status will move QE -> REL_PREP once URL is live.
+    Background checker polls every 30 min with 2-day timeout.'
 issues:
 - issue: Errata Tool returning HTTP 503 - check-cve-tracker-bug failed due to service
     unavailability
