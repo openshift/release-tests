@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.5
 created_at: '2026-12-12T06:00:52Z'
-updated_at: '2026-12-14T13:29:07Z'
+updated_at: '2026-12-14T13:29:25Z'
 metadata:
   jira_ticket: ART-27451
   advisory_ids:
@@ -22,14 +22,16 @@ tasks:
     2026-12-14T09:53:46Z: INFO: Job state: success, URL: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-5.0-stage-testing-e2e-aws-ipi/2131884691882512384
     2026-12-14T09:53:46Z: INFO: task [Stage Testing] status is changed to [Pass]
 - name: image-consistency-check
-  status: Fail
-  started_at: '2026-12-14T11:14:28Z'
-  completed_at: '2026-12-14T12:54:56Z'
+  status: In Progress
+  started_at: '2026-12-14T13:29:16Z'
+  completed_at: null
   result: |-
-    2026-12-14T12:54:56Z: INFO: Initialized StateBox for release 5.0.5 at openshift/release-tests/z-stream/_releases/5.0/statebox/5.0.5.yaml
-    2026-12-14T12:54:56Z: INFO: Checking image consistency check Prow job status for job ID: 0be63b2e-3583-4d98-b9b0-025c047830f1
-    2026-12-14T12:54:56Z: INFO: Job state: failure, URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2132434055629639680
-    2026-12-14T12:54:56Z: INFO: task [Image Consistency Check] status is changed to [Fail]
+    2026-12-14T13:29:16Z: INFO: Initialized StateBox for release 5.0.5 at openshift/release-tests/z-stream/_releases/5.0/statebox/5.0.5.yaml
+    2026-12-14T13:29:16Z: INFO: Loaded state from _releases/5.0/statebox/5.0.5.yaml (SHA: 46783c47)
+    2026-12-14T13:29:16Z: INFO: task [Image Consistency Check] status is changed to [In Progress]
+    2026-12-14T13:29:22Z: INFO: Triggered image consistency check Prow job: c2ac275a-af84-4138-8b4a-75fe221acc40
+    2026-12-14T13:29:22Z: INFO: Prow job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2132467978397028352
+    2026-12-14T13:29:24Z: INFO: sent slack message to <#team-qe-release>
 issues:
 - issue: Errata Tool returning HTTP 503 (service under heavy load) - take-ownership
     failed due to transient Errata Tool unavailability
