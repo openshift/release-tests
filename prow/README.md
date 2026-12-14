@@ -33,9 +33,9 @@ Commands:
 
 - Get the Prow token
 
-Login https://console-openshift-console.apps.ci.l2s4.p1.openshiftapps.com/ and then, click **your-personal-account** -> `Copy login command` -> `Display Token`, you will get it like below:
+Login https://console.core.ci.openshift.org/k8s/cluster/projects. On the **Log in with** screen, select **RedHat_Internal**. Then click **your-personal-account** -> `Copy login command` -> `Display Token`, you will get it like below:
 ```console
-oc login --token=<your-prow-token> --server=https://api.ci.l2s4.p1.openshiftapps.com:6443
+oc login --token=<your-prow-token> --server=https://api.master.ci.devcluster.openshift.com:6443
 ```
 
 - Set environment variables
@@ -57,7 +57,7 @@ $ export GITHUB_APP_READER_PRIVATE_KEY=/path/to/ert-reader.pem
 $ job run periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14 --payload quay.io/openshift-release-dev/ocp-release:4.11.0-assembly.art6883.2
 Debug mode is off
 Returned job id: 2ff60863-b9f1-40ca-9eb1-caefb6d44dff
-2ff60863-b9f1-40ca-9eb1-caefb6d44dff 2023-06-06T07:22:17Z https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14/1665982424904896512 
+2ff60863-b9f1-40ca-9eb1-caefb6d44dff 2023-06-06T07:22:17Z https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14/1665982424904896512
 ```
 
 - An example to run a upgrade job on specific payloads for **upgrade test**.
@@ -65,14 +65,14 @@ Returned job id: 2ff60863-b9f1-40ca-9eb1-caefb6d44dff
 MacBook-Pro:~ jianzhang$ job run --upgrade_to quay.io/openshift-release-dev/ocp-release:4.11.0-assembly.art6883.3 periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14 
 Debug mode is off
 Returned job id: 773f7076-ecc0-433f-aae1-e4dd09bcdf25
-periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14 None 773f7076-ecc0-433f-aae1-e4dd09bcdf25 2023-06-07T04:09:33Z https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14/1666296310531100672
+periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14 None 773f7076-ecc0-433f-aae1-e4dd09bcdf25 2023-06-07T04:09:33Z https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14/1666296310531100672
 ``` 
 or
 ```console
 MacBook-Pro:~ jianzhang$ job run --upgrade_to quay.io/openshift-release-dev/ocp-release:4.11.0-assembly.art6883.3 periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14 --upgrade_from registry.ci.openshift.org/ocp/release:4.10.0-0.nightly-2023-06-05-210256
 Debug mode is off
 Returned job id: 3ebe0a6e-ea5c-4c96-9ca4-295074f9eaa3
-periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14 None 3ebe0a6e-ea5c-4c96-9ca4-295074f9eaa3 2023-06-07T06:15:10Z https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14/1666327924111839232
+periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14 None 3ebe0a6e-ea5c-4c96-9ca4-295074f9eaa3 2023-06-07T06:15:10Z https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14/1666327924111839232
 ```
 
 ### Run stage testing
@@ -83,7 +83,7 @@ Run the stage testing Prow job for a given release payload. The job name is vers
 $ job run_stage_testing -p quay.io/openshift-release-dev/ocp-release:4.19.1-x86_64
 Stage testing job name: periodic-ci-openshift-openshift-tests-private-release-4.19-stage-testing-e2e-aws-ipi
 Stage testing job id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
-Stage testing job url: https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/...
+Stage testing job url: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/...
 ```
 
 ### Run image consistency check
@@ -93,7 +93,7 @@ Run the image consistency check Prow job for a given release payload and merge r
 ```console
 $ job run_image_consistency_check -p quay.io/openshift-release-dev/ocp-release:4.19.1-x86_64 -m 189
 Image consistency check job id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
-Image consistency check job url: https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/...
+Image consistency check job url: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/...
 ```
 
 ### Debug failure job
@@ -105,6 +105,6 @@ For example, this `periodic-ci-openshift-openshift-tests-private-release-4.11-am
 $job run periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14 --payload quay.io/openshift-release-dev/ocp-release:4.11.0-assembly.art6883.2
 Debug mode is off
 {'job_execution_type': '1', 'pod_spec_options': {'envs': {'RELEASE_IMAGE_LATEST': 'quay.io/openshift-release-dev/ocp-release:4.11.0-assembly.art6883.2'}}}
-https://gangway-ci.apps.ci.l2s4.p1.openshiftapps.com/v1/executions/periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14
+https://gangway-ci.apps.master.ci.devcluster.openshift.com/v1/executions/periodic-ci-openshift-openshift-tests-private-release-4.11-amd64-nightly-4.11-upgrade-from-stable-4.10-gcp-ipi-disconnected-private-p2-f14
 Error code: 500, reason: Internal Server Error
 ```

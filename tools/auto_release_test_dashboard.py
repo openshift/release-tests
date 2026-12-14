@@ -101,9 +101,13 @@ def get_col_test_summary(file_content):
 
 @st.dialog("Prow Job Links")
 def dialog_with_links(links: list[str]):
+    legacy_deck = "https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/"
+    core_deck = "https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/"
+    logs_prefix = f"{core_deck}view/gs/qe-private-deck/logs/"
     for link in links:
-        st.link_button(link.removeprefix(
-            'https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/'), url=link)
+        if link.startswith(legacy_deck):
+            link = core_deck + link.removeprefix(legacy_deck)
+        st.link_button(link.removeprefix(logs_prefix), url=link)
 
 
 @st.cache_data(ttl='3h')
