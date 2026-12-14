@@ -9,8 +9,8 @@ The user has provided a Prow deck URL (or you should ask for it): {{args}}
 Follow these steps:
 
 1. **Parse the URL**: Extract the job name and run ID from the Prow deck URL
-   - URL format: `https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/{bucket}/logs/{job_name}/{job_run_id}`
-   - Example: `https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.20-automated-release-aws-ipi-f999/1979765746749673472`
+   - URL format: `https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/{bucket}/logs/{job_name}/{job_run_id}`
+   - Example: `https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.20-automated-release-aws-ipi-f999/1979765746749673472`
    - Extract: bucket (e.g., `qe-private-deck`), job_name, and job_run_id
 
 2. **Fetch test failures and setup must-gather**: Use the Python helper script to fetch JUnit XML files and optionally download/extract must-gather for cluster analysis

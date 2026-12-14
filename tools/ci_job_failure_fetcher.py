@@ -9,7 +9,7 @@ Usage:
     python ci_job_failure_fetcher.py <prow_deck_url>
 
 Example:
-    python ci_job_failure_fetcher.py https://qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.20-automated-release-aws-ipi-f999/1979765746749673472
+    python ci_job_failure_fetcher.py https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.20-automated-release-aws-ipi-f999/1979765746749673472
 """
 
 import json
@@ -457,9 +457,9 @@ class CIJobFailureFetcher:
     def _get_gcsweb_domain(self) -> str:
         """Get the GCS web domain based on bucket name"""
         if 'qe-private-deck' in self.bucket:
-            return 'gcsweb-qe-private-deck-ci.apps.ci.l2s4.p1.openshiftapps.com'
+            return 'gcsweb-qe-private-deck-ci.apps.master.ci.devcluster.openshift.com'
         else:
-            return 'gcsweb-ci.apps.ci.l2s4.p1.openshiftapps.com'
+            return 'gcs.ci.openshift.org'
 
     def _get_gcsweb_url(self) -> str:
         """Get the GCS web URL for the job artifacts"""

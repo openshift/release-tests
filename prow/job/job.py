@@ -31,7 +31,7 @@ class Jobs:
     STAGE_TESTING_JOB_NAME_TEMPLATE = "periodic-ci-openshift-openshift-tests-private-release-{minor_release}-stage-testing-e2e-aws-ipi"
 
     def __init__(self):
-        self.gangway_url = "https://gangway-ci.apps.ci.l2s4.p1.openshiftapps.com/v1/executions/"
+        self.gangway_url = "https://gangway-ci.apps.master.ci.devcluster.openshift.com/v1/executions/"
         self.prow_job_url = "https://prow.ci.openshift.org/prowjob?prowjob={}"
         self.base_image = "quay.io/openshift-release-dev/ocp-release:4.13.4-x86_64"
 
