@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.21.46
 created_at: '2026-12-12T06:00:33Z'
-updated_at: '2026-12-14T10:03:53Z'
+updated_at: '2026-12-14T11:09:36Z'
 metadata:
   jira_ticket: ART-27448
   advisory_ids:
@@ -41,6 +41,17 @@ tasks:
     2026-12-14T10:03:51Z: INFO: Checking stage testing Prow job status for job ID: 503b1c39-807a-4c51-ab20-1b967fce31d2
     2026-12-14T10:03:51Z: INFO: Job state: success, URL: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.21-stage-testing-e2e-aws-ipi/2131884894219931648
     2026-12-14T10:03:51Z: INFO: task [Stage Testing] status is changed to [Pass]
+- name: image-consistency-check
+  status: In Progress
+  started_at: '2026-12-14T11:09:26Z'
+  completed_at: null
+  result: |-
+    2026-12-14T11:09:26Z: INFO: Initialized StateBox for release 4.21.46 at openshift/release-tests/z-stream/_releases/4.21/statebox/4.21.46.yaml
+    2026-12-14T11:09:26Z: INFO: Loaded state from _releases/4.21/statebox/4.21.46.yaml (SHA: 8d1ad547)
+    2026-12-14T11:09:26Z: INFO: task [Image Consistency Check] status is changed to [In Progress]
+    2026-12-14T11:09:32Z: INFO: Triggered image consistency check Prow job: 80853fe3-a728-4445-9803-ed755e6e9bda
+    2026-12-14T11:09:32Z: INFO: Prow job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2132432798798057472
+    2026-12-14T11:09:34Z: INFO: sent slack message to <#team-qe-release>
 issues:
 - issue: 'Advisories in abnormal state (NEW_FILES instead of QE): 179310'
   reported_at: '2026-12-12T11:17:53Z'
