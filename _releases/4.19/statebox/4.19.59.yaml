@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.19.59
 created_at: '2026-12-12T06:00:12Z'
-updated_at: '2026-12-14T11:02:28Z'
+updated_at: '2026-12-14T13:24:50Z'
 metadata:
   jira_ticket: ART-27449
   advisory_ids:
@@ -35,16 +35,20 @@ tasks:
     2026-12-14T10:06:53Z: INFO: Job state: success, URL: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.19-stage-testing-e2e-aws-ipi/2131884783553220608
     2026-12-14T10:06:53Z: INFO: task [Stage Testing] status is changed to [Pass]
 - name: image-consistency-check
-  status: In Progress
+  status: Pass
   started_at: '2026-12-14T11:02:18Z'
-  completed_at: null
+  completed_at: '2026-12-14T13:24:48Z'
   result: |-
-    2026-12-14T11:02:18Z: INFO: Initialized StateBox for release 4.19.59 at openshift/release-tests/z-stream/_releases/4.19/statebox/4.19.59.yaml
-    2026-12-14T11:02:19Z: INFO: Loaded state from _releases/4.19/statebox/4.19.59.yaml (SHA: d765eec5)
-    2026-12-14T11:02:19Z: INFO: task [Image Consistency Check] status is changed to [In Progress]
-    2026-12-14T11:02:24Z: INFO: Triggered image consistency check Prow job: 4e79717f-37fc-491f-b901-bdd70b58cb77
-    2026-12-14T11:02:24Z: INFO: Prow job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2132430993879994368
-    2026-12-14T11:02:26Z: INFO: sent slack message to <#team-qe-release>
+    2026-12-14T13:19:27Z: INFO: Initialized StateBox for release 4.19.59 at openshift/release-tests/z-stream/_releases/4.19/statebox/4.19.59.yaml
+    2026-12-14T13:19:27Z: INFO: Checking image consistency check Prow job status for job ID: 4e79717f-37fc-491f-b901-bdd70b58cb77
+    2026-12-14T13:19:27Z: INFO: Job state: success, URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2132430993879994368
+    2026-12-14T13:19:27Z: INFO: Starting image health check for shipment MR 1358
+    2026-12-14T13:19:27Z: INFO: Stage release succeeded (verified by label)
+    2026-12-14T13:19:27Z: INFO: Processing MR 1358
+    2026-12-14T13:19:33Z: INFO: Found 833 images to check
+    2026-12-14T13:24:48Z: INFO: Completed image health check. Scanned 833 images, found 0 unhealthy
+    2026-12-14T13:24:48Z: INFO: Added image health summary to MR 1358
+    2026-12-14T13:24:48Z: INFO: task [Image Consistency Check] status is changed to [Pass]
 issues:
 - issue: Errata Tool returning HTTP 503 - check-cve-tracker-bug failed due to service
     unavailability
