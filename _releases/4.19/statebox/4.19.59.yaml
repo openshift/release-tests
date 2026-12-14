@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.19.59
 created_at: '2026-12-12T06:00:12Z'
-updated_at: '2026-12-13T15:39:41Z'
+updated_at: '2026-12-14T08:14:24Z'
 metadata:
   jira_ticket: ART-27449
   advisory_ids:
@@ -38,6 +38,17 @@ issues:
     cannot query bug-to-advisory attachment status (JSONDecodeError on empty response
     from errata_async API)
   reported_at: '2026-12-13T15:39:41Z'
+  resolved: false
+  resolution: null
+  blocker: false
+  related_tasks:
+  - check-cve-tracker-bug
+- issue: 'Errata Tool errata_async API returning empty HTTP response body - elliott
+    fails at filter_attached_bugs() with JSONDecodeError when checking which bugs
+    are already attached to advisories (advisory ID: 179314). This has now failed
+    3 times (2026-12-13 x2, 2026-12-14). Root cause: errata_async endpoint returns
+    non-JSON error response instead of proper error body.'
+  reported_at: '2026-12-14T08:14:24Z'
   resolved: false
   resolution: null
   blocker: false
