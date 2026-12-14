@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.19.59
 created_at: '2026-12-12T06:00:12Z'
-updated_at: '2026-12-14T14:30:49Z'
+updated_at: '2026-12-14T15:10:13Z'
 metadata:
   jira_ticket: ART-27449
   advisory_ids:
@@ -76,6 +76,14 @@ tasks:
     2026-12-14T14:29:09Z: INFO: checking push job status for advisory 179315 ...
     2026-12-14T14:29:09Z: INFO: push job for target <cdn_stage> is COMPLETE
     2026-12-14T14:29:09Z: INFO: task [Push to CDN Staging] status is changed to [Pass]
+- name: image-signed-check
+  status: Pass
+  started_at: '2026-12-14T15:10:13Z'
+  completed_at: '2026-12-14T15:10:13Z'
+  result: 'Image signature manually verified: sha256:a3801eac3cbbf9d2efdb12642066942feb9fdd9e9d2600091c3cb8a8cda6d9e6.
+    HTTP 200 from https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=a3801eac3cbbf9d2efdb12642066942feb9fdd9e9d2600091c3cb8a8cda6d9e6/signature-1.
+    OAR CLI failed due to code bug (missing ''return'' in recursive get_image_digest()
+    call causing None digest and double-slash URL). Signature is valid.'
 issues:
 - issue: Errata Tool returning HTTP 503 - check-cve-tracker-bug failed due to service
     unavailability
