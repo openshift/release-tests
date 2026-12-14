@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.20.50
 created_at: '2026-12-12T06:00:24Z'
-updated_at: '2026-12-14T18:17:45Z'
+updated_at: '2026-12-14T22:26:09Z'
 metadata:
   jira_ticket: ART-27447
   advisory_ids:
@@ -78,27 +78,23 @@ tasks:
     2026-12-14T16:21:57Z: INFO: Signature check PASSED
     2026-12-14T16:21:57Z: INFO: task [Image Signed Check] status is changed to [Pass]
 - name: change-advisory-status
-  status: Fail
+  status: Pass
   started_at: '2026-12-14T16:23:10Z'
-  completed_at: '2026-12-14T18:17:45Z'
+  completed_at: '2026-12-14T22:26:07Z'
   result: |-
-    2026-12-14T16:29:43Z: INFO: Google Sheets worksheet not found (expected for StateBox releases): cannot find worksheet 4.20.50 in report doc
-    2026-12-14T16:29:43Z: INFO: Scheduler lock acquired
-    2026-12-14T16:29:43Z: INFO: Scheduler started: Checking payload metadata URL every 30 minutes
-    2026-12-14T16:29:43Z: INFO: Scheduler will run until 2026-12-16 11:29:43 or until URL becomes accessible
-    2026-12-14T16:29:43Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:59:59.999934)
-    2026-12-14T16:59:43Z: INFO: Scheduler check #1: Checking payload metadata URL accessibility for release 4.20
-    2026-12-14T16:59:46Z: INFO: Scheduler check #1: Payload metadata URL still not accessible
-    2026-12-14T16:59:46Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:29:57.731038)
-    2026-12-14T17:29:46Z: INFO: Scheduler check #2: Checking payload metadata URL accessibility for release 4.20
-    2026-12-14T17:29:47Z: INFO: Scheduler check #2: Payload metadata URL still not accessible
-    2026-12-14T17:29:47Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:59:56.013390)
-    2026-12-14T17:59:47Z: INFO: Scheduler check #3: Checking payload metadata URL accessibility for release 4.20
-    2026-12-14T17:59:49Z: INFO: Payload metadata URL is now accessible
-    2026-12-14T18:17:45Z: INFO: Scheduler lock released
-    2026-12-14T18:17:45Z: INFO: All scheduled jobs cleared
-    2026-12-14T18:17:45Z: ERROR: Background metadata checker failed: change advisory status failed
-    2026-12-14T18:17:45Z: ERROR: Release approval failed with error: change advisory status failed
+    2026-12-14T22:23:16Z: INFO: task [Change Advisory Status] status is changed to [In Progress]
+    2026-12-14T22:24:16Z: INFO: rpm advisory does not have RHCOS build, skip checking kernel tag
+    2026-12-14T22:24:19Z: INFO: RHCOS nvr is rhcos-x86_64-4.20.9.6.202612101759-0
+    2026-12-14T22:24:19Z: INFO: The commit metadata is kernel-5.14.0-570.163.1.el9_6
+    2026-12-14T22:24:19Z: INFO: Tags of this build is [{'arches': '', 'id': 121309, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'early-kernel-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 147776, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.6.0-z-candidate', 'perm': 'rhel9-gate', 'perm_id': 81}, {'arches': '', 'id': 154307, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.19-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 163378, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.20-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 171958, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.21-rhel-9-candidate', 'perm': None, 'perm_id': None}]
+    2026-12-14T22:24:20Z: INFO: User group_143087_bot_e4ed5153eb7e7dfa7eb3d7901a95a6a7 has already approved MR 1356
+    2026-12-14T22:24:20Z: INFO: Successfully added QE approval to MR 1356
+    2026-12-14T22:24:21Z: INFO: Checking accessiblity of metadata url https://access.redhat.com/errata/RHSA-2026:113687
+    2026-12-14T22:24:21Z: INFO: The metadata url is accessible
+    2026-12-14T22:25:41Z: WARNING: cannot change state of advisory 179303 from REL_PREP to PUSH_READY, skip
+    2026-12-14T22:25:51Z: INFO: RHSA advisory 179304 does not have blocking secalert
+    2026-12-14T22:26:07Z: INFO: advisory 179304 state is updated to REL_PREP
+    2026-12-14T22:26:07Z: INFO: task [Change Advisory Status] status is changed to [Pass]
 - name: check-cve-tracker-bug
   status: Pass
   started_at: '2026-12-14T17:23:11Z'
