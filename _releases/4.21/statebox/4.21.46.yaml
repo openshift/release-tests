@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.21.46
 created_at: '2026-12-12T06:00:33Z'
-updated_at: '2026-12-14T14:25:32Z'
+updated_at: '2026-12-14T16:49:54Z'
 metadata:
   jira_ticket: ART-27448
   advisory_ids:
@@ -62,6 +62,16 @@ tasks:
   completed_at: '2026-12-14T14:25:32Z'
   result: 'All 3 blocking tests passed BO3 verification. aggregated=True, accepted=True.
     Job states: success=3.'
+- name: check-cve-tracker-bug
+  status: Pass
+  started_at: '2026-12-14T16:26:55Z'
+  completed_at: '2026-12-14T16:49:52Z'
+  result: |-
+    2026-12-14T16:26:55Z: INFO: Initialized StateBox for release 4.21.46 at openshift/release-tests/z-stream/_releases/4.21/statebox/4.21.46.yaml
+    2026-12-14T16:26:55Z: INFO: task [Check CVE Tracker Bug] status is changed to [In Progress]
+    2026-12-14T16:49:50Z: INFO: Processing MR 1357 for Jira issues
+    2026-12-14T16:49:52Z: INFO: no new CVE tracker bug found in either advisories or shipments
+    2026-12-14T16:49:52Z: INFO: task [Check CVE Tracker Bug] status is changed to [Pass]
 issues:
 - issue: 'Advisories in abnormal state (NEW_FILES instead of QE): 179310'
   reported_at: '2026-12-12T11:17:53Z'
