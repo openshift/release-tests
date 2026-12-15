@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.5
 created_at: '2026-12-12T06:00:52Z'
-updated_at: '2026-12-15T12:46:47Z'
+updated_at: '2026-12-15T12:46:57Z'
 metadata:
   jira_ticket: ART-27451
   advisory_ids:
@@ -157,3 +157,13 @@ issues:
   blocker: true
   related_tasks:
   - push-to-cdn-staging
+- issue: 'Code bug in get_image_digest() retry logic (cmd_image_signed_check.py:46):
+    recursive call result not returned, causing None digest on retry success → double-slash
+    URL constructed → false 404. Needs fix: `return get_image_digest(url, current_try
+    + 1)`'
+  reported_at: '2026-12-15T12:46:57Z'
+  resolved: false
+  resolution: null
+  blocker: false
+  related_tasks:
+  - image-signed-check
