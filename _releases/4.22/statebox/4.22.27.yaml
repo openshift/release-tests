@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.22.27
 created_at: '2026-12-15T11:00:32Z'
-updated_at: '2026-12-15T22:54:13Z'
+updated_at: '2026-12-15T22:55:01Z'
 metadata:
   jira_ticket: ART-27568
   advisory_ids:
@@ -67,6 +67,17 @@ tasks:
     2026-12-15T22:54:12Z: INFO: Completed image health check. Scanned 20 images, found 0 unhealthy
     2026-12-15T22:54:12Z: INFO: Added image health summary to MR 1384
     2026-12-15T22:54:12Z: INFO: task [Image Consistency Check] status is changed to [Pass]
+- name: image-signed-check
+  status: Pass
+  started_at: '2026-12-15T22:54:59Z'
+  completed_at: '2026-12-15T22:54:59Z'
+  result: |-
+    2026-12-15T22:54:59Z: INFO: task [Image Signed Check] status is changed to [In Progress]
+    2026-12-15T22:54:59Z: INFO: Getting digest from https://amd64.ocp.releases.ci.openshift.org/api/v1/releasestream/4-stable/release/4.22.27
+    2026-12-15T22:54:59Z: INFO: Image Digest: sha256:5af2d5ac5bf61795e65c980a3d4bd8e7afdb22d64a5490acb03e8b7bad005a81
+    2026-12-15T22:54:59Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=5af2d5ac5bf61795e65c980a3d4bd8e7afdb22d64a5490acb03e8b7bad005a81/signature-1
+    2026-12-15T22:54:59Z: INFO: Signature check PASSED
+    2026-12-15T22:54:59Z: INFO: task [Image Signed Check] status is changed to [Pass]
 issues:
 - issue: Promoted build test jobs for 4.22.27 were not triggered successfully on first
     attempt, required manual re-trigger
