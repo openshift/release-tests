@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.5
 created_at: '2026-12-12T06:00:52Z'
-updated_at: '2026-12-15T13:12:21Z'
+updated_at: '2026-12-15T15:48:24Z'
 metadata:
   jira_ticket: ART-27451
   advisory_ids:
@@ -93,11 +93,24 @@ tasks:
     success. Digest sha256:1951a213bc7f724b2c85f53fdeae6a72e66ff9f2253fc097bae145b37b83d296
     confirmed valid.'
 - name: change-advisory-status
-  status: In Progress
+  status: Pass
   started_at: '2026-12-15T13:12:21Z'
-  completed_at: null
-  result: Errata Tool connection aborted (RemoteDisconnected) on first attempt - transient
-    network error. Retrying...
+  completed_at: '2026-12-15T15:48:22Z'
+  result: |-
+    2026-12-15T15:47:49Z: INFO: task [Change Advisory Status] status is changed to [In Progress]
+    2026-12-15T15:47:50Z: INFO: ShipmentData initialization failed (MR likely merged): Gitlab MR 1355 state is not open
+    2026-12-15T15:47:58Z: INFO: rpm advisory does not have RHCOS build, skip checking kernel tag
+    2026-12-15T15:47:59Z: INFO: RHCOS nvr is rhcos-x86_64-5.0.9.8.202612101020-0
+    2026-12-15T15:47:59Z: INFO: The commit metadata is kernel-5.14.0-687.73.1.el9_8
+    2026-12-15T15:47:59Z: INFO: Tags of this build is [{'arches': '', 'id': 121309, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'early-kernel-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 169772, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.8.0-z-candidate', 'perm': 'rhel9-gate', 'perm_id': 81}, {'arches': '', 'id': 176466, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.22-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 179159, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.23-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 179436, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-5.0-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 196809, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-5.1-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 206473, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-5.2-rhel-9-candidate', 'perm': None, 'perm_id': None}]
+    2026-12-15T15:47:59Z: INFO: Shipment MR for 5.0.5 already merged, skipping QE approval step
+    2026-12-15T15:48:00Z: INFO: Checking accessiblity of metadata url https://access.redhat.com/errata/RHSA-2026:113676
+    2026-12-15T15:48:00Z: INFO: The metadata url is accessible
+    2026-12-15T15:48:08Z: INFO: RHSA advisory 179300 does not have blocking secalert
+    2026-12-15T15:48:16Z: INFO: advisory 179300 state is updated to REL_PREP
+    2026-12-15T15:48:21Z: INFO: RHSA advisory 179301 does not have blocking secalert
+    2026-12-15T15:48:22Z: INFO: advisory 179301 state is updated to REL_PREP
+    2026-12-15T15:48:22Z: INFO: task [Change Advisory Status] status is changed to [Pass]
 issues:
 - issue: Errata Tool returning HTTP 503 (service under heavy load) - take-ownership
     failed due to transient Errata Tool unavailability
