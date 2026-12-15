@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.5
 created_at: '2026-12-12T06:00:52Z'
-updated_at: '2026-12-15T12:46:57Z'
+updated_at: '2026-12-15T13:10:45Z'
 metadata:
   jira_ticket: ART-27451
   advisory_ids:
@@ -152,11 +152,14 @@ issues:
     READY → WAITING_ON_PUB → FAILED). Advisory 179301 (rhcos) completed successfully.
     Needs ART investigation.'
   reported_at: '2026-12-15T01:20:45Z'
-  resolved: false
-  resolution: null
+  resolved: true
+  resolution: push-to-cdn-staging task completed successfully - both advisory 179300
+    (rpm) and 179301 (rhcos) CDN staging push jobs completed. Issue was transient
+    and resolved automatically.
   blocker: true
   related_tasks:
   - push-to-cdn-staging
+  resolved_at: '2026-12-15T13:10:45Z'
 - issue: 'Code bug in get_image_digest() retry logic (cmd_image_signed_check.py:46):
     recursive call result not returned, causing None digest on retry success → double-slash
     URL constructed → false 404. Needs fix: `return get_image_digest(url, current_try
