@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.21.46
 created_at: '2026-12-12T06:00:33Z'
-updated_at: '2026-12-15T12:37:04Z'
+updated_at: '2026-12-15T15:55:06Z'
 metadata:
   jira_ticket: ART-27448
   advisory_ids:
@@ -94,6 +94,25 @@ tasks:
     2026-12-15T11:53:23Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=3605b22d5cdf1e2c3abd578938b5985c0b1acb211ce8f73529223aa4fd844524/signature-1
     2026-12-15T11:53:23Z: INFO: Signature check PASSED
     2026-12-15T11:53:23Z: INFO: task [Image Signed Check] status is changed to [Pass]
+- name: change-advisory-status
+  status: Pass
+  started_at: '2026-12-15T15:53:22Z'
+  completed_at: '2026-12-15T15:55:05Z'
+  result: |-
+    2026-12-15T15:53:22Z: INFO: task [Change Advisory Status] status is changed to [In Progress]
+    2026-12-15T15:53:22Z: INFO: ShipmentData initialization failed (MR likely merged): Gitlab MR 1357 state is not open
+    2026-12-15T15:53:35Z: INFO: rpm advisory does not have RHCOS build, skip checking kernel tag
+    2026-12-15T15:53:35Z: INFO: RHCOS nvr is rhcos-x86_64-4.21.9.6.202612102151-0
+    2026-12-15T15:53:35Z: INFO: The commit metadata is kernel-5.14.0-570.163.1.el9_6
+    2026-12-15T15:53:36Z: INFO: Tags of this build is [{'arches': '', 'id': 121309, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'early-kernel-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 147776, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.6.0-z-candidate', 'perm': 'rhel9-gate', 'perm_id': 81}, {'arches': '', 'id': 154307, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.19-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 163378, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.20-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 171958, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.21-rhel-9-candidate', 'perm': None, 'perm_id': None}]
+    2026-12-15T15:53:36Z: INFO: Shipment MR for 4.21.46 already merged, skipping QE approval step
+    2026-12-15T15:53:37Z: INFO: Checking accessiblity of metadata url https://access.redhat.com/errata/RHSA-2026:113696
+    2026-12-15T15:53:37Z: INFO: The metadata url is accessible
+    2026-12-15T15:54:32Z: INFO: RHSA advisory 179310 does not have blocking secalert
+    2026-12-15T15:54:46Z: INFO: advisory 179310 state is updated to REL_PREP
+    2026-12-15T15:55:03Z: INFO: RHSA advisory 179311 does not have blocking secalert
+    2026-12-15T15:55:04Z: INFO: advisory 179311 state is updated to REL_PREP
+    2026-12-15T15:55:05Z: INFO: task [Change Advisory Status] status is changed to [Pass]
 issues:
 - issue: 'Advisories in abnormal state (NEW_FILES instead of QE): 179310'
   reported_at: '2026-12-12T11:17:53Z'
