@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.5
 created_at: '2026-12-12T06:00:52Z'
-updated_at: '2026-12-15T01:13:05Z'
+updated_at: '2026-12-15T01:19:03Z'
 metadata:
   jira_ticket: ART-27451
   advisory_ids:
@@ -74,14 +74,17 @@ tasks:
     all 3 jobs passed) - regressions were fixed in z-stream build.'
 - name: push-to-cdn-staging
   status: In Progress
-  started_at: '2026-12-15T01:11:42Z'
+  started_at: '2026-12-15T01:17:36Z'
   completed_at: null
   result: |-
-    2026-12-15T01:11:42Z: INFO: task [Push to CDN Staging] status is changed to [In Progress]
-    2026-12-15T01:13:01Z: INFO: checking push job status for advisory 179300 ...
-    2026-12-15T01:13:01Z: INFO: push job for target <cdn_stage> is WAITING_ON_PUB
-    2026-12-15T01:13:03Z: INFO: checking push job status for advisory 179301 ...
-    2026-12-15T01:13:03Z: INFO: push job for target <cdn_stage> is COMPLETE
+    2026-12-15T01:17:36Z: INFO: task [Push to CDN Staging] status is changed to [In Progress]
+    2026-12-15T01:18:56Z: INFO: checking push job status for advisory 179300 ...
+    2026-12-15T01:18:56Z: INFO: push job for target <cdn_stage> is FAILED
+    2026-12-15T01:18:56Z: WARNING: found failed push job, will trigger again
+    2026-12-15T01:18:56Z: INFO: advisory 179300 has blocking advisory []
+    2026-12-15T01:18:59Z: INFO: push job for advisory 179300 is triggered
+    2026-12-15T01:19:02Z: INFO: checking push job status for advisory 179301 ...
+    2026-12-15T01:19:02Z: INFO: push job for target <cdn_stage> is COMPLETE
 issues:
 - issue: Errata Tool returning HTTP 503 (service under heavy load) - take-ownership
     failed due to transient Errata Tool unavailability
