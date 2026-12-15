@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.20.51
 created_at: '2026-12-15T11:00:16Z'
-updated_at: '2026-12-15T22:43:14Z'
+updated_at: '2026-12-15T22:52:10Z'
 metadata:
   jira_ticket: ART-27570
   advisory_ids:
@@ -67,4 +67,15 @@ tasks:
   completed_at: '2026-12-15T22:43:14Z'
   result: 'All blocking tests passed BO3 verification. aggregated=True, accepted=True.
     Build: 4.20.51 (Accepted)'
+- name: image-signed-check
+  status: Pass
+  started_at: '2026-12-15T22:52:08Z'
+  completed_at: '2026-12-15T22:52:08Z'
+  result: |-
+    2026-12-15T22:52:08Z: INFO: task [Image Signed Check] status is changed to [In Progress]
+    2026-12-15T22:52:08Z: INFO: Getting digest from https://amd64.ocp.releases.ci.openshift.org/api/v1/releasestream/4-stable/release/4.20.51
+    2026-12-15T22:52:08Z: INFO: Image Digest: sha256:e31785743b820702e8e8f4ed0988cc6e38b9abed0d1f3027316617beb31a9765
+    2026-12-15T22:52:08Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=e31785743b820702e8e8f4ed0988cc6e38b9abed0d1f3027316617beb31a9765/signature-1
+    2026-12-15T22:52:08Z: INFO: Signature check PASSED
+    2026-12-15T22:52:08Z: INFO: task [Image Signed Check] status is changed to [Pass]
 issues: []
