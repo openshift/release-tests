@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.22.27
 created_at: '2026-12-15T11:00:32Z'
-updated_at: '2026-12-16T12:31:35Z'
+updated_at: '2026-12-16T14:03:33Z'
 metadata:
   jira_ticket: ART-27568
   advisory_ids:
@@ -97,6 +97,25 @@ tasks:
     - aws-ipi-disruptive-f999: ff860afe-62d7-49b6-a730-c1f2404b73e0 | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-aws-ipi-disruptive-f999/2133173649526493184
     - upgrade-from-stable-4.21-gcp-ipi-f999: 3b86d958-e0be-477c-a041-640ece789971 | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-stable-4.22-upgrade-from-stable-4.21-gcp-ipi-f999/2133173673027178496
     - nightly-4.22-upgrade-from-stable-4.22-aws-ipi-f999: 15a47ef6-5956-47d1-bc73-69f1e1f1a18f | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-nightly-4.22-upgrade-from-stable-4.22-aws-ipi-f999/2133173696230068224
+- name: change-advisory-status
+  status: In Progress
+  started_at: '2026-12-16T14:03:22Z'
+  completed_at: null
+  result: |-
+    2026-12-16T14:03:22Z: INFO: task [Change Advisory Status] status is changed to [In Progress]
+    2026-12-16T14:03:28Z: INFO: rpm advisory does not have RHCOS build, skip checking kernel tag
+    2026-12-16T14:03:28Z: INFO: RHCOS nvr is rhcos-x86_64-4.22.9.8.202612141116-0
+    2026-12-16T14:03:28Z: INFO: The commit metadata is kernel-5.14.0-687.75.1.el9_8
+    2026-12-16T14:03:28Z: INFO: Tags of this build is [{'arches': '', 'id': 121309, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'early-kernel-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 169769, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.8.0-z', 'perm': 'trusted', 'perm_id': 6}, {'arches': '', 'id': 169772, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.8.0-z-candidate', 'perm': 'rhel9-gate', 'perm_id': 81}, {'arches': '', 'id': 176466, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.22-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 179159, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.23-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 179436, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-5.0-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 196809, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-5.1-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 206473, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-5.2-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 208780, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'RHSA-2026:113828-released', 'perm': 'trusted', 'perm_id': 6}]
+    2026-12-16T14:03:29Z: INFO: Successfully approved MR 1384
+    2026-12-16T14:03:29Z: INFO: Successfully added QE approval to MR 1384
+    2026-12-16T14:03:30Z: INFO: Checking accessiblity of metadata url https://access.redhat.com/errata/RHBA-2026:115015
+    2026-12-16T14:03:30Z: INFO: The metadata url is not accessible
+    2026-12-16T14:03:30Z: INFO: Payload metadata URL not accessible immediately, scheduling background check...
+    2026-12-16T14:03:30Z: INFO: Environment for background process - OAR_SLACK_CHANNEL: None, OAR_SLACK_THREAD: None
+    2026-12-16T14:03:30Z: INFO: Background metadata checker process started (PID: 650207) - running independently after parent exit
+    2026-12-16T14:03:30Z: INFO: Process output redirected to: /tmp/oar_logs/metadata_checker_4.22_20261216_090330.log
+    2026-12-16T14:03:31Z: INFO: Background metadata checker process started. Task status will be updated when metadata URL becomes accessible.
 issues:
 - issue: Promoted build test jobs for 4.22.27 were not triggered successfully on first
     attempt, required manual re-trigger
