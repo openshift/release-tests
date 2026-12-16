@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.6
 created_at: '2026-12-15T15:00:22Z'
-updated_at: '2026-12-15T22:40:40Z'
+updated_at: '2026-12-16T07:40:03Z'
 metadata:
   jira_ticket: ART-27572
   advisory_ids:
@@ -44,16 +44,14 @@ tasks:
     2026-12-15T15:51:49Z: INFO: push job for target <cdn_stage> is COMPLETE
     2026-12-15T15:51:49Z: INFO: task [Push to CDN Staging] status is changed to [Pass]
 - name: image-consistency-check
-  status: In Progress
+  status: Fail
   started_at: '2026-12-15T15:55:20Z'
-  completed_at: null
+  completed_at: '2026-12-16T07:40:01Z'
   result: |-
-    2026-12-15T15:55:20Z: INFO: Initialized StateBox for release 5.0.6 at openshift/release-tests/z-stream/_releases/5.0/statebox/5.0.6.yaml
-    2026-12-15T15:55:21Z: INFO: Loaded state from _releases/5.0/statebox/5.0.6.yaml (SHA: e9c379e2)
-    2026-12-15T15:55:21Z: INFO: task [Image Consistency Check] status is changed to [In Progress]
-    2026-12-15T15:55:26Z: INFO: Triggered image consistency check Prow job: da235d33-c2ca-414e-9d32-b170ca2312f0
-    2026-12-15T15:55:26Z: INFO: Prow job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2132867138996670464
-    2026-12-15T15:55:28Z: INFO: sent slack message to <#team-qe-release>
+    2026-12-16T07:40:01Z: INFO: Initialized StateBox for release 5.0.6 at openshift/release-tests/z-stream/_releases/5.0/statebox/5.0.6.yaml
+    2026-12-16T07:40:01Z: INFO: Checking image consistency check Prow job status for job ID: da235d33-c2ca-414e-9d32-b170ca2312f0
+    2026-12-16T07:40:01Z: INFO: Job state: failure, URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2132867138996670464
+    2026-12-16T07:40:01Z: INFO: task [Image Consistency Check] status is changed to [Fail]
 - name: stage-testing
   status: Pass
   started_at: '2026-12-15T17:16:35Z'
