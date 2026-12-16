@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.64
 created_at: '2026-12-16T08:00:25Z'
-updated_at: '2026-12-16T19:24:26Z'
+updated_at: '2026-12-16T19:32:47Z'
 metadata:
   jira_ticket: ART-27582
   advisory_ids:
@@ -45,16 +45,13 @@ tasks:
     2026-12-16T08:59:24Z: INFO: push job for target <cdn_stage> is COMPLETE
     2026-12-16T08:59:24Z: INFO: task [Push to CDN Staging] status is changed to [Pass]
 - name: image-consistency-check
-  status: In Progress
+  status: Pass
   started_at: '2026-12-16T13:50:56Z'
-  completed_at: null
+  completed_at: '2026-12-16T19:32:47Z'
   result: |-
-    2026-12-16T13:50:56Z: INFO: Initialized StateBox for release 4.18.64 at openshift/release-tests/z-stream/_releases/4.18/statebox/4.18.64.yaml
-    2026-12-16T13:50:57Z: INFO: Loaded state from _releases/4.18/statebox/4.18.64.yaml (SHA: 2e5d6edf)
-    2026-12-16T13:50:57Z: INFO: task [Image Consistency Check] status is changed to [In Progress]
-    2026-12-16T13:51:02Z: INFO: Triggered image consistency check Prow job: c00595c4-aea1-49b2-8da1-feba76f6b55d
-    2026-12-16T13:51:02Z: INFO: Prow job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2133198213048438784
-    2026-12-16T13:51:04Z: INFO: sent slack message to <#team-qe-release>
+    Prow job c00595c4-aea1-49b2-8da1-feba76f6b55d completed successfully. Verified directly from GCS: gs://test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2133198213048438784/finished.json reports {"result":"SUCCESS","passed":true}. Job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2133198213048438784
+
+    Status set manually because the normal sync path (oar_image_consistency_check with job_id) exceeded the 300s MCP idle timeout on two consecutive attempts (tasks kbow6vy66, kncvlpmfl) and could not write the result itself.
 - name: stage-testing
   status: Pass
   started_at: '2026-12-16T13:51:15Z'
