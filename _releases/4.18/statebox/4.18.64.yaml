@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.64
 created_at: '2026-12-16T08:00:25Z'
-updated_at: '2026-12-16T19:33:17Z'
+updated_at: '2026-12-16T21:09:58Z'
 metadata:
   jira_ticket: ART-27582
   advisory_ids:
@@ -68,4 +68,17 @@ tasks:
     2026-12-16T19:24:24Z: INFO: Checking stage testing Prow job status for job ID: 82b562e3-51bc-4c34-a0f8-73b3ab8dde2d
     2026-12-16T19:24:25Z: INFO: Job state: success, URL: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.18-stage-testing-e2e-aws-ipi/2133198306598195200
     2026-12-16T19:24:25Z: INFO: task [Stage Testing] status is changed to [Pass]
+- name: analyze-promoted-build
+  status: Pass
+  started_at: '2026-12-16T21:09:58Z'
+  completed_at: '2026-12-16T21:09:58Z'
+  result: 'Waived by release lead. aggregated: true, accepted: false. upgrade-from-stable-4.17-aws-ipi-f999
+    failed BO3 0/3: attempts 2-3 = known AWS API rate-limiter infra issue (ipi-install-install:
+    "client rate limiter Wait returned an error: context deadline exceeded"); attempt
+    1 = cucushift-upgrade-toimage pod killed externally after 51m2s, no product-level
+    evidence (no DiskPressure/Evicted/OOM in cluster events; node ip-10-0-22-18 shows
+    a normal MCO-driven cordon/drain/OS-upgrade/reboot/uncordon cycle, ~30s downtime,
+    consistent with a CI build-farm/node-reboot race, not a product defect). upgrade-from-stable-4.18-azure-ipi-fips-f999
+    passed cleanly. upgrade-from-stable-4.18-gcp-ipi-f999 passed majority 2/3 (flaky,
+    not investigated further). No cross-platform or product-level signal found. Waived.'
 issues: []
