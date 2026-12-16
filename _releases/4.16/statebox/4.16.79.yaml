@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.16.79
 created_at: '2026-12-16T12:00:12Z'
-updated_at: '2026-12-16T14:48:36Z'
+updated_at: '2026-12-16T14:51:45Z'
 metadata:
   jira_ticket: ART-27601
   advisory_ids:
@@ -23,4 +23,14 @@ tasks:
     2026-12-16T14:48:31Z: INFO: Added QE release lead comment to MR 1393
     2026-12-16T14:48:35Z: INFO: sent slack message to <#team-qe-release>
     2026-12-16T14:48:35Z: INFO: task [Take Ownership] status is changed to [Pass]
+- name: check-cve-tracker-bug
+  status: Pass
+  started_at: '2026-12-16T14:48:51Z'
+  completed_at: '2026-12-16T14:51:43Z'
+  result: |-
+    2026-12-16T14:48:51Z: INFO: Initialized StateBox for release 4.16.79 at openshift/release-tests/z-stream/_releases/4.16/statebox/4.16.79.yaml
+    2026-12-16T14:48:51Z: INFO: task [Check CVE Tracker Bug] status is changed to [In Progress]
+    2026-12-16T14:51:41Z: INFO: Processing MR 1393 for Jira issues
+    2026-12-16T14:51:43Z: INFO: no new CVE tracker bug found in either advisories or shipments
+    2026-12-16T14:51:43Z: INFO: task [Check CVE Tracker Bug] status is changed to [Pass]
 issues: []
