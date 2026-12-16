@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.17.62
 created_at: '2026-12-16T17:00:14Z'
-updated_at: '2026-12-16T17:09:56Z'
+updated_at: '2026-12-16T20:41:15Z'
 metadata:
   jira_ticket: ART-27604
   advisory_ids:
@@ -44,4 +44,15 @@ tasks:
     2026-12-16T17:09:54Z: INFO: checking push job status for advisory 179601 ...
     2026-12-16T17:09:54Z: INFO: push job for target <cdn_stage> is COMPLETE
     2026-12-16T17:09:54Z: INFO: task [Push to CDN Staging] status is changed to [Pass]
+- name: image-consistency-check
+  status: In Progress
+  started_at: '2026-12-16T20:41:05Z'
+  completed_at: null
+  result: |-
+    2026-12-16T20:41:05Z: INFO: Initialized StateBox for release 4.17.62 at openshift/release-tests/z-stream/_releases/4.17/statebox/4.17.62.yaml
+    2026-12-16T20:41:06Z: INFO: Loaded state from _releases/4.17/statebox/4.17.62.yaml (SHA: 1b9d9df6)
+    2026-12-16T20:41:06Z: INFO: task [Image Consistency Check] status is changed to [In Progress]
+    2026-12-16T20:41:11Z: INFO: Triggered image consistency check Prow job: d2447653-7bfc-4455-a878-36c29ce8d96d
+    2026-12-16T20:41:11Z: INFO: Prow job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2133301433884217344
+    2026-12-16T20:41:13Z: INFO: sent slack message to <#team-qe-release>
 issues: []
