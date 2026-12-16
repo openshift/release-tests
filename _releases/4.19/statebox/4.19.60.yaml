@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.19.60
 created_at: '2026-12-15T14:00:15Z'
-updated_at: '2026-12-16T10:43:30Z'
+updated_at: '2026-12-16T12:30:28Z'
 metadata:
   jira_ticket: ART-27571
   advisory_ids:
@@ -85,4 +85,16 @@ tasks:
     2026-12-15T22:52:49Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=9e44dcf8addbaa55a4f7dc587acc52a9f51fa35940234b71e4851625fb5a269b/signature-1
     2026-12-15T22:52:49Z: INFO: Signature check PASSED
     2026-12-15T22:52:49Z: INFO: task [Image Signed Check] status is changed to [Pass]
+- name: analyze-candidate-build
+  status: In Progress
+  started_at: '2026-12-16T12:30:28Z'
+  completed_at: null
+  result: |-
+    No nightly candidate build was referenced in ConfigStore. Manually triggered 6 nightly jobs using stable promoted pullspec quay.io/openshift-release-dev/ocp-release:4.19.60-x86_64. Jobs running:
+    - aws-ipi-f999: 4461555b-c46a-4748-9562-d05ca7e48a59 | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.19-automated-release-aws-ipi-f999/2133172416967348224
+    - azure-ipi-fips-f999: 124f3aed-2c1a-404c-80e7-873ba20314fe | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.19-automated-release-azure-ipi-fips-f999/2133173195312730112
+    - gcp-ipi-f999: 1ba85537-1d16-4990-b686-9a62d6072e1b | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.19-automated-release-gcp-ipi-f999/2133173208415735808
+    - aws-ipi-disruptive-f999: 437da805-078e-4c50-b2c0-82e4275aabb5 | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.19-automated-release-aws-ipi-disruptive-f999/2133173231647985664
+    - upgrade-from-stable-4.18-gcp-ipi-f999: e30c479a-2e55-4683-b496-5d314a52f258 | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.19-automated-release-stable-4.19-upgrade-from-stable-4.18-gcp-ipi-f999/2133173254695686144
+    - upgrade-from-stable-4.19-aws-ipi-f999: e5795b0e-1f36-4fec-9b70-58fed3037cd7 | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.19-automated-release-stable-4.19-upgrade-from-stable-4.19-aws-ipi-f999/2133173277734998016
 issues: []
