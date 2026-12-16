@@ -1,7 +1,6 @@
 import os
 import logging
 import re
-import unicodedata
 import yaml
 from gitlab import Gitlab
 from glom import glom
@@ -74,12 +73,10 @@ class Shipment:
         Raises:
             ValueError: If the version is not found in the merge request title
         """
-        title = unicodedata.normalize("NFC", self._mr.title).strip()
-        match = re.fullmatch(
-            r"(?:Draft: )?Shipment for (?:ocp )?(\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?)"
-            r"(?: \(ship date: \d{4}-(?:[a-z]{3}|\d{2})-\d{2}\))?",
-            title,
-            re.IGNORECASE | re.ASCII,
+        match = re.match(
+            r"(?:Draft: )?Shipment for (?:ocp )?(\d+\.\d+\.\d+(?:-\S+)?)",
+            self._mr.title.strip(),
+            re.IGNORECASE,
         )
         if match:
             return match.group(1)

@@ -46,7 +46,7 @@ The shipment data is fetched from a GitLab Merge Request using the GitLab API fr
 
 1. Fetches the MR by ID from the shipment data project.
 
-2. Extracts the version from the MR title. Both `Shipment for 4.19.1` and `Shipment for OCP 4.19.1` are valid. Matching is case-insensitive, so `Ocp` and `ocp` also work. The title may start with `Draft: ` and end with `(ship date: 2026-Dec-17)`.
+2. Extracts the version from the MR title. Both `Shipment for 4.19.1` and `Shipment for OCP 4.19.1` are valid. Matching is case-insensitive, so `Ocp` and `ocp` also work. The shipment must appear at the start of the title, optionally preceded by `Draft: `. Additional text may follow the version after a space.
 
 3. Iterates through all changed YAML files in the MR.
 
