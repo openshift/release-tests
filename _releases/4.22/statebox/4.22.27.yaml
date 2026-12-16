@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.22.27
 created_at: '2026-12-15T11:00:32Z'
-updated_at: '2026-12-15T22:55:01Z'
+updated_at: '2026-12-16T11:22:20Z'
 metadata:
   jira_ticket: ART-27568
   advisory_ids:
@@ -78,6 +78,13 @@ tasks:
     2026-12-15T22:54:59Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=5af2d5ac5bf61795e65c980a3d4bd8e7afdb22d64a5490acb03e8b7bad005a81/signature-1
     2026-12-15T22:54:59Z: INFO: Signature check PASSED
     2026-12-15T22:54:59Z: INFO: task [Image Signed Check] status is changed to [Pass]
+- name: analyze-promoted-build
+  status: Pass
+  started_at: '2026-12-16T11:22:20Z'
+  completed_at: '2026-12-16T11:22:20Z'
+  result: 'All 3 blocking tests passed: upgrade-from-stable-4.21-aws-ipi (success),
+    upgrade-from-stable-4.22-azure-ipi-fips (success), upgrade-from-stable-4.22-gcp-ipi
+    (success). aggregated=true, accepted=true.'
 issues:
 - issue: Promoted build test jobs for 4.22.27 were not triggered successfully on first
     attempt, required manual re-trigger
