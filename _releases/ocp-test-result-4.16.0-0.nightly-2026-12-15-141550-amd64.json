@@ -45,7 +45,8 @@
           "jobStartTime": "2026-12-16T15:29:48Z",
           "jobID": "4249cb81-dbdb-4922-8f94-3c0e75dea9a8",
           "jobURL": "https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.16-automated-release-aws-ipi-f999/2133223072797298688",
-          "jobState": "pending"
+          "jobState": "failure",
+          "jobCompletionTime": "2026-12-16T17:10:48Z"
         }
       ]
     },
@@ -63,13 +64,65 @@
           "jobStartTime": "2026-12-16T13:30:51Z",
           "jobID": "dd1ffe29-67d1-467d-ad0d-6b75a9e7a29b",
           "jobURL": "https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.16-automated-release-azure-ipi-fips-f999/2133193136099299328",
-          "jobState": "pending"
+          "jobState": "failure",
+          "jobCompletionTime": "2026-12-16T16:55:04Z",
+          "testResultSummary": {
+            "openshift-extended-test": {
+              "total": 102,
+              "failures": 2,
+              "errors": 0,
+              "skipped": 27,
+              "failingScenarios": [
+                "[sig-imageregistry] Image_Registry ROSA-OSD_CCS-ARO-Author:jitli-LEVEL0-Critical-48959-Should be able to get public images connect to the server and have basic auth credentials",
+                "[sig-network-edge] Network_Edge Component_Router Author:mjoseph-LEVEL0-Critical-55223-Configuring list of IP address ranges using allowedSourceRanges in LoadBalancerService"
+              ]
+            },
+            "cucushift-e2e": {
+              "total": 22,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "openshift-extended-test-supplementary": {
+              "total": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          }
         },
         {
           "jobStartTime": "2026-12-16T13:30:56Z",
           "jobID": "062fd570-67e4-4836-8492-b565c40ae69a",
           "jobURL": "https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.16-automated-release-azure-ipi-fips-f999/2133193158039703552",
-          "jobState": "pending"
+          "jobState": "failure",
+          "jobCompletionTime": "2026-12-16T16:48:10Z",
+          "testResultSummary": {
+            "openshift-extended-test": {
+              "total": 102,
+              "failures": 1,
+              "errors": 0,
+              "skipped": 26,
+              "failingScenarios": [
+                "[sig-network-edge] Network_Edge Component_Router Author:aiyengar-LEVEL0-Critical-43112-Timeout tunnel parameter for the haproxy pods an be modified with TuningOptions option in the ingresscontroller"
+              ]
+            },
+            "cucushift-e2e": {
+              "total": 14,
+              "failures": 1,
+              "errors": 0,
+              "skipped": 0,
+              "failingScenarios": [
+                "OCP-11244:Authentication Sync ldap group to openshift group with paging from ldap server"
+              ]
+            },
+            "openshift-extended-test-supplementary": {
+              "total": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          }
         }
       ]
     },
