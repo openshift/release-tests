@@ -90,6 +90,8 @@ Stage testing job url: https://qe-private-deck-ci.apps.master.ci.devcluster.open
 
 Run the image consistency check Prow job for a given release payload and merge request ID (MR) via `-m`/`--mr-id`.
 
+The [shipment MR title](../docs/IMAGE_CONSISTENCY_CHECK.md#fetching-shipment-data) can include `Shipment for 4.19.1` or `Shipment for OCP 4.19.1`. The optional `OCP` is case-insensitive.
+
 ```console
 $ job run_image_consistency_check -p quay.io/openshift-release-dev/ocp-release:4.19.1-x86_64 -m 189
 Image consistency check job id: a1b2c3d4-e5f6-7890-abcd-ef1234567890

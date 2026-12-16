@@ -73,7 +73,7 @@ class Shipment:
         Raises:
             ValueError: If the version is not found in the merge request title
         """
-        match = re.search(r"Shipment for (\d+\.\d+\.\d+(?:-\S+)?)", self._mr.title, re.IGNORECASE)
+        match = re.search(r"Shipment for (?:ocp )?(\d+\.\d+\.\d+(?:-\S+)?)", self._mr.title, re.IGNORECASE)
         if match:
             return match.group(1)
         else:
