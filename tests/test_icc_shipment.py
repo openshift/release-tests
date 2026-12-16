@@ -13,6 +13,7 @@ class TestImageConsistencyCheckShipment(unittest.TestCase):
         mr = mock_gitlab.return_value.projects.get.return_value.mergerequests.get.return_value
         for title, expected in [
             ("Shipment for 4.18.51", "4.18.51"),
+            (" Draft: Shipment for 4.18.51 (ship date: 2026-Dec-17) ", "4.18.51"),
             ("Shipment for ocp 4.18.51", "4.18.51"),
             ("Draft: Shipment for OCP 5.0.0-rc.6 (ship date: 2026-Dec-17)", "5.0.0-rc.6"),
             ("Shipment for Ocp 5.0.0-ec.2", "5.0.0-ec.2"),
@@ -21,9 +22,16 @@ class TestImageConsistencyCheckShipment(unittest.TestCase):
                 mr.title = title
                 self.assertEqual(Shipment(123).version, expected)
 
-        mr.title = "Shipment for logging 6.5.2"
-        with self.assertRaisesRegex(ValueError, "Invalid shipment MR title"):
-            Shipment(123)
+        for title in [
+            "Shipment for logging 6.5.2",
+            "Shipment for logging 6.5.2 (was: Shipment for OCP 4.19.1)",
+            "Shipment for OCP 4.19.1 extra text",
+            "Shipment for 4.19.1.2",
+        ]:
+            with self.subTest(title=title):
+                mr.title = title
+                with self.assertRaisesRegex(ValueError, "Invalid shipment MR title"):
+                    Shipment(123)
 
     @patch.dict('os.environ', {'GITLAB_TOKEN': ''}, clear=True)
     @patch('oar.image_consistency_check.shipment.Gitlab')
