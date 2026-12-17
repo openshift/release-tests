@@ -54,7 +54,28 @@
         "jobStartTime": "2026-12-16T23:22:00Z",
         "jobID": "ae5cecb6-83bf-40b5-9574-c5c5d0c982d6",
         "jobURL": "https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.17-automated-release-azure-ipi-fips-f999/2133341907755995136",
-        "jobState": "pending"
+        "jobState": "success",
+        "jobCompletionTime": "2026-12-17T02:56:21Z",
+        "testResultSummary": {
+          "openshift-extended-test": {
+            "total": 100,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 26
+          },
+          "cucushift-e2e": {
+            "total": 22,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "openshift-extended-test-supplementary": {
+            "total": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        }
       },
       "retriedJobs": []
     },
@@ -64,9 +85,46 @@
         "jobStartTime": "2026-12-16T23:22:06Z",
         "jobID": "52e74f59-5fc3-4fec-900b-dd64ed8f7603",
         "jobURL": "https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.17-automated-release-gcp-ipi-f999/2133341929096613888",
-        "jobState": "pending"
+        "jobState": "failure",
+        "jobCompletionTime": "2026-12-17T02:29:49Z",
+        "testResultSummary": {
+          "openshift-extended-test": {
+            "total": 100,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 26,
+            "failingScenarios": [
+              "[sig-oap] OAP cert-manager Author:yuewu-ROSA-ARO-OSD_CCS-ConnectedOnly-LEVEL0-Medium-73293-Certificates with duplicate secretName should not cause flood of re-issuance attempt"
+            ]
+          },
+          "cucushift-e2e": {
+            "total": 22,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "openshift-extended-test-supplementary": {
+            "total": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        }
       },
-      "retriedJobs": []
+      "retriedJobs": [
+        {
+          "jobStartTime": "2026-12-17T03:27:32Z",
+          "jobID": "b7688e81-b18d-4cc0-9428-7d196ec76d9a",
+          "jobURL": "https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.17-automated-release-gcp-ipi-f999/2133403696183119872",
+          "jobState": "pending"
+        },
+        {
+          "jobStartTime": "2026-12-17T03:27:37Z",
+          "jobID": "a4641ca1-24eb-46ef-986a-c51308f5154f",
+          "jobURL": "https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.17-automated-release-gcp-ipi-f999/2133403718173855744",
+          "jobState": "pending"
+        }
+      ]
     },
     {
       "jobName": "periodic-ci-openshift-openshift-tests-private-release-4.17-automated-release-aws-ipi-disruptive-f999",
