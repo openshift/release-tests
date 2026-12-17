@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.64
 created_at: '2026-12-16T08:00:25Z'
-updated_at: '2026-12-17T11:27:14Z'
+updated_at: '2026-12-17T11:27:27Z'
 metadata:
   jira_ticket: ART-27582
   advisory_ids:
@@ -129,6 +129,24 @@ issues:
     cannot fix this mode, the step timeout must be raised. No openshift-extended-test
     or cucushift JUnit exists in any of the 3 runs - the product suite never executed.'
   reported_at: '2026-12-17T11:27:14Z'
+  resolved: false
+  resolution: null
+  blocker: false
+  related_tasks:
+  - analyze-promoted-build
+- issue: 'analyze-promoted-build RCA runs 2+3 (d0662182 prow 2133208379584155648,
+    94f6b57a prow 2133208452527296512): CORRECTION to earlier note that said "AWS
+    API rate limiting". Actual cause per junit_install.xml is AWS ELASTIC IP QUOTA
+    EXHAUSTION: "failed to create one or more IP addresses for NAT gateways: failed
+    to allocate Elastic IP for common: AddressLimitExceeded: The maximum number of
+    addresses has been reached" (status 400, reason=FailedAllocateAddress, AWSCluster
+    ci-op-6nl7dybq-073f6-mch7s). The "client rate limiter / context deadline exceeded"
+    message was a downstream CAPA retry symptom, not the cause. Both failed 14:39-14:40
+    at ipi-install-install exit 4; the 4.17 base cluster never installed so the upgrade
+    was never exercised. Contributing factor: 6 candidate-build jobs triggered 14:24
+    plus these 2 retries at 14:31, all allocating AWS NAT-gateway EIPs in one account.
+    ACTION: verify account EIP headroom and stagger retries before any retrigger.'
+  reported_at: '2026-12-17T11:27:27Z'
   resolved: false
   resolution: null
   blocker: false
