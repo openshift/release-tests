@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.64
 created_at: '2026-12-16T08:00:25Z'
-updated_at: '2026-12-17T09:05:16Z'
+updated_at: '2026-12-17T11:27:14Z'
 metadata:
   jira_ticket: ART-27582
   advisory_ids:
@@ -115,5 +115,22 @@ issues:
   resolved: false
   resolution: null
   blocker: true
+  related_tasks:
+  - analyze-promoted-build
+- issue: 'analyze-promoted-build RCA run1 (ca5531d2, prow 2133161823413735424): cucushift-upgrade-toimage
+    killed at 51m02s on a HEALTHY upgrade, not a product fault. MachineConfigPools
+    at kill: master 3 machines/1 updated/0 DEGRADED/1 unavail; worker 3/2 updated/0
+    DEGRADED/1 unavail - both Updating, zero degraded. Drain events all Normal, no
+    PDB block: 13:22:26 cordon worker -> 13:27:44 uncordon (5m18s); 13:27:45 master
+    -> 13:29:48 (2m03s); 13:29:50 worker -> 13:32:48 (2m58s); 13:32:49 cordon then
+    killed. Timeline: upgrade start 12:36:40, ~46min control-plane work to reach 784/912
+    manifests, MCO node rollout began ~13:22, 3 of 6 nodes done in ~10min. Projected
+    completion ~70min vs 51min step budget = short by ~20min. CONCLUSION: a retrigger
+    cannot fix this mode, the step timeout must be raised. No openshift-extended-test
+    or cucushift JUnit exists in any of the 3 runs - the product suite never executed.'
+  reported_at: '2026-12-17T11:27:14Z'
+  resolved: false
+  resolution: null
+  blocker: false
   related_tasks:
   - analyze-promoted-build
