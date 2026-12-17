@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.64
 created_at: '2026-12-16T08:00:25Z'
-updated_at: '2026-12-17T12:18:03Z'
+updated_at: '2026-12-17T14:03:44Z'
 metadata:
   jira_ticket: ART-27582
   advisory_ids:
@@ -81,6 +81,24 @@ tasks:
     consistent with a CI build-farm/node-reboot race, not a product defect). upgrade-from-stable-4.18-azure-ipi-fips-f999
     passed cleanly. upgrade-from-stable-4.18-gcp-ipi-f999 passed majority 2/3 (flaky,
     not investigated further). No cross-platform or product-level signal found. Waived.'
+- name: analyze-candidate-build
+  status: In Progress
+  started_at: '2026-12-17T14:03:44Z'
+  completed_at: null
+  result: |-
+    MANUAL TRIGGER PERFORMED - this step was executed by QE, not bypassed.
+
+    CONTEXT: ART's basis nightly for 4.18.64 is 4.18.0-0.nightly-2026-12-15-111015 (confirmed by ART via Slack; matches ConfigStore basis.reference_releases, so the metadata is correct). The release controller REJECTED that nightly (aws-ovn-single-node-upgrade-4.18-micro failed; the other 11 of 12 blocking jobs passed). JobController keys off /releasestream/4.18.0-0.nightly/latest, which only returns Accepted builds, so it tested 4.18.0-0.nightly-2026-12-15-231015 instead and 111015 had no result file at all (HTTP 404).
+
+    ACTION TAKEN 2026-12-16T14:24Z: manually triggered all 6 QE blocking jobs against 111015 via `jobctl trigger-jobs-for-build --build 4.18.0-0.nightly-2026-12-15-111015 --arch amd64`. Job IDs - aws-ipi 617e342d-5dd0-4ac0-b11f-739783fd5502; azure-ipi-fips 69f49698-d177-4157-a5eb-bacdb94f17af; gcp-ipi dfcb424c-d6ed-4db2-9838-37df5223fa61; aws-ipi-disruptive babe61f0-b440-4448-aef0-bd90f1253224; upgrade-from-stable-4.17-gcp 6fb492e2-f166-4378-b986-1486198a7034; upgrade-from-stable-4.18-aws b10ebdfb-74bd-4d92-90be-fb90882527ff. Result file ocp-test-result-4.18.0-0.nightly-2026-12-15-111015-amd64.json was created on the record branch and has since aggregated.
+
+    OUTCOME (aggregated=true, accepted=false). 4 of 6 PASS first try: azure-ipi-fips, gcp-ipi, upgrade-from-stable-4.17-gcp, upgrade-from-stable-4.18-aws. 2 FAIL BO3 0/3:
+    (1) aws-ipi-f999 - OCP-51189 ALBO and OCP-48138 ExtDNS, OLM ConstraintsNotSatisfiable, both packages absent from the stage FBC catalog served as qe-app-registry. Same two tests fail on 231015 and on every 4.18 nightly since 2026-12-03. Root cause detail in the open non-blocking issue.
+    (2) aws-ipi-disruptive-f999 - no product failures: 2 attempts died on AWS AddressLimitExceeded (Elastic IP quota), 1 attempt installed cleanly then the idp-htpasswd setup step timed out at 22m39s. This job PASSED on 231015.
+
+    ASSESSMENT: no product defect found in ART's basis nightly. The job matrix is identical to 231015 except aws-ipi-disruptive, and that delta is purely CI infrastructure. CAVEAT: the QE job set contains no single-node upgrade job, so this run cannot cover the reason the release controller rejected 111015.
+
+    STATUS: deliberately left In Progress - analysis is complete, but the accept/reject decision is deferred pending the ART/QE ticket on the catalog gap.
 issues:
 - issue: 'analyze-candidate-build: aws-ipi-f999 fails BO3 0/3 on BOTH nightlies (111015,
     231015). Not a payload defect - QE catalog gap. OLM: ConstraintsNotSatisfiable
