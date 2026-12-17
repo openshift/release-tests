@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.16.79
 created_at: '2026-12-16T12:00:12Z'
-updated_at: '2026-12-17T12:36:40Z'
+updated_at: '2026-12-17T12:43:25Z'
 metadata:
   jira_ticket: ART-27601
   advisory_ids:
@@ -63,16 +63,20 @@ tasks:
 
     Note: known-issue lookup in OCPBUGS/OCPQE was skipped - the Jira MCP server was unavailable (CONNECTION_CLOSED) during analysis. The qe-app-registry fallback defect is structural and likely recurs on every automated-release job where these operators are not shipping; worth filing an OCPQE issue.
 - name: image-consistency-check
-  status: In Progress
+  status: Pass
   started_at: '2026-12-17T12:03:48Z'
-  completed_at: null
+  completed_at: '2026-12-17T12:43:23Z'
   result: |-
-    2026-12-17T12:03:48Z: INFO: Initialized StateBox for release 4.16.79 at openshift/release-tests/z-stream/_releases/4.16/statebox/4.16.79.yaml
-    2026-12-17T12:03:48Z: INFO: Loaded state from _releases/4.16/statebox/4.16.79.yaml (SHA: 1aa3613c)
-    2026-12-17T12:03:48Z: INFO: task [Image Consistency Check] status is changed to [In Progress]
-    2026-12-17T12:03:58Z: INFO: Triggered image consistency check Prow job: f2f63b25-e10c-4188-8ded-d77e9c585216
-    2026-12-17T12:03:58Z: INFO: Prow job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2133533672693829632
-    2026-12-17T12:04:00Z: INFO: sent slack message to <#team-qe-release>
+    2026-12-17T12:37:58Z: INFO: Initialized StateBox for release 4.16.79 at openshift/release-tests/z-stream/_releases/4.16/statebox/4.16.79.yaml
+    2026-12-17T12:37:58Z: INFO: Checking image consistency check Prow job status for job ID: f2f63b25-e10c-4188-8ded-d77e9c585216
+    2026-12-17T12:37:58Z: INFO: Job state: success, URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2133533672693829632
+    2026-12-17T12:37:58Z: INFO: Starting image health check for shipment MR 1393
+    2026-12-17T12:37:58Z: INFO: Stage release succeeded (verified by label)
+    2026-12-17T12:37:58Z: INFO: Processing MR 1393
+    2026-12-17T12:38:03Z: INFO: Found 850 images to check
+    2026-12-17T12:43:23Z: INFO: Completed image health check. Scanned 850 images, found 0 unhealthy
+    2026-12-17T12:43:23Z: INFO: Added image health summary to MR 1393
+    2026-12-17T12:43:23Z: INFO: task [Image Consistency Check] status is changed to [Pass]
 - name: stage-testing
   status: In Progress
   started_at: '2026-12-17T12:36:30Z'
