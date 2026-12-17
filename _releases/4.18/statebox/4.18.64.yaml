@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.64
 created_at: '2026-12-16T08:00:25Z'
-updated_at: '2026-12-17T14:09:44Z'
+updated_at: '2026-12-17T14:10:10Z'
 metadata:
   jira_ticket: ART-27582
   advisory_ids:
@@ -133,11 +133,17 @@ issues:
     Needs ART (add bundles) or QE (exclude OCP-51189/OCP-48138) ticket. NOT marked
     Pass pending that.'
   reported_at: '2026-12-17T09:04:50Z'
-  resolved: false
-  resolution: null
+  resolved: true
+  resolution: NOT FIXED - consolidated only. The catalog gap is still open and still
+    needs an ART or QE ticket. Full root cause now lives in the analyze-candidate-build
+    task result under "FAILURE 1", together with the per-job pass/fail matrix and
+    the trigger record, so that the step is the single source of truth. Resolved here
+    purely to remove duplicate context from the issues list. Ticket draft ready at
+    /tmp/4.18.64-tracker-tickets.md (Ticket 2).
   blocker: false
   related_tasks:
   - analyze-candidate-build
+  resolved_at: '2026-12-17T14:10:10Z'
 - issue: 'analyze-promoted-build: GATE OPEN. 4.18.64 aggregated=true accepted=false.
     upgrade-from-stable-4.17-aws-ipi-f999 failed BO3 0/3, but ZERO failing test scenarios
     in all 3 attempts (testResultSummary null on each). Attempt 1 ca5531d2: 4.17.61
