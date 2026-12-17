@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.16.79
 created_at: '2026-12-16T12:00:12Z'
-updated_at: '2026-12-17T15:12:19Z'
+updated_at: '2026-12-17T21:55:04Z'
 metadata:
   jira_ticket: ART-27601
   advisory_ids:
@@ -105,4 +105,15 @@ tasks:
     Gate check PASSED - release is clear to proceed to final approval once the remaining async task (stage-testing) completes.
 
     Note: the azure-ipi-fips job that failed on the candidate build passed here, consistent with that failure being CI build-farm infrastructure (DiskPressure pod eviction) rather than a payload defect - see analyze-candidate-build result for the full analysis.
+- name: image-signed-check
+  status: Pass
+  started_at: '2026-12-17T21:55:02Z'
+  completed_at: '2026-12-17T21:55:03Z'
+  result: |-
+    2026-12-17T21:55:02Z: INFO: task [Image Signed Check] status is changed to [In Progress]
+    2026-12-17T21:55:02Z: INFO: Getting digest from https://amd64.ocp.releases.ci.openshift.org/api/v1/releasestream/4-stable/release/4.16.79
+    2026-12-17T21:55:02Z: INFO: Image Digest: sha256:e9572efd417d531928876383fd24127953746172731ea3b01ce679533ce37987
+    2026-12-17T21:55:02Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=e9572efd417d531928876383fd24127953746172731ea3b01ce679533ce37987/signature-1
+    2026-12-17T21:55:03Z: INFO: Signature check PASSED
+    2026-12-17T21:55:03Z: INFO: task [Image Signed Check] status is changed to [Pass]
 issues: []
