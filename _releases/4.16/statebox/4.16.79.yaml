@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.16.79
 created_at: '2026-12-16T12:00:12Z'
-updated_at: '2026-12-16T14:56:51Z'
+updated_at: '2026-12-17T12:04:02Z'
 metadata:
   jira_ticket: ART-27601
   advisory_ids:
@@ -54,4 +54,15 @@ tasks:
     (0 failures); azure-ipi-fips=first run failure, 2 retry jobs pending (BO3 in progress);
     aws-ipi, gcp-ipi, upgrade-from-4.15-gcp-ipi, upgrade-from-4.16-aws-ipi all pending.
     Re-check aggregation on next /release:drive invocation.'
+- name: image-consistency-check
+  status: In Progress
+  started_at: '2026-12-17T12:03:48Z'
+  completed_at: null
+  result: |-
+    2026-12-17T12:03:48Z: INFO: Initialized StateBox for release 4.16.79 at openshift/release-tests/z-stream/_releases/4.16/statebox/4.16.79.yaml
+    2026-12-17T12:03:48Z: INFO: Loaded state from _releases/4.16/statebox/4.16.79.yaml (SHA: 1aa3613c)
+    2026-12-17T12:03:48Z: INFO: task [Image Consistency Check] status is changed to [In Progress]
+    2026-12-17T12:03:58Z: INFO: Triggered image consistency check Prow job: f2f63b25-e10c-4188-8ded-d77e9c585216
+    2026-12-17T12:03:58Z: INFO: Prow job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2133533672693829632
+    2026-12-17T12:04:00Z: INFO: sent slack message to <#team-qe-release>
 issues: []
