@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.64
 created_at: '2026-12-16T08:00:25Z'
-updated_at: '2026-12-17T11:27:27Z'
+updated_at: '2026-12-17T12:12:54Z'
 metadata:
   jira_ticket: ART-27582
   advisory_ids:
@@ -152,3 +152,21 @@ issues:
   blocker: false
   related_tasks:
   - analyze-promoted-build
+- issue: 'analyze-candidate-build: 2nd failing job on 111015 is aws-ipi-disruptive-f999,
+    BO3 0/3, no product failures - three different CI causes. Attempt1 prow 2133206633331822592:
+    ipi-install-install exit 4, AWS AddressLimitExceeded (Elastic IP quota, same cause
+    as the promoted-build retries). Attempt2 prow 2133223788320395264: install SUCCEEDED
+    exit 0, then the idp-htpasswd setup step failed after 22m39s with no log or JUnit
+    uploaded. Attempt3 prow 2133223808910233600: install exit 4, AddressLimitExceeded
+    again. All three have testResultSummary null, so no test suite ran. NOTE this
+    job PASSED on 231015, so the only delta between the two nightlies is CI infrastructure,
+    not payload. Backfill context: all 6 jobs for 111015 were triggered manually on
+    2026-12-16 14:24 via jobctl trigger-jobs-for-build, because the release controller
+    rejected 111015 so /latest never surfaced it and QE had never tested ART''s actual
+    basis nightly.'
+  reported_at: '2026-12-17T12:12:54Z'
+  resolved: false
+  resolution: null
+  blocker: false
+  related_tasks:
+  - analyze-candidate-build
