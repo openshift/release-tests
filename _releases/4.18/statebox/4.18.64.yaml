@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.64
 created_at: '2026-12-16T08:00:25Z'
-updated_at: '2026-12-17T12:12:54Z'
+updated_at: '2026-12-17T12:13:08Z'
 metadata:
   jira_ticket: ART-27582
   advisory_ids:
@@ -165,6 +165,24 @@ issues:
     rejected 111015 so /latest never surfaced it and QE had never tested ART''s actual
     basis nightly.'
   reported_at: '2026-12-17T12:12:54Z'
+  resolved: false
+  resolution: null
+  blocker: false
+  related_tasks:
+  - analyze-candidate-build
+- issue: 'analyze-candidate-build provenance: ART confirmed via Slack that the 4.18.64
+    basis nightly is 4.18.0-0.nightly-2026-12-15-111015, matching ConfigStore basis.reference_releases
+    - the metadata is CORRECT, not a mismatch. That nightly was REJECTED by the release
+    controller (aws-ovn-single-node-upgrade-4.18-micro failed; the other 11 of 12
+    blocking jobs passed). QE JobController keys off /releasestream/4.18.0-0.nightly/latest,
+    which only ever returns Accepted builds, so it tested 231015 instead and 111015
+    had no result file until the manual backfill. Backfill BO3 outcome for 111015:
+    azure-ipi-fips PASS, gcp-ipi PASS, upgrade-from-4.17-gcp PASS, upgrade-from-4.18-aws
+    PASS, aws-ipi FAIL 0/3 (catalog gap), aws-ipi-disruptive FAIL 0/3 (infra). 231015
+    is identical except aws-ipi-disruptive PASSED. CAVEAT: the QE job set contains
+    no single-node upgrade job, so this backfill cannot cover the reason 111015 was
+    rejected.'
+  reported_at: '2026-12-17T12:13:08Z'
   resolved: false
   resolution: null
   blocker: false
