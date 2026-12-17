@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.64
 created_at: '2026-12-16T08:00:25Z'
-updated_at: '2026-12-17T12:13:08Z'
+updated_at: '2026-12-17T12:18:03Z'
 metadata:
   jira_ticket: ART-27582
   advisory_ids:
@@ -112,11 +112,20 @@ issues:
     retrigger needs TWO successful runs (BO3 needs 2/2 when first fails). NOT marked
     Pass.'
   reported_at: '2026-12-17T09:05:16Z'
-  resolved: false
-  resolution: null
+  resolved: true
+  resolution: 'Stale - filed 2026-12-17T09:05 without re-reading the task array. analyze-promoted-build
+    was already marked Pass at 2026-12-16T21:09:58Z ("Waived by release lead"), so
+    the gate was never open at the time this was written. Gate is CLOSED. The two
+    RCA entries added 2026-12-17T11:27 remain valid and refine the waiver''s rationale:
+    attempts 2+3 were AWS Elastic IP quota exhaustion (AddressLimitExceeded), not
+    API rate limiting; attempt 1 was a quantified step-timeout shortfall (~70min needed
+    vs 51min budget) on a healthy upgrade with zero degraded MachineConfigPools, not
+    a node-reboot race. Same conclusion as the waiver - no product defect - on firmer
+    evidence. No retrigger needed.'
   blocker: true
   related_tasks:
   - analyze-promoted-build
+  resolved_at: '2026-12-17T12:18:03Z'
 - issue: 'analyze-promoted-build RCA run1 (ca5531d2, prow 2133161823413735424): cucushift-upgrade-toimage
     killed at 51m02s on a HEALTHY upgrade, not a product fault. MachineConfigPools
     at kill: master 3 machines/1 updated/0 DEGRADED/1 unavail; worker 3/2 updated/0
