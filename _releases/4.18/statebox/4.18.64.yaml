@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.64
 created_at: '2026-12-16T08:00:25Z'
-updated_at: '2026-12-17T09:04:50Z'
+updated_at: '2026-12-17T09:05:16Z'
 metadata:
   jira_ticket: ART-27582
   advisory_ids:
@@ -99,3 +99,21 @@ issues:
   blocker: false
   related_tasks:
   - analyze-candidate-build
+- issue: 'analyze-promoted-build: GATE OPEN. 4.18.64 aggregated=true accepted=false.
+    upgrade-from-stable-4.17-aws-ipi-f999 failed BO3 0/3, but ZERO failing test scenarios
+    in all 3 attempts (testResultSummary null on each). Attempt 1 ca5531d2: 4.17.61
+    installed clean, upgrade reached 85% (784/912) on machine-config; CV Failing=False,
+    MCO Degraded=False, 6/6 nodes Ready, 3/6 kubelets already v1.31.14 - killed by
+    51-min step timeout on a healthy in-flight upgrade. Attempts 2+3 d0662182/94f6b57a
+    (both fired 14:31): never installed, ipi-install-install exit 4 "infrastructure
+    was not ready within 15m0s: client rate limiter" = AWS throttling, upgrade never
+    exercised. Others: azure-ipi-fips PASS, gcp-ipi PASS 2/3 (1st Evicted DiskPressure).
+    Release-controller upgrade+upgrade-minor on this payload both Succeeded. PENDING:
+    retrigger needs TWO successful runs (BO3 needs 2/2 when first fails). NOT marked
+    Pass.'
+  reported_at: '2026-12-17T09:05:16Z'
+  resolved: false
+  resolution: null
+  blocker: true
+  related_tasks:
+  - analyze-promoted-build
