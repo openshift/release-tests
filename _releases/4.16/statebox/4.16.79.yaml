@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.16.79
 created_at: '2026-12-16T12:00:12Z'
-updated_at: '2026-12-17T12:43:25Z'
+updated_at: '2026-12-17T13:49:23Z'
 metadata:
   jira_ticket: ART-27601
   advisory_ids:
@@ -90,4 +90,23 @@ tasks:
     2026-12-17T12:36:36Z: INFO: Triggered stage testing Prow job: ce010c58-6fe3-4f47-afa9-135e6e1e0d39
     2026-12-17T12:36:36Z: INFO: Prow job URL: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.16-stage-testing-e2e-aws-ipi/2133541873799663616
     2026-12-17T12:36:38Z: INFO: sent slack message to <#team-qe-release>
+- name: analyze-promoted-build
+  status: Pass
+  started_at: '2026-12-17T13:49:23Z'
+  completed_at: '2026-12-17T13:49:23Z'
+  result: |-
+    PASS - no waiver required. Verified 2026-12-17T13:50Z.
+
+    Promoted build 4.16.79 test result file (_releases/ocp-test-result-4.16.79-amd64.json on record branch, HTTP 200) reports aggregated=true, accepted=true. All QE blocking tests cleared BO3 verification on first attempt, so no AI failure analysis was needed.
+
+    Blocking jobs (3/3 success, 0 retries each):
+      - stable-4.16-upgrade-from-stable-4.15-aws-ipi-f999: success
+      - stable-4.16-upgrade-from-stable-4.16-azure-ipi-fips-f999: success
+      - stable-4.16-upgrade-from-stable-4.16-gcp-ipi-f999: success
+
+    Release Controller confirms promotion: 4-stable/4.16.79 phase=Accepted. Both release-stream blocking jobs succeeded (upgrade; upgrade-minor after 2 retries). Informing jobs aws-ovn-serial and aws-ovn-upgrade-micro failed but are non-blocking and do not affect acceptance.
+
+    Gate check PASSED - release is clear to proceed to final approval once the remaining async task (stage-testing) completes.
+
+    Note: the azure-ipi-fips job that failed on the candidate build passed here, consistent with that failure being CI build-farm infrastructure (DiskPressure pod eviction) rather than a payload defect - see analyze-candidate-build result for the full analysis.
 issues: []
