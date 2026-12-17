@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.64
 created_at: '2026-12-16T08:00:25Z'
-updated_at: '2026-12-17T14:04:09Z'
+updated_at: '2026-12-17T14:04:33Z'
 metadata:
   jira_ticket: ART-27582
   advisory_ids:
@@ -192,11 +192,16 @@ issues:
     rejected 111015 so /latest never surfaced it and QE had never tested ART''s actual
     basis nightly.'
   reported_at: '2026-12-17T12:12:54Z'
-  resolved: false
-  resolution: null
+  resolved: true
+  resolution: 'Consolidated into the analyze-candidate-build task result on 2026-12-17,
+    which records aws-ipi-disruptive-f999 BO3 0/3 with its three CI causes (2x AWS
+    AddressLimitExceeded Elastic IP quota, 1x idp-htpasswd setup timeout at 22m39s)
+    and the fact it passed on 231015. Per-attempt Prow IDs: 2133206633331822592, 2133223788320395264,
+    2133223808910233600. Removed here to avoid duplicate context.'
   blocker: false
   related_tasks:
   - analyze-candidate-build
+  resolved_at: '2026-12-17T14:04:33Z'
 - issue: 'analyze-candidate-build provenance: ART confirmed via Slack that the 4.18.64
     basis nightly is 4.18.0-0.nightly-2026-12-15-111015, matching ConfigStore basis.reference_releases
     - the metadata is CORRECT, not a mismatch. That nightly was REJECTED by the release
