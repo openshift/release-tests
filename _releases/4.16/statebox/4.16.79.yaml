@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.16.79
 created_at: '2026-12-16T12:00:12Z'
-updated_at: '2026-12-17T12:04:02Z'
+updated_at: '2026-12-17T12:34:40Z'
 metadata:
   jira_ticket: ART-27601
   advisory_ids:
@@ -45,15 +45,23 @@ tasks:
     2026-12-16T14:56:32Z: INFO: push job for target <cdn_stage> is COMPLETE
     2026-12-16T14:56:32Z: INFO: task [Push to CDN Staging] status is changed to [Pass]
 - name: analyze-candidate-build
-  status: In Progress
+  status: Pass
   started_at: '2026-12-16T14:56:51Z'
-  completed_at: null
-  result: 'Candidate build 4.16.0-0.nightly-2026-12-15-141550: test result file exists
-    on record branch but ''aggregated'' field is absent - QE blocking tests still
-    running. Jobs started 2026-12-16T12:34Z. Snapshot at 2026-12-16T14:55Z: aws-ipi-disruptive=success
-    (0 failures); azure-ipi-fips=first run failure, 2 retry jobs pending (BO3 in progress);
-    aws-ipi, gcp-ipi, upgrade-from-4.15-gcp-ipi, upgrade-from-4.16-aws-ipi all pending.
-    Re-check aggregation on next /release:drive invocation.'
+  completed_at: '2026-12-17T12:34:40Z'
+  result: |-
+    WAIVED by release lead after AI failure analysis (2026-12-17).
+
+    Candidate build 4.16.0-0.nightly-2026-12-15-141550 aggregated with accepted=false: 4/6 QE blocking jobs passed (gcp-ipi, aws-ipi-disruptive, upgrade-from-stable-4.15-gcp-ipi, upgrade-from-stable-4.16-aws-ipi); 2 failed with 0 retries, so BO3 never cleared. Both failures analyzed and determined non-product, therefore waivable.
+
+    [1] aws-ipi-f999 (run 2133179005145190400) - 125 tests, 102 passed, 3 failed, 20 skipped. All 3 failures are test-automation defects, not payload defects:
+      - OCP-51189 (ALBO) and OCP-48138 (ExternalDNS): subscription ResolutionFailed / ConstraintsNotSatisfiable - "no operators found in package ... in the catalog". Both subscribe to catalogsource qe-app-registry, backed by quay.io/openshift-art/stage-fbc-fragments:ocp-4.16, which only carries operators in the current shipment. ALBO and ExternalDNS are not in the 4.16.79 shipment so the packages are absent. Catalog was healthy/READY throughout; no InstallPlan was ever created. Automation bug in test/extended/router/util.go: the redhat-operators fallback triggers only when the CatalogSource is NotFound, never checking whether the catalog actually contains the package.
+      - OCP-73293 (cert-manager): reported "timeout waiting for subscription state to become AtLatestKnown", but must-gather shows the subscription DID reach AtLatestKnown with installedCSV cert-manager-operator.v1.17.0. Timeline: sub created 14:01:48Z, 180s test poll expired ~14:04:48Z, InstallPlan created 14:04:55Z (+7s), CSV Succeeded 14:05:07Z (+19s). Borderline timeout flake at certmanager_utils.go:236.
+
+    [2] azure-ipi-fips-f999 (run 2133179027014291456) - CI infrastructure failure, zero tests executed. Job died after 11m45s in the pre phase with no JUnit XML. Root cause: pod azure-ipi-fips-f999-ipi-install-install "failed after 0s ... Evicted Pod was rejected: The node had condition: [DiskPressure]". The installer pod was evicted by the build farm before starting; no cluster was created and no OpenShift code ran. Downstream "metadata.json not found" errors in gather-azure-resource and destroy-dns are cascading teardown noise.
+
+    Supporting context: ART manually promoted this nightly. Promoted build 4.16.79 is phase=Accepted in 4-stable with both blocking jobs Succeeded, and its own test result file (ocp-test-result-4.16.79-amd64.json) is aggregated=true, accepted=true - the same code passed cleanly outside the automated-release harness. Candidate-build analysis is an informational parallel track and does not gate the pipeline.
+
+    Note: known-issue lookup in OCPBUGS/OCPQE was skipped - the Jira MCP server was unavailable (CONNECTION_CLOSED) during analysis. The qe-app-registry fallback defect is structural and likely recurs on every automated-release job where these operators are not shipping; worth filing an OCPQE issue.
 - name: image-consistency-check
   status: In Progress
   started_at: '2026-12-17T12:03:48Z'
