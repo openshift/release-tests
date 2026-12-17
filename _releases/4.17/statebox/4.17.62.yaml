@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.17.62
 created_at: '2026-12-16T17:00:14Z'
-updated_at: '2026-12-17T09:01:45Z'
+updated_at: '2026-12-17T09:02:13Z'
 metadata:
   jira_ticket: ART-27604
   advisory_ids:
@@ -68,4 +68,15 @@ tasks:
     2026-12-17T09:01:44Z: INFO: Checking stage testing Prow job status for job ID: 83933837-b781-4bba-aa61-8ec85206d9c8
     2026-12-17T09:01:44Z: INFO: Job state: success, URL: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.17-stage-testing-e2e-aws-ipi/2133320828106838016
     2026-12-17T09:01:44Z: INFO: task [Stage Testing] status is changed to [Pass]
+- name: image-signed-check
+  status: Pass
+  started_at: '2026-12-17T09:02:10Z'
+  completed_at: '2026-12-17T09:02:12Z'
+  result: |-
+    2026-12-17T09:02:10Z: INFO: task [Image Signed Check] status is changed to [In Progress]
+    2026-12-17T09:02:10Z: INFO: Getting digest from https://amd64.ocp.releases.ci.openshift.org/api/v1/releasestream/4-stable/release/4.17.62
+    2026-12-17T09:02:11Z: INFO: Image Digest: sha256:ce172523cc9b79e08671f82ef725bffa37c5644b690398686989f419ee15f083
+    2026-12-17T09:02:11Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=ce172523cc9b79e08671f82ef725bffa37c5644b690398686989f419ee15f083/signature-1
+    2026-12-17T09:02:12Z: INFO: Signature check PASSED
+    2026-12-17T09:02:12Z: INFO: task [Image Signed Check] status is changed to [Pass]
 issues: []
