@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.64
 created_at: '2026-12-16T08:00:25Z'
-updated_at: '2026-12-17T14:04:33Z'
+updated_at: '2026-12-17T14:09:44Z'
 metadata:
   jira_ticket: ART-27582
   advisory_ids:
@@ -83,22 +83,43 @@ tasks:
     not investigated further). No cross-platform or product-level signal found. Waived.'
 - name: analyze-candidate-build
   status: In Progress
-  started_at: '2026-12-17T14:03:44Z'
+  started_at: '2026-12-17T14:09:44Z'
   completed_at: null
   result: |-
     MANUAL TRIGGER PERFORMED - this step was executed by QE, not bypassed.
 
-    CONTEXT: ART's basis nightly for 4.18.64 is 4.18.0-0.nightly-2026-12-15-111015 (confirmed by ART via Slack; matches ConfigStore basis.reference_releases, so the metadata is correct). The release controller REJECTED that nightly (aws-ovn-single-node-upgrade-4.18-micro failed; the other 11 of 12 blocking jobs passed). JobController keys off /releasestream/4.18.0-0.nightly/latest, which only returns Accepted builds, so it tested 4.18.0-0.nightly-2026-12-15-231015 instead and 111015 had no result file at all (HTTP 404).
+    === JOB RESULTS === build 4.18.0-0.nightly-2026-12-15-111015 amd64, aggregated=true accepted=false
+    PASS 4/6 (all on first attempt):
+      azure-ipi-fips-f999 ...................... PASS 1/1
+      gcp-ipi-f999 ............................. PASS 1/1
+      upgrade-from-stable-4.17-gcp-ipi-f999 .... PASS 1/1
+      upgrade-from-stable-4.18-aws-ipi-f999 .... PASS 1/1
+    FAIL 2/6 (BO3 0/3 each):
+      aws-ipi-f999 ............................. FAIL 0/3  QE catalog gap, see FAILURE 1
+      aws-ipi-disruptive-f999 .................. FAIL 0/3  CI infrastructure, see FAILURE 2
 
-    ACTION TAKEN 2026-12-16T14:24Z: manually triggered all 6 QE blocking jobs against 111015 via `jobctl trigger-jobs-for-build --build 4.18.0-0.nightly-2026-12-15-111015 --arch amd64`. Job IDs - aws-ipi 617e342d-5dd0-4ac0-b11f-739783fd5502; azure-ipi-fips 69f49698-d177-4157-a5eb-bacdb94f17af; gcp-ipi dfcb424c-d6ed-4db2-9838-37df5223fa61; aws-ipi-disruptive babe61f0-b440-4448-aef0-bd90f1253224; upgrade-from-stable-4.17-gcp 6fb492e2-f166-4378-b986-1486198a7034; upgrade-from-stable-4.18-aws b10ebdfb-74bd-4d92-90be-fb90882527ff. Result file ocp-test-result-4.18.0-0.nightly-2026-12-15-111015-amd64.json was created on the record branch and has since aggregated.
+    === WHY A MANUAL TRIGGER WAS NEEDED ===
+    ART's basis nightly for 4.18.64 is 111015 (ART confirmed via Slack; matches ConfigStore basis.reference_releases, so metadata is correct). The release controller REJECTED it - aws-ovn-single-node-upgrade-4.18-micro failed, the other 11 of 12 blocking jobs passed. JobController keys off /releasestream/4.18.0-0.nightly/latest which only returns Accepted builds, so it tested 231015 instead and 111015 had no result file at all (HTTP 404).
 
-    OUTCOME (aggregated=true, accepted=false). 4 of 6 PASS first try: azure-ipi-fips, gcp-ipi, upgrade-from-stable-4.17-gcp, upgrade-from-stable-4.18-aws. 2 FAIL BO3 0/3:
-    (1) aws-ipi-f999 - OCP-51189 ALBO and OCP-48138 ExtDNS, OLM ConstraintsNotSatisfiable, both packages absent from the stage FBC catalog served as qe-app-registry. Same two tests fail on 231015 and on every 4.18 nightly since 2026-12-03. Root cause detail in the open non-blocking issue.
-    (2) aws-ipi-disruptive-f999 - no product failures: 2 attempts died on AWS AddressLimitExceeded (Elastic IP quota), 1 attempt installed cleanly then the idp-htpasswd setup step timed out at 22m39s. This job PASSED on 231015.
+    === TRIGGER RECORD ===
+    2026-12-16T14:24Z - jobctl trigger-jobs-for-build --build 4.18.0-0.nightly-2026-12-15-111015 --arch amd64
+      aws-ipi                       617e342d-5dd0-4ac0-b11f-739783fd5502
+      azure-ipi-fips                69f49698-d177-4157-a5eb-bacdb94f17af
+      gcp-ipi                       dfcb424c-d6ed-4db2-9838-37df5223fa61
+      aws-ipi-disruptive            babe61f0-b440-4448-aef0-bd90f1253224
+      upgrade-from-stable-4.17-gcp  6fb492e2-f166-4378-b986-1486198a7034
+      upgrade-from-stable-4.18-aws  b10ebdfb-74bd-4d92-90be-fb90882527ff
+    Result file ocp-test-result-4.18.0-0.nightly-2026-12-15-111015-amd64.json created on the record branch and has since aggregated.
 
-    ASSESSMENT: no product defect found in ART's basis nightly. The job matrix is identical to 231015 except aws-ipi-disruptive, and that delta is purely CI infrastructure. CAVEAT: the QE job set contains no single-node upgrade job, so this run cannot cover the reason the release controller rejected 111015.
+    === FAILURE 1: aws-ipi-f999 - ROOT CAUSE, NEEDS EXTERNAL TICKET ===
+    Failing tests OCP-51189 (ALBO) and OCP-48138 (ExtDNS). OLM reports ResolutionFailed / ConstraintsNotSatisfiable: "no operators found in package aws-load-balancer-operator / external-dns-operator". The automated-release variant sets SKIP_QE_APP_REGISTRY=true, skipping the full QE catalog, then enable-qe-catalogsource-staging creates a CatalogSource ALSO NAMED qe-app-registry from ART's stage FBC index quay.io/openshift-art/stage-fbc-fragments:ocp-4.18, which contains neither package - the name collision hides the substitution. The catalog itself is healthy: metallb-operator, ingress-node-firewall and kubernetes-nmstate-operator all reach AtLatestKnown from the same source. Error is package-level, not channel. Identical on 231015 and on every 4.18 nightly checked back to 2026-12-03, so this is a standing false negative on every 4.18 z-stream. Prow runs with test data: 231015 2133085132196679680, 111015 2133223717013032960. FIX: either ART adds the bundles to the stage FBC fragment, or QE excludes OCP-51189/OCP-48138 when SKIP_QE_APP_REGISTRY=true.
 
-    STATUS: deliberately left In Progress - analysis is complete, but the accept/reject decision is deferred pending the ART/QE ticket on the catalog gap.
+    === FAILURE 2: aws-ipi-disruptive-f999 - CI INFRASTRUCTURE ===
+    No product failures; testResultSummary null on all three attempts. 2133206633331822592 install exit 4, AWS AddressLimitExceeded (Elastic IP quota). 2133223788320395264 install succeeded exit 0, then idp-htpasswd setup step timed out at 22m39s. 2133223808910233600 install exit 4, AddressLimitExceeded again. This job PASSED on 231015.
+
+    === ASSESSMENT ===
+    No product defect in ART's basis nightly. The matrix is identical to 231015 except aws-ipi-disruptive, and that delta is purely CI infrastructure. CAVEAT: the QE job set contains no single-node upgrade job, so this run cannot cover the reason the release controller rejected 111015.
+    STATUS: In Progress by choice - analysis complete, accept/reject decision deferred pending the catalog-gap ticket.
 issues:
 - issue: 'analyze-candidate-build: aws-ipi-f999 fails BO3 0/3 on BOTH nightlies (111015,
     231015). Not a payload defect - QE catalog gap. OLM: ConstraintsNotSatisfiable
