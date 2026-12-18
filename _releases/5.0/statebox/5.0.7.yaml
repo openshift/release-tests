@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.7
 created_at: '2026-12-17T14:00:42Z'
-updated_at: '2026-12-18T15:49:50Z'
+updated_at: '2026-12-18T15:50:06Z'
 metadata:
   jira_ticket: ART-27635
   advisory_ids:
@@ -116,6 +116,17 @@ tasks:
     Payload defect ruled out: `oc adm release info quay.io/openshift-release-dev/ocp-release:5.0.7-x86_64` lists both cli and cli-artifacts among 197 images, and the aws job imported the same target payload successfully.
 
     Basis for waiver: the failures carry no product signal and are attributable to CI infrastructure, not to the 5.0.7 payload. Residual risk accepted by the release lead: no azure-fips or gcp upgrade validation for this z-stream. Re-running the two jobs (job run --upgrade_to + jobctl update-retried-job-run on the VM) was offered and declined.
+- name: image-signed-check
+  status: Pass
+  started_at: '2026-12-18T15:50:02Z'
+  completed_at: '2026-12-18T15:50:04Z'
+  result: |-
+    2026-12-18T15:50:02Z: INFO: task [Image Signed Check] status is changed to [In Progress]
+    2026-12-18T15:50:02Z: INFO: Getting digest from https://amd64.ocp.releases.ci.openshift.org/api/v1/releasestream/5-stable/release/5.0.7
+    2026-12-18T15:50:04Z: INFO: Image Digest: sha256:75f1f5874015b98f071b47135cd227b0baed4fa65276b90f7ed2849983545eee
+    2026-12-18T15:50:04Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=75f1f5874015b98f071b47135cd227b0baed4fa65276b90f7ed2849983545eee/signature-1
+    2026-12-18T15:50:04Z: INFO: Signature check PASSED
+    2026-12-18T15:50:04Z: INFO: task [Image Signed Check] status is changed to [Pass]
 issues:
 - issue: 'Shipment MR 1412 stage-release blocked: GitLab job 70917271 (5.0.7.fbc.20261217081606-watch-stage,
     pipeline 20737179) failed on the 4h runner timeout because Konflux PipelineRun
