@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.19.61
 created_at: '2026-12-17T14:00:13Z'
-updated_at: '2026-12-18T06:14:31Z'
+updated_at: '2026-12-18T06:17:14Z'
 metadata:
   jira_ticket: ART-27634
   advisory_ids:
@@ -47,22 +47,32 @@ tasks:
 - name: image-consistency-check
   status: Pass
   started_at: '2026-12-18T04:34:05Z'
-  completed_at: '2026-12-18T05:00:26Z'
+  completed_at: '2026-12-18T06:01:10Z'
   result: |-
-    Prow job c6a40bee-63e9-4339-bba9-8c47da362165 completed SUCCESSFULLY.
+    PASS on both halves of the check.
 
-    Job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2133782859436003328
+    1) IMAGE CONSISTENCY - Prow job c6a40bee-63e9-4339-bba9-8c47da362165 SUCCESS
+       https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2133782859436003328
+       GCS finished.json: {"passed":true,"result":"SUCCESS"}
+       started 2026-12-18T04:34:17Z, finished 2026-12-18T05:00:26Z (26 min)
 
-    Verified directly from GCS finished.json (test-platform-results-public bucket):
-      {"timestamp":1797570026,"passed":true,"result":"SUCCESS","pod":"c6a40bee-63e9-4339-bba9-8c47da362165"}
-      started  2026-12-18T04:34:17Z
-      finished 2026-12-18T05:00:26Z  (26 min)
+    2) IMAGE HEALTH SCAN - completed 2026-12-18T06:01:10Z
+       ImageHealthOperator.check_image_health() ran via the `-i` path and posted its
+       summary to shipment MR 1411:
+         "Images scanned: 821. Unhealthy components detected: 0. Health info missed: 0."
+       unhealthy_count == 0 -> healthy=True -> task status Pass.
 
-    Status recorded manually because `oar image-consistency-check -i <job-id>` could not
-    complete through the MCP server: the call exceeded the 300s MCP idle timeout and was
-    aborted client-side, leaving the task stuck at 'In Progress'. The underlying Prow job
-    had already passed. No re-trigger was performed (re-triggering would overwrite the
-    stored job id).
+    CORRECTS AN EARLIER NOTE ON THIS TASK: a previous revision of this result said the
+    `oar image-consistency-check -i` command "could not complete" and that Pass was
+    recorded from finished.json alone. That understated the evidence. The command did
+    run to completion server-side; only the MCP client connection was aborted at its
+    300s idle timeout (~06:01:40Z), roughly 30s after the health scan had already
+    finished and commented on the MR. Both the consistency check and the Pyxis grade
+    scan are genuinely done.
+
+    LESSON: an MCP idle-timeout abort on `image-consistency-check -i` does NOT mean the
+    scan did not run - check for the "Images scanned: N" comment on the shipment MR
+    before assuming anything, and never re-trigger on the strength of the timeout alone.
 - name: stage-testing
   status: In Progress
   started_at: '2026-12-18T06:01:02Z'
