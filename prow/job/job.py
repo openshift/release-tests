@@ -2,7 +2,6 @@
 # coding:utf-8
 import base64
 import csv
-import http.client as httpclient
 import json
 import logging
 import os
@@ -25,14 +24,13 @@ class Jobs:
     # Polling configuration for job readiness checks
     POLL_MAX_ATTEMPTS = 5
     POLL_INTERVAL_SECONDS = 5
-    REQUEST_TIMEOUT = 30  # Timeout in seconds for HTTP requests to Gangway API
+    REQUEST_TIMEOUT = 30  # Timeout in seconds for Prow API requests
 
     IMAGE_CONSISTENCY_CHECK_JOB_NAME = "periodic-ci-openshift-release-tests-main-image-consistency-check"
     STAGE_TESTING_JOB_NAME_TEMPLATE = "periodic-ci-openshift-openshift-tests-private-release-{minor_release}-stage-testing-e2e-aws-ipi"
 
     def __init__(self):
         self.gangway_url = "https://gangway-ci.apps.master.ci.devcluster.openshift.com/v1/executions/"
-        self.prow_job_url = "https://prow.ci.openshift.org/prowjob?prowjob={}"
         self.base_image = "quay.io/openshift-release-dev/ocp-release:4.13.4-x86_64"
 
         retry_strategy = Retry(
@@ -48,16 +46,12 @@ class Jobs:
         session.mount("http://", self._adapter)
         return session
 
-    # get_prow_headers func adds the Prow Token
     def get_prow_headers(self):
-        """Function get HTTP header"""
-        token = os.getenv("APITOKEN")
-        if token:
-            headers = {"Authorization": "Bearer " + token.strip()}
-            return headers
-        else:
-            print("No APITOKEN env var found, exit...")
-            sys.exit(0)
+        """Return the authorization header for Prow requests."""
+        token = os.getenv("APITOKEN", "").strip()
+        if not token:
+            raise RuntimeError("APITOKEN is required for Prow requests")
+        return {"Authorization": f"Bearer {token}"}
 
     # it's for ARM test, now unable to find the 'cli' image in the provided ARM release image, but x86
     # so extract the corresponding amd64 version from the arm64 build,
@@ -413,9 +407,9 @@ class Jobs:
             If poll=False, returns None if job not ready.
             If poll=True, raises TimeoutError if job not ready after polling.
         """
-        if not job_id:
-            print(f"No job ID provided. Exiting...")
-            sys.exit(0)
+        job_id = job_id.strip() if isinstance(job_id, str) else ""
+        if not re.fullmatch(r"[a-zA-Z0-9-]+", job_id):
+            raise ValueError("Invalid Prow job ID")
 
         if not poll:
             return self._fetch_job_info(job_id, payload, upgrade_from, upgrade_to)
@@ -435,7 +429,7 @@ class Jobs:
 
     def _fetch_job_info(self, job_id, payload=None, upgrade_from=None, upgrade_to=None):
         """
-        Function fetch job info from the Prow job API.
+        Read a Gangway execution and map it to the release record format.
 
         Args:
             job_id: The ID of the Prow job.
@@ -447,41 +441,37 @@ class Jobs:
             A dictionary containing the job info. None if the job info is not found.
         """
 
-        resp = self._get_session().get(url=self.prow_job_url.format(job_id.strip()))
-        if resp.status_code == 200 and resp.text:
-            job_result = yaml.safe_load(resp.text)
-            if job_result:
-                status = job_result["status"]
-                spec = job_result["spec"]
-                job_name = spec["job"]
+        resp = self._get_session().get(
+            url=self.gangway_url + job_id,
+            headers=self.get_prow_headers(),
+            timeout=self.REQUEST_TIMEOUT,
+        )
+        if resp.status_code != 200 or not resp.text:
+            print(f"Could not get Gangway results for job ID: {job_id}. Return status code: {resp.status_code}, reason: {resp.reason}")
+            return None
 
-                # optional attributes
-                job_url = status.get("url")
-                job_state = status.get("state")
-                job_start_time = status.get("startTime")
+        execution = resp.json()
+        if not execution or execution.get("id") != job_id:
+            print(f"No matching Gangway execution for job ID: {job_id}")
+            return None
 
-                job_info_dict = {
-                    "jobName": job_name,
-                    "payload": payload,
-                    "upgrade_from": upgrade_from,
-                    "upgrade_to": upgrade_to,
-                    "jobStartTime": job_start_time,
-                    "jobID": job_id,
-                    "jobURL": job_url,
-                    "jobState": job_state,
-                }
+        job_info_dict = {
+            "jobName": execution["job_name"],
+            "payload": payload,
+            "upgrade_from": upgrade_from,
+            "upgrade_to": upgrade_to,
+            # Gangway maps ProwJob.status.startTime to create_time.
+            "jobStartTime": execution.get("create_time"),
+            "jobID": job_id,
+            "jobURL": execution.get("job_url") or None,
+            "jobState": execution["job_status"].lower(),
+        }
+        if execution.get("completion_time"):
+            job_info_dict["jobCompletionTime"] = execution["completion_time"]
 
-                if "completionTime" in status:
-                    job_info_dict["jobCompletionTime"] = status["completionTime"]
-
-                self.save_job_data(job_info_dict)
-                print(f"Job {job_id} results: {job_info_dict}")
-                return job_info_dict
-            else:
-                print(f"Could not get job results for job ID: {job_id}. Job result is empty.")
-        else:
-            print(f"Could not get job results for job ID: {job_id}. Return status code: {resp.status_code}, reason: {resp.reason}")
-        return None
+        self.save_job_data(job_info_dict)
+        print(f"Job {job_id} results: {job_info_dict}")
+        return job_info_dict
 
 
 JOB = Jobs()
@@ -498,7 +488,6 @@ def cli(debug):
     click.echo(f'Debug mode is {"on" if debug else "off"}')
     if debug:
         logging.basicConfig(level=logging.DEBUG)
-        httpclient.HTTPConnection.debuglevel = 1
 
 
 @cli.command("get_results")

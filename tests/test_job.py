@@ -1,4 +1,7 @@
+import os
 import unittest
+from unittest.mock import patch
+
 from prow.job.job import Jobs
 
 
@@ -105,3 +108,99 @@ class TestJobValidation(unittest.TestCase):
             with self.subTest(payload_url=payload_url):
                 result = self.jobs._get_minor_release_from_payload_url(payload_url)
                 self.assertEqual(result, expected_minor)
+
+
+class TestProwJobResults(unittest.TestCase):
+    def setUp(self):
+        self.jobs = Jobs()
+        self.get = self.enterContext(patch("requests.Session.get"))
+        self.save = self.enterContext(patch.object(self.jobs, "save_job_data"))
+        self.enterContext(patch.dict(os.environ, APITOKEN="test-token"))
+        self.execution = {
+            "id": "job-id",
+            "job_name": "periodic-ci-example",
+            "job_status": "SUCCESS",
+            "job_url": "https://example.com/logs/periodic-ci-example/123",
+            "create_time": "2026-12-18T00:24:45Z",
+            "completion_time": "2026-12-18T03:04:31Z",
+        }
+        self.get.return_value.status_code = 200
+        self.get.return_value.json.return_value = self.execution
+
+    def test_authenticated_gangway_lookup(self):
+        result = self.jobs.get_job_results(" job-id ", upgrade_to="target")
+        self.get.assert_called_once_with(
+            url="https://gangway-ci.apps.master.ci.devcluster.openshift.com/v1/executions/job-id",
+            headers={"Authorization": "Bearer test-token"},
+            timeout=Jobs.REQUEST_TIMEOUT,
+        )
+        self.assertEqual(result, {
+            "jobName": "periodic-ci-example",
+            "payload": None,
+            "upgrade_from": None,
+            "upgrade_to": "target",
+            "jobStartTime": "2026-12-18T00:24:45Z",
+            "jobID": "job-id",
+            "jobURL": self.execution["job_url"],
+            "jobState": "success",
+            "jobCompletionTime": "2026-12-18T03:04:31Z",
+        })
+        self.save.assert_called_once_with(result)
+
+    def test_invalid_job_id_stops_lookup_before_request(self):
+        for job_id in (None, "", "   ", "../executions", "job?id=1", "job#fragment", "job%2Fid", "job id"):
+            for poll in (False, True):
+                with self.subTest(job_id=job_id, poll=poll):
+                    with self.assertRaisesRegex(ValueError, "Invalid Prow job ID"):
+                        self.jobs.get_job_results(job_id, poll=poll)
+        self.get.assert_not_called()
+        self.save.assert_not_called()
+
+    def test_uuid_and_legacy_numeric_job_ids(self):
+        for job_id in ("6ff1c24b-7a5d-40c2-94ce-b506d81856c2", "2133720086895136768"):
+            with self.subTest(job_id=job_id):
+                self.execution["id"] = job_id
+                result = self.jobs.get_job_results(f" {job_id} ")
+                self.assertEqual(result["jobID"], job_id)
+                self.assertEqual(self.get.call_args.kwargs["url"], self.jobs.gangway_url + job_id)
+
+    def test_missing_token_stops_lookup_before_request(self):
+        del os.environ["APITOKEN"]
+        with self.assertRaisesRegex(RuntimeError, "APITOKEN"):
+            self.jobs.get_job_results("job-id")
+        self.get.assert_not_called()
+        self.save.assert_not_called()
+
+    @patch("prow.job.job.time.sleep")
+    def test_poll_waits_for_url_without_marking_job_complete(self, sleep):
+        self.get.return_value.json.side_effect = [
+            {"id": "job-id", "job_name": "periodic-ci-example", "job_status": "TRIGGERED"},
+            {**self.execution, "job_status": "PENDING", "completion_time": None},
+        ]
+        result = self.jobs.get_job_results("job-id", poll=True)
+        sleep.assert_called_once_with(self.jobs.POLL_INTERVAL_SECONDS)
+        self.assertEqual(result["jobState"], "pending")
+        self.assertEqual(result["jobURL"], self.execution["job_url"])
+        self.assertNotIn("jobCompletionTime", result)
+
+    def test_unsuccessful_job_states(self):
+        for state in ("FAILURE", "ABORTED", "ERROR"):
+            with self.subTest(state=state):
+                self.execution["job_status"] = state
+                result = self.jobs.get_job_results("job-id")
+                self.assertEqual(result["jobState"], state.lower())
+                self.assertEqual(result["jobCompletionTime"], self.execution["completion_time"])
+
+    def test_http_errors_do_not_save_results(self):
+        for code, reason in ((403, "Forbidden"), (404, "Not Found")):
+            with self.subTest(code=code):
+                self.get.return_value.status_code = code
+                self.get.return_value.reason = reason
+                self.assertIsNone(self.jobs.get_job_results("job-id"))
+        self.get.return_value.json.assert_not_called()
+        self.save.assert_not_called()
+
+    def test_mismatched_execution_does_not_save_results(self):
+        self.execution["id"] = "other-id"
+        self.assertIsNone(self.jobs.get_job_results("job-id"))
+        self.save.assert_not_called()
