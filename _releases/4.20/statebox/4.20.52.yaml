@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.20.52
 created_at: '2026-12-17T14:00:24Z'
-updated_at: '2026-12-18T06:00:46Z'
+updated_at: '2026-12-18T06:08:47Z'
 metadata:
   jira_ticket: ART-27631
   advisory_ids:
@@ -66,4 +66,27 @@ tasks:
     was registered; the job exists and is running. Two earlier stage-testing jobs
     for 4.20.52 are also pending: e083246f-2482-40fa-8ed8-26849ec562ba (04:19:07Z)
     and 11f94f24-8e82-4ffc-a81f-e4587e928e84 (04:28:51Z).'
+- name: analyze-candidate-build
+  status: Pass
+  started_at: '2026-12-18T06:08:47Z'
+  completed_at: '2026-12-18T06:08:47Z'
+  result: |-
+    Waived by release lead ([EMAIL_REDACTED]) on 2026-12-18.
+
+    Candidate build 4.20.0-0.nightly-2026-12-16-210254 (amd64): aggregated=true, accepted=false.
+    5 of 6 blocking jobs passed BO3. Single BO3 failure: periodic-...-automated-release-aws-ipi-f999, 0/3 attempts passed.
+
+    Failing tests (identical in firstJob and both retries):
+    - OCP-51189 [sig-network-edge] Component_ALBO - Install aws-load-balancer-operator and controller [Serial]
+      error: subscription aws-load-balancer-operator is not correct status
+    - OCP-48138 [sig-network-edge] Component_ExtDNS - Support External DNS on AWS platform
+      error: subscription external-dns-operator is not correct status
+
+    Waiver rationale:
+    1. Both failures are OLM subscription installs of optional add-on operators (aws-load-balancer-operator, external-dns-operator) that ship outside the OCP payload - not payload components under test.
+    2. Chronic and pre-existing: the identical pair failed on aws-ipi-f999 in every nightly from 2026-12-14, 2026-12-15 and 2026-12-16. Not a regression introduced by this build.
+    3. AWS-only; azure-ipi-fips, aws-ipi-disruptive and both upgrade jobs were green on first attempt.
+    4. gcp-ipi-f999 hit an unrelated OLM catalog flake (OCP-69123) that cleared on both retries (2/3 BO3 pass).
+
+    Assessment: catalog/subscription environment issue, no product bug. Confidence: high.
 issues: []
