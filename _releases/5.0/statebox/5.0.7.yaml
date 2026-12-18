@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.7
 created_at: '2026-12-17T14:00:42Z'
-updated_at: '2026-12-18T08:57:59Z'
+updated_at: '2026-12-18T08:58:11Z'
 metadata:
   jira_ticket: ART-27635
   advisory_ids:
@@ -153,11 +153,18 @@ issues:
     real azure-fips/gcp upgrade coverage before QE approval; release date 2027-Jan-05
     leaves runway.'
   reported_at: '2026-12-18T06:03:22Z'
-  resolved: false
-  resolution: null
+  resolved: true
+  resolution: 'Closed by waiver, not by re-run. Release lead jhuttana@redhat.com decided
+    on 2026-12-18 to waive azure-ipi-fips-f999 and gcp-ipi-f999 and record analyze-promoted-build
+    as Pass on the aws job alone. Re-running the two jobs on the VM was offered and
+    declined. The failures were confirmed to be CI infrastructure (inject-cli ImagePullBackOff
+    on stable:cli-artifacts) with no product signal, and a payload defect was ruled
+    out via oc adm release info. Residual risk accepted and documented in the analyze-promoted-build
+    task result: 5.0.7 ships without azure-fips or gcp upgrade validation.'
   blocker: false
   related_tasks:
   - analyze-promoted-build
+  resolved_at: '2026-12-18T08:58:11Z'
 - issue: 'Aggregator is blind for this release: ocp-test-result-5.0.7-amd64.json will
     never reach aggregated:true. Jobs._fetch_job_info() (prow/job/job.py) resolves
     state via prow.ci.openshift.org/prowjob?prowjob={id}, which has returned HTTP
