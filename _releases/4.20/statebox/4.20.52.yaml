@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.20.52
 created_at: '2026-12-17T14:00:24Z'
-updated_at: '2026-12-18T06:08:47Z'
+updated_at: '2026-12-18T06:09:05Z'
 metadata:
   jira_ticket: ART-27631
   advisory_ids:
@@ -89,4 +89,21 @@ tasks:
     4. gcp-ipi-f999 hit an unrelated OLM catalog flake (OCP-69123) that cleared on both retries (2/3 BO3 pass).
 
     Assessment: catalog/subscription environment issue, no product bug. Confidence: high.
-issues: []
+issues:
+- issue: 'Test result aggregator not stamping aggregated/accepted on private-deck
+    results (regression since ~2026-12-16). File _releases/ocp-test-result-4.20.52-amd64.json
+    lists all 3 blocking jobs but has no ''aggregated'' or ''accepted'' fields; the
+    2026-12-17 nightly is in the same state. Manual verification on 2026-12-18 confirms
+    all 3 blocking jobs are GREEN - gangway IDs match the result file and all report
+    state=success/passed=true in GCS finished.json: 943d2a87-79ca-46e5-8b20-1cac0f5556e0
+    (upgrade-from-4.19-aws-ipi-f999), cc593816-b0a9-4809-b25c-e83eabe06607 (upgrade-from-4.20-azure-ipi-fips-f999),
+    b375e039-d220-4023-82de-4b6eeb0e26ac (upgrade-from-4.20-gcp-ipi-f999). Release
+    lead decided to WAIT for the aggregator rather than mark analyze-promoted-build
+    Pass on manual verification, so that task stays pending until aggregated:true
+    appears. Release date is 2027-Jan-06, so there is schedule headroom.'
+  reported_at: '2026-12-18T06:09:05Z'
+  resolved: false
+  resolution: null
+  blocker: false
+  related_tasks:
+  - analyze-promoted-build
