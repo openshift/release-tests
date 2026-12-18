@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.19.61
 created_at: '2026-12-17T14:00:13Z'
-updated_at: '2026-12-18T06:02:05Z'
+updated_at: '2026-12-18T06:02:53Z'
 metadata:
   jira_ticket: ART-27634
   advisory_ids:
@@ -86,4 +86,28 @@ tasks:
     DO NOT re-trigger stage-testing - that would launch a duplicate job. Check status via
     Gangway /v1/executions/79b43493-2de1-4ac1-948e-607d75c716b2 or the GCS finished.json.
     Expected duration 2-4 hours from 06:00Z.
+- name: analyze-promoted-build
+  status: Pass
+  started_at: '2026-12-17T21:17:17Z'
+  completed_at: '2026-12-17T21:09:15Z'
+  result: |-
+    All 3 blocking test jobs for promoted build 4.19.61 PASSED. Gate check cleared.
+
+    Each job verified independently from GCS finished.json (gs://qe-private-deck), because
+    _releases/ocp-test-result-4.19.61-amd64.json never reached aggregated:true:
+      - stable-4.19-upgrade-from-stable-4.18-aws-ipi-f999   build 2133629308344733696  SUCCESS  2026-12-17T21:17:17Z
+      - stable-4.19-upgrade-from-stable-4.19-azure-ipi-fips-f999 build 2133629309057765376  SUCCESS  2026-12-17T21:36:54Z  (3.2h runtime)
+      - stable-4.19-upgrade-from-stable-4.19-gcp-ipi-f999   build 2133629330431938560  SUCCESS  2026-12-17T21:09:15Z
+
+    0 failures across all 3 jobs. No retries were needed.
+
+    WHY aggregated/accepted are absent (not a product signal):
+    The result file still shows the azure-ipi-fips job as jobState:pending even though it
+    finished successfully at 21:36:54Z. Jobs._fetch_job_info() (prow/job/job.py) resolves
+    state via https://prow.ci.openshift.org/prowjob?prowjob={id}, which has returned HTTP 404
+    for qe-private-deck jobs since ~2026-12-16. ProwJobResult only calls fetch() when
+    jobCompletionTime is missing, the fetch fails and is swallowed, so the entry stays
+    'pending', metrics.all_jobs_are_completed() never returns true, and aggregated/accepted
+    are never written. The aggregator itself is healthy - its data source is broken. Do not
+    restart it. Tracked as a non-blocking StateBox issue on 4.22.28.
 issues: []
