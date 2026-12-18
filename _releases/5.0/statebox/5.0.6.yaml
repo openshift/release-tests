@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.6
 created_at: '2026-12-15T15:00:22Z'
-updated_at: '2026-12-16T15:03:20Z'
+updated_at: '2026-12-18T16:59:00Z'
 metadata:
   jira_ticket: ART-27572
   advisory_ids:
@@ -86,17 +86,10 @@ tasks:
     run but passed on 2 retries (flaky/infra). AWS and Azure jobs passed on first
     run. accepted=true.
 - name: analyze-candidate-build
-  status: In Progress
+  status: Fail
   started_at: '2026-12-16T12:31:51Z'
-  completed_at: null
-  result: |-
-    No nightly candidate build was referenced in ConfigStore. Manually triggered 6 nightly jobs using stable promoted pullspec quay.io/openshift-release-dev/ocp-release:5.0.6-x86_64. Jobs running:
-    - aws-ipi-f999: bdd5b9f1-721d-48d4-9f6a-dc354dd00415 | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-5.0-automated-release-aws-ipi-f999/2133173719411986432
-    - azure-ipi-fips-f999: 5ad6017c-4cdf-4adb-ace9-3e87aec531bb | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-5.0-automated-release-azure-ipi-fips-f999/2133173743285964800
-    - gcp-ipi-f999: 24d81c1f-67ba-4744-9af9-322c014b7857 | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-5.0-automated-release-gcp-ipi-f999/2133173789196816384
-    - aws-ipi-disruptive-f999: 14e525ae-ee19-4e7a-83d6-db7f785e7b67 | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-5.0-automated-release-aws-ipi-disruptive-f999/2133173810633904128
-    - nightly-5.0-upgrade-from-stable-4.22-gcp-ipi-f999: c31d6566-abac-4ea8-adaf-6e9c3d266e5c | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-5.0-automated-release-nightly-5.0-upgrade-from-stable-4.22-gcp-ipi-f999/2133173833861959680
-    - nightly-5.0-upgrade-from-stable-5.0-aws-ipi-f999: 412bd12b-f0e4-4d08-b1d8-b3a7fc39b814 | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-5.0-automated-release-nightly-5.0-upgrade-from-stable-5.0-aws-ipi-f999/2133173856909660160
+  completed_at: '2026-12-18T16:59:00Z'
+  result: Not evaluated - no nightly provided for the release.
 - name: change-advisory-status
   status: Pass
   started_at: '2026-12-16T14:02:48Z'
