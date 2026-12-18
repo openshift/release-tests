@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.18.64
 created_at: '2026-12-16T08:00:25Z'
-updated_at: '2026-12-17T18:22:49Z'
+updated_at: '2026-12-18T06:04:33Z'
 metadata:
   jira_ticket: ART-27582
   advisory_ids:
@@ -132,36 +132,23 @@ tasks:
     2026-12-17T15:11:06Z: INFO: Signature check PASSED
     2026-12-17T15:11:06Z: INFO: task [Image Signed Check] status is changed to [Pass]
 - name: change-advisory-status
-  status: Fail
+  status: Pass
   started_at: '2026-12-17T15:21:33Z'
-  completed_at: '2026-12-17T18:22:48Z'
+  completed_at: '2026-12-18T06:04:31Z'
   result: |-
-    2026-12-17T15:21:46Z: INFO: Google Sheets worksheet not found (expected for StateBox releases): cannot find worksheet 4.18.64 in report doc
-    2026-12-17T15:21:46Z: INFO: Scheduler lock acquired
-    2026-12-17T15:21:46Z: INFO: Scheduler started: Checking payload metadata URL every 30 minutes
-    2026-12-17T15:21:46Z: INFO: Scheduler will run until 2026-12-19 10:21:46 or until URL becomes accessible
-    2026-12-17T15:21:46Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:59:59.999914)
-    2026-12-17T15:51:46Z: INFO: Scheduler check #1: Checking payload metadata URL accessibility for release 4.18
-    2026-12-17T15:51:47Z: INFO: Scheduler check #1: Payload metadata URL still not accessible
-    2026-12-17T15:51:47Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 23:29:58.424834)
-    2026-12-17T16:21:47Z: INFO: Scheduler check #2: Checking payload metadata URL accessibility for release 4.18
-    2026-12-17T16:21:49Z: INFO: Scheduler check #2: Payload metadata URL still not accessible
-    2026-12-17T16:21:49Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:59:56.993769)
-    2026-12-17T16:51:49Z: INFO: Scheduler check #3: Checking payload metadata URL accessibility for release 4.18
-    2026-12-17T16:51:50Z: INFO: Scheduler check #3: Payload metadata URL still not accessible
-    2026-12-17T16:51:50Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 22:29:55.425110)
-    2026-12-17T17:21:50Z: INFO: Scheduler check #4: Checking payload metadata URL accessibility for release 4.18
-    2026-12-17T17:21:52Z: INFO: Scheduler check #4: Payload metadata URL still not accessible
-    2026-12-17T17:21:52Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 21:59:54.133272)
-    2026-12-17T17:51:52Z: INFO: Scheduler check #5: Checking payload metadata URL accessibility for release 4.18
-    2026-12-17T17:51:54Z: INFO: Scheduler check #5: Payload metadata URL still not accessible
-    2026-12-17T17:51:54Z: INFO: Scheduler sleeping for 1800 seconds (timeout in 1 day, 21:29:51.979169)
-    2026-12-17T18:21:54Z: INFO: Scheduler check #6: Checking payload metadata URL accessibility for release 4.18
-    2026-12-17T18:21:57Z: INFO: Payload metadata URL is now accessible
-    2026-12-17T18:22:48Z: INFO: Scheduler lock released
-    2026-12-17T18:22:48Z: INFO: All scheduled jobs cleared
-    2026-12-17T18:22:48Z: ERROR: Background metadata checker failed: change advisory status failed
-    2026-12-17T18:22:48Z: ERROR: Release approval failed with error: change advisory status failed
+    2026-12-18T06:04:07Z: INFO: task [Change Advisory Status] status is changed to [In Progress]
+    2026-12-18T06:04:08Z: INFO: ShipmentData initialization failed (MR likely merged): Gitlab MR 1392 state is not open
+    2026-12-18T06:04:11Z: INFO: rpm advisory does not have RHCOS build, skip checking kernel tag
+    2026-12-18T06:04:12Z: INFO: RHCOS nvr is rhcos-x86_64-418.94.202612150127-0
+    2026-12-18T06:04:12Z: INFO: The commit metadata is kernel-5.14.0-427.170.1.el9_4
+    2026-12-18T06:04:12Z: INFO: Tags of this build is [{'arches': '', 'id': 121309, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'early-kernel-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 128176, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.4.0-z', 'perm': 'trusted', 'perm_id': 6}, {'arches': '', 'id': 128179, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhel-9.4.0-z-candidate', 'perm': 'rhel9-gate', 'perm_id': 81}, {'arches': '', 'id': 132994, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.16-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 141776, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.17-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 146340, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'rhaos-4.18-rhel-9-candidate', 'perm': None, 'perm_id': None}, {'arches': '', 'id': 208779, 'locked': False, 'maven_include_all': False, 'maven_support': False, 'name': 'RHSA-2026:113829-released', 'perm': 'trusted', 'perm_id': 6}]
+    2026-12-18T06:04:12Z: INFO: Shipment MR for 4.18.64 already merged, skipping QE approval step
+    2026-12-18T06:04:13Z: INFO: Checking accessiblity of metadata url https://access.redhat.com/errata/RHSA-2026:115817
+    2026-12-18T06:04:13Z: INFO: The metadata url is accessible
+    2026-12-18T06:04:18Z: WARNING: cannot change state of advisory 179560 from REL_PREP to SHIPPED_LIVE, skip
+    2026-12-18T06:04:30Z: INFO: RHSA advisory 179561 does not have blocking secalert
+    2026-12-18T06:04:31Z: INFO: advisory 179561 state is updated to REL_PREP
+    2026-12-18T06:04:31Z: INFO: task [Change Advisory Status] status is changed to [Pass]
 issues:
 - issue: 'analyze-candidate-build: aws-ipi-f999 fails BO3 0/3 on BOTH nightlies (111015,
     231015). Not a payload defect - QE catalog gap. OLM: ConstraintsNotSatisfiable
