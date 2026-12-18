@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.19.61
 created_at: '2026-12-17T14:00:13Z'
-updated_at: '2026-12-18T06:01:07Z'
+updated_at: '2026-12-18T06:01:48Z'
 metadata:
   jira_ticket: ART-27634
   advisory_ids:
@@ -59,4 +59,27 @@ tasks:
     2026-12-18T06:01:05Z: INFO: Completed image health check. Scanned 821 images, found 0 unhealthy
     2026-12-18T06:01:05Z: INFO: Added image health summary to MR 1411
     2026-12-18T06:01:05Z: INFO: task [Image Consistency Check] status is changed to [Pass]
+- name: stage-testing
+  status: In Progress
+  started_at: '2026-12-18T06:01:02Z'
+  completed_at: null
+  result: |-
+    CORRECTION of false 'Fail' recorded 2026-12-18T06:01:02Z. The Prow job WAS submitted successfully; only the post-submit status poll failed.
+
+    Prow job ID: 79b43493-2de1-4ac1-948e-607d75c716b2
+    Job name: periodic-ci-openshift-openshift-tests-private-release-4.19-stage-testing-e2e-aws-ipi
+    Build ID: 2133804772388507648
+    Job URL: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.19-stage-testing-e2e-aws-ipi/2133804772388507648
+
+    Verified live via Gangway at 2026-12-18T06:02Z:
+      job_status=PENDING, create_time=2026-12-18T06:00:42Z
+
+    Root cause of the false Fail: prow/job/job.py get_job_results() resolves state via
+    https://prow.ci.openshift.org/prowjob?prowjob={id}, which returns HTTP 404 for
+    qe-private-deck jobs (regression since ~2026-12-16). After 5 polls / 25s the CLI
+    raised TimeoutError and cmd_stage_testing marked the task Fail.
+
+    DO NOT re-trigger stage-testing - that would launch a duplicate job. Check status via
+    Gangway /v1/executions/79b43493-2de1-4ac1-948e-607d75c716b2 or the GCS finished.json.
+    Expected duration 2-4 hours from 06:00Z.
 issues: []
