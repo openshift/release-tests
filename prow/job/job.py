@@ -407,9 +407,9 @@ class Jobs:
             If poll=False, returns None if job not ready.
             If poll=True, raises TimeoutError if job not ready after polling.
         """
-        if not job_id:
-            print(f"No job ID provided. Exiting...")
-            sys.exit(0)
+        job_id = job_id.strip() if isinstance(job_id, str) else ""
+        if not re.fullmatch(r"[a-zA-Z0-9-]+", job_id):
+            raise ValueError("Invalid Prow job ID")
 
         if not poll:
             return self._fetch_job_info(job_id, payload, upgrade_from, upgrade_to)
@@ -441,7 +441,6 @@ class Jobs:
             A dictionary containing the job info. None if the job info is not found.
         """
 
-        job_id = job_id.strip()
         resp = self._get_session().get(
             url=self.gangway_url + job_id,
             headers=self.get_prow_headers(),

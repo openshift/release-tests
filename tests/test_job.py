@@ -147,6 +147,23 @@ class TestProwJobResults(unittest.TestCase):
         })
         self.save.assert_called_once_with(result)
 
+    def test_invalid_job_id_stops_lookup_before_request(self):
+        for job_id in (None, "", "   ", "../executions", "job?id=1", "job#fragment", "job%2Fid", "job id"):
+            for poll in (False, True):
+                with self.subTest(job_id=job_id, poll=poll):
+                    with self.assertRaisesRegex(ValueError, "Invalid Prow job ID"):
+                        self.jobs.get_job_results(job_id, poll=poll)
+        self.get.assert_not_called()
+        self.save.assert_not_called()
+
+    def test_uuid_and_legacy_numeric_job_ids(self):
+        for job_id in ("6ff1c24b-7a5d-40c2-94ce-b506d81856c2", "2133720086895136768"):
+            with self.subTest(job_id=job_id):
+                self.execution["id"] = job_id
+                result = self.jobs.get_job_results(f" {job_id} ")
+                self.assertEqual(result["jobID"], job_id)
+                self.assertEqual(self.get.call_args.kwargs["url"], self.jobs.gangway_url + job_id)
+
     def test_missing_token_stops_lookup_before_request(self):
         del os.environ["APITOKEN"]
         with self.assertRaisesRegex(RuntimeError, "APITOKEN"):
