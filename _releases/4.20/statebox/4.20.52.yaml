@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.20.52
 created_at: '2026-12-17T14:00:24Z'
-updated_at: '2026-12-18T06:09:05Z'
+updated_at: '2026-12-18T06:35:10Z'
 metadata:
   jira_ticket: ART-27631
   advisory_ids:
@@ -57,15 +57,20 @@ tasks:
     2026-12-18T05:54:41Z: INFO: Added image health summary to MR 1414
     2026-12-18T05:54:41Z: INFO: task [Image Consistency Check] status is changed to [Pass]
 - name: stage-testing
-  status: In Progress
+  status: Pass
   started_at: '2026-12-18T05:51:55Z'
-  completed_at: null
-  result: 'Stage testing Prow job triggered: 45ec80d4-8579-4c12-b2b5-f49a0c1ccd7b
-    (build 2133802420214435840, created 2026-12-18T05:51:55Z, state=pending). The
-    CLI trigger reported Fail only because it polled Gangway for 25s before the ProwJob
-    was registered; the job exists and is running. Two earlier stage-testing jobs
-    for 4.20.52 are also pending: e083246f-2482-40fa-8ed8-26849ec562ba (04:19:07Z)
-    and 11f94f24-8e82-4ffc-a81f-e4587e928e84 (04:28:51Z).'
+  completed_at: '2026-12-18T06:35:10Z'
+  result: |-
+    Stage testing PASSED - verified directly from GCS on 2026-12-18T06:34Z.
+
+    Two independent stage-testing runs against 4.20.52 both succeeded:
+    - e083246f-2482-40fa-8ed8-26849ec562ba (build 2133779065776115712): created 04:19:07Z, completed 06:01:28Z, state=success, passed=true  <-- first to land
+    - 11f94f24-8e82-4ffc-a81f-e4587e928e84 (build 2133781514389819392): created 04:28:51Z, completed 06:01:29Z, state=success, passed=true
+
+    Both ran the full lifecycle (ipi-conf -> ipi-install -> enable-qe-catalogsource-staging -> openshift-extended-test -> cucushift-installer-check-* -> aws-deprovision-*), payload RELEASE_IMAGE_LATEST=quay.io/openshift-release-dev/ocp-release:4.20.52-x86_64, duration ~1h42m.
+    Test coverage confirmed non-empty: openshift-extended-test junit (import-NODE, import-SDN, import-STORAGE) across both runs = 18 tests, 0 failures, 0 errors, 2 skipped.
+
+    Note: a third run 45ec80d4-8579-4c12-b2b5-f49a0c1ccd7b (build 2133802420214435840, created 05:51:55Z) was triggered redundantly by /release:drive before the two in-flight runs were noticed; it is still pending and its outcome is not needed. Status marked Pass on the first-landing job per release lead decision.
 - name: analyze-candidate-build
   status: Pass
   started_at: '2026-12-18T06:08:47Z'
