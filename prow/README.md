@@ -47,6 +47,7 @@ $ export GITHUB_APP_READER_ID=<ert-reader-app-id>
 $ export GITHUB_APP_READER_PRIVATE_KEY=/path/to/ert-reader.pem
 ```
 
+- Both job submission and status checks require `APITOKEN`. The client uses Gangway for public and private jobs, including `job get_results <job-id>`.
 - `jobctl` uses the **Writer** App on `openshift/release-tests`.
 - `job` uses **Writer** for `release-tests` Contents API and **Reader** for `openshift/release`.
 - `selector.AutoReleaseJobs` uses **Reader** on `openshift/release`.
