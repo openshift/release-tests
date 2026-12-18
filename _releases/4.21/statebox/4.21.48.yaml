@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.21.48
 created_at: '2026-12-17T17:00:15Z'
-updated_at: '2026-12-18T08:43:23Z'
+updated_at: '2026-12-18T08:44:43Z'
 metadata:
   jira_ticket: ART-27633
   advisory_ids:
@@ -100,6 +100,20 @@ tasks:
     - gcp-ipi-f999 (906dcf51-1e10-4d04-a099-e232f925c6be): SUCCESS, completed 2026-12-17T21:52:38Z
 
     Zero test failures across ~280 executed tests. No retries needed, so BO3 is trivially satisfied. No product defects.
+- name: analyze-promoted-build
+  status: Pass
+  started_at: '2026-12-17T20:24:51Z'
+  completed_at: '2026-12-17T23:15:19Z'
+  result: |-
+    Promoted build 4.21.48: all 3 blocking upgrade f999 jobs passed. Gate check PASSED (decision by release lead jhuttana, 2026-12-18).
+
+    Result file _releases/ocp-test-result-4.21.48-amd64.json never reached aggregated:true and still records all 3 jobs as "pending". Cause is tooling, not tests: the aggregator and oar both resolve job state via https://prow.ci.openshift.org/prowjob?prowjob={id} (PUBLIC deck), but these run on qe-private-deck, so the lookup 404s. Known regression since ~2026-12-16. Job states therefore verified directly via Gangway (https://gangway-ci.apps.master.ci.devcluster.openshift.com/v1/executions/{id}).
+
+    - stable-4.21-upgrade-from-stable-4.20-aws-ipi-f999: e0b794f0-e8c0-4961-9f47-04c4027413dc SUCCESS, created 2026-12-17T20:24:51Z, completed 2026-12-17T23:18:19Z
+    - stable-4.21-upgrade-from-stable-4.21-azure-ipi-fips-f999: 55e9c0f6-9519-401e-bf5b-4a4d728240e1 SUCCESS, created 2026-12-17T20:24:52Z, completed 2026-12-17T23:14:38Z
+    - stable-4.21-upgrade-from-stable-4.21-gcp-ipi-f999: f18886a5-cb6d-4a85-ac67-482d70838d1b SUCCESS, created 2026-12-17T20:24:57Z, completed 2026-12-17T23:15:19Z
+
+    All 3 green on first run, no retries, so BO3 is satisfied with no waiver needed. No product defects. Consistent with analyze-candidate-build, where all 6 blocking jobs were also SUCCESS with zero test failures.
 issues:
 - issue: |
     Found 3 missed CVE tracker bugs in shipments
