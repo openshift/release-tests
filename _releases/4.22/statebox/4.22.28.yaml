@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.22.28
 created_at: '2026-12-17T14:00:31Z'
-updated_at: '2026-12-18T05:28:23Z'
+updated_at: '2026-12-18T05:30:30Z'
 metadata:
   jira_ticket: ART-27632
   advisory_ids:
@@ -61,4 +61,22 @@ tasks:
   completed_at: '2026-12-18T05:28:23Z'
   result: 'Candidate build 4.22.0-0.nightly-2026-12-16-110214: test result file aggregated=true,
     accepted=true. All blocking tests passed BO3 verification, no analysis needed.'
-issues: []
+issues:
+- issue: 'Shipment MR 1413 stage-release pipeline FAILED (GitLab pipeline 20726689
+    / downstream 20735500, job 70887055 ''stage-job'', failed 2026-12-17T20:47:50Z).
+    Root cause: the stage-job hit GitLab''s hard 4h job timeout. Inside it, Konflux
+    Release CR ocp-stage-4-22-28-fbc-20261217164517 took 3h20m to reach Succeeded
+    (16:45 -> 20:07), then the FBC fragment-merge PipelineRun fbc-openshift-openshift-4-22-stage-9q8xz
+    (created 20:10) sat in PipelineRunPending with 0 pods for 37 min until the timeout
+    killed the job. This is Konflux scheduling/throughput slowness, not a shipment-content
+    defect. Impact: blocks image-consistency-check completion (its Prow job cbb2c5dd-9ee2-4867-b861-b26a494ff4bc
+    already SUCCEEDED, but the follow-on image-health check requires stage-release
+    success) and blocks triggering stage-testing. Action: ART must re-run the stage-release
+    pipeline on MR 1413.'
+  reported_at: '2026-12-18T05:30:30Z'
+  resolved: false
+  resolution: null
+  blocker: true
+  related_tasks:
+  - image-consistency-check
+  - stage-testing
