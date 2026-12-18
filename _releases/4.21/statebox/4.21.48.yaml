@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.21.48
 created_at: '2026-12-17T17:00:15Z'
-updated_at: '2026-12-18T08:55:26Z'
+updated_at: '2026-12-18T15:49:19Z'
 metadata:
   jira_ticket: ART-27633
   advisory_ids:
@@ -60,18 +60,20 @@ tasks:
     2026-12-18T08:45:44Z: INFO: Added image health summary to MR 1416
     2026-12-18T08:45:44Z: INFO: task [Image Consistency Check] status is changed to [Pass]
 - name: stage-testing
-  status: In Progress
+  status: Pass
   started_at: '2026-12-18T08:38:46Z'
-  completed_at: null
+  completed_at: '2026-12-18T10:32:14Z'
   result: |-
-    CORRECTION of false Fail. Prow job WAS submitted successfully and is running.
+    Stage testing PASSED.
 
-    Triggered stage testing Prow job: 62d48159-0cde-412a-8557-02989ffc4124
+    Prow job: 62d48159-0cde-412a-8557-02989ffc4124
     Job name: periodic-ci-openshift-openshift-tests-private-release-4.21-stage-testing-e2e-aws-ipi
-    create_time 2026-12-18T08:38:46Z, Gangway job_status=PENDING
+    Gangway job_status=SUCCESS, created 2026-12-18T08:38:46Z, completed 2026-12-18T10:32:14Z (1h53m)
     Job URL: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.21-stage-testing-e2e-aws-ipi/2133844406732591104
 
-    Why OAR wrote Fail: job.py:450 _fetch_job_info queries https://prow.ci.openshift.org/prowjob?prowjob={id} (PUBLIC deck) but this job lives on qe-private-deck, so it returns 404 - both during the 25s submit poll and on `-i`. Known regression since ~2026-12-16. DO NOT re-trigger; verify status via Gangway at https://gangway-ci.apps.master.ci.devcluster.openshift.com/v1/executions/62d48159-0cde-412a-8557-02989ffc4124
+    Status set manually because `oar stage-testing -i <id>` cannot read this job: job.py:450 _fetch_job_info queries https://prow.ci.openshift.org/prowjob?prowjob={id} (PUBLIC deck) while the job runs on qe-private-deck, so it 404s and re-writes Fail over a passing job. Known regression since ~2026-12-16. Verified via Gangway: https://gangway-ci.apps.master.ci.devcluster.openshift.com/v1/executions/62d48159-0cde-412a-8557-02989ffc4124
+
+    All 3 async tasks now Pass (push-to-cdn-staging, image-consistency-check, stage-testing).
 - name: analyze-candidate-build
   status: Pass
   started_at: '2026-12-17T21:52:38Z'
