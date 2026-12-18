@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.17.62
 created_at: '2026-12-16T17:00:14Z'
-updated_at: '2026-12-18T10:13:26Z'
+updated_at: '2026-12-18T11:33:35Z'
 metadata:
   jira_ticket: ART-27604
   advisory_ids:
@@ -219,4 +219,17 @@ tasks:
     2026-12-18T10:13:25Z: INFO: All scheduled jobs cleared
     2026-12-18T10:13:25Z: ERROR: Background metadata checker failed: change advisory status failed
     2026-12-18T10:13:25Z: ERROR: Release approval failed with error: change advisory status failed
-issues: []
+issues:
+- issue: 'change-advisory-status blocked: advisory 179599 (rpm) has 6 blocking secalerts
+    (erratum_tracker_has_no_flaws) - trackers OCPBUGS-155827, OCPBUGS-155843, OCPBUGS-155844,
+    OCPBUGS-155845, OCPBUGS-155847, OCPBUGS-155848 each have no associated flaw bug.
+    Also 1 non-blocking erratum_cve_discrepancy (Problem Description: 6 / flaw aliases:
+    5 / CVE Names: 6). Requires ProdSec/ART to associate each tracker with a flaw
+    and reconcile CVE counts. QE cannot waive. Advisory metadata URL is now accessible;
+    this is the only remaining gate to REL_PREP.'
+  reported_at: '2026-12-18T11:33:35Z'
+  resolved: false
+  resolution: null
+  blocker: true
+  related_tasks:
+  - change-advisory-status
