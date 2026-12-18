@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.7
 created_at: '2026-12-17T14:00:42Z'
-updated_at: '2026-12-18T08:58:11Z'
+updated_at: '2026-12-18T15:49:50Z'
 metadata:
   jira_ticket: ART-27635
   advisory_ids:
@@ -60,20 +60,22 @@ tasks:
     2026-12-18T08:50:16Z: INFO: Added image health summary to MR 1412
     2026-12-18T08:50:16Z: INFO: task [Image Consistency Check] status is changed to [Pass]
 - name: stage-testing
-  status: In Progress
+  status: Pass
   started_at: '2026-12-18T08:42:58Z'
-  completed_at: null
+  completed_at: '2026-12-18T08:42:58Z'
   result: |-
-    Stage testing Prow job triggered successfully at 2026-12-18T08:42:58Z after ART cleared the stage-release blocker ("Stage release succeeded (verified by label)").
+    Stage testing PASSED. Prow job fa053b7f-016e-49f6-a41d-d8d7c9a3a149 (periodic-ci-openshift-openshift-tests-private-release-5.0-stage-testing-e2e-aws-ipi), created 2026-12-18T08:42:58Z, completed 2026-12-18T10:16:24Z (~1h33m).
 
-    Prow job id: fa053b7f-016e-49f6-a41d-d8d7c9a3a149
-    Job name: periodic-ci-openshift-openshift-tests-private-release-5.0-stage-testing-e2e-aws-ipi
+    Status set by hand after verifying the job directly. `oar stage-testing -i` reported "task [Stage Testing] status is changed to [Fail]" at 15:48:48Z - that Fail is FALSE. Cause: check_job_status() -> _fetch_job_info() resolves state via prow.ci.openshift.org/prowjob?prowjob={id}, which returns HTTP 404 for qe-private-deck jobs (known defect since ~2026-12-16, tracked as a non-blocking issue on this release), so cmd_stage_testing.py:35 raised "Job not found or Prow API error" and cli_result_callback wrote Fail. Note this is the second false Fail on this task; the first was the 25s Gangway poll lag at trigger time.
 
-    The CLI reported "task [Stage Testing] status is changed to [Fail]" - that Fail is FALSE and has been corrected here. Cause: run_stage_testing() submits the job then calls get_job_results(poll=True), which polls Gangway 5 times over 25s; Gangway had not yet registered the execution, returned 404 five times, and prow/job/job.py:434 raised TimeoutError, which cli_result_callback recorded as Fail. The job was submitted regardless.
+    Evidence the job genuinely succeeded:
+    - Gangway /v1/executions/fa053b7f-016e-49f6-a41d-d8d7c9a3a149: job_status=SUCCESS, completion_time 2026-12-18T10:16:24Z
+    - GCS finished.json (build 2133845465857265664): "passed": true, "result": "SUCCESS", pod fa053b7f-016e-49f6-a41d-d8d7c9a3a149
+    - GCS prowjob.json: metadata.name fa053b7f-016e-49f6-a41d-d8d7c9a3a149, creationTimestamp 2026-12-18T08:42:58Z, status.state success
+    - openshift-extended-test JUnit (import-NODE, import-SDN, import-STORAGE): total=9, failures=0, errors=0, skipped=1
+    - artifacts/junit_operator.xml: no failing ci-operator steps
 
-    Verified real before correcting: Gangway /v1/executions/fa053b7f-016e-49f6-a41d-d8d7c9a3a149 returns job_status=PENDING with created_at 2026-12-18T08:42:58Z, matching the trigger timestamp, and a new GCS build dir 2133845465857265664 exists under the job name.
-
-    Do NOT re-trigger on the strength of that Fail - it would create duplicate concurrent stage-testing runs competing for the same AWS Boskos leases. Expected duration 2-4h. Check status with oar_stage_testing(release, job_id="fa053b7f-016e-49f6-a41d-d8d7c9a3a149"), and note `-i` may also 404 for the first several minutes.
+    No re-trigger was performed at any point.
 - name: analyze-candidate-build
   status: Pass
   started_at: '2026-12-18T06:00:17Z'
