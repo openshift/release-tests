@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.7
 created_at: '2026-12-17T14:00:42Z'
-updated_at: '2026-12-18T03:51:26Z'
+updated_at: '2026-12-18T05:28:34Z'
 metadata:
   jira_ticket: ART-27635
   advisory_ids:
@@ -114,4 +114,19 @@ tasks:
     \ 'https://gitlab.cee.redhat.com/hybrid-platforms/art/ocp-shipment-data/-/jobs/70887093'}\n\
     2026-12-18T03:51:25Z: INFO: Stage release pipeline is not success, will not trigger\
     \ stage test"
-issues: []
+issues:
+- issue: 'Shipment MR 1412 stage-release blocked: GitLab job 70917271 (5.0.7.fbc.20261217081606-watch-stage,
+    pipeline 20737179) failed on the 4h runner timeout because Konflux PipelineRun
+    fbc-openshift-openshift-5-0-stage-r846t stayed in PipelineRunPending with 0 pods
+    from 2026-12-17T20:32Z until the job was killed at 21:29Z. FBC stage build never
+    started - Konflux/ART infra, not shipment data. This blocks stage-testing (cannot
+    trigger) and blocks image-consistency-check from finalizing (its Prow job c5cf7966-b3e8-4d7c-87eb-41618d94f000
+    already SUCCEEDED, but the post-job image health check needs a successful stage-release
+    pipeline). ART must re-run the stage-release-triggers stage on MR 1412.'
+  reported_at: '2026-12-18T05:28:34Z'
+  resolved: false
+  resolution: null
+  blocker: true
+  related_tasks:
+  - stage-testing
+  - image-consistency-check
