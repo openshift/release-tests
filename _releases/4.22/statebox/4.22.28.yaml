@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.22.28
 created_at: '2026-12-17T14:00:31Z'
-updated_at: '2026-12-18T10:30:32Z'
+updated_at: '2026-12-18T10:30:47Z'
 metadata:
   jira_ticket: ART-27632
   advisory_ids:
@@ -91,6 +91,17 @@ tasks:
     - Prow job URL: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-stage-testing-e2e-aws-ipi/2133844390391582720
 
     Status set manually rather than via `oar stage-testing -i`, because that status path hits https://prow.ci.openshift.org/prowjob?prowjob={id}, which 404s for all qe-private-deck jobs and would have overwritten this task with Fail. See OCPERT-451 and the non-blocking issue on this release.
+- name: image-signed-check
+  status: Pass
+  started_at: '2026-12-18T10:30:43Z'
+  completed_at: '2026-12-18T10:30:46Z'
+  result: |-
+    2026-12-18T10:30:43Z: INFO: task [Image Signed Check] status is changed to [In Progress]
+    2026-12-18T10:30:43Z: INFO: Getting digest from https://amd64.ocp.releases.ci.openshift.org/api/v1/releasestream/4-stable/release/4.22.28
+    2026-12-18T10:30:46Z: INFO: Image Digest: sha256:42a9a1ac910fb7c452f23b644c2e55f8ff64a36b14edf0614dd5521b2d2f0b78
+    2026-12-18T10:30:46Z: INFO: Comparing digest from url: https://mirror.openshift.com/pub/openshift-v4/signatures/openshift/release/sha256=42a9a1ac910fb7c452f23b644c2e55f8ff64a36b14edf0614dd5521b2d2f0b78/signature-1
+    2026-12-18T10:30:46Z: INFO: Signature check PASSED
+    2026-12-18T10:30:46Z: INFO: task [Image Signed Check] status is changed to [Pass]
 issues:
 - issue: 'Shipment MR 1413 stage-release pipeline FAILED (GitLab pipeline 20726689
     / downstream 20735500, job 70887055 ''stage-job'', failed 2026-12-17T20:47:50Z).
