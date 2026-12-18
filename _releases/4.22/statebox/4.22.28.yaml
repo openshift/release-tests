@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.22.28
 created_at: '2026-12-17T14:00:31Z'
-updated_at: '2026-12-18T05:58:39Z'
+updated_at: '2026-12-18T08:38:25Z'
 metadata:
   jira_ticket: ART-27632
   advisory_ids:
@@ -87,12 +87,19 @@ issues:
     success) and blocks triggering stage-testing. Action: ART must re-run the stage-release
     pipeline on MR 1413.'
   reported_at: '2026-12-18T05:30:30Z'
-  resolved: false
-  resolution: null
+  resolved: true
+  resolution: ART re-ran the stage-release pipeline on MR 1413. Latest pipeline 20767597
+    (created 2026-12-18T08:27:16Z) has stage-release-triggers/stage-job = success,
+    downstream pipeline 20767677 succeeded at 2026-12-18T08:31:48Z. An earlier re-run,
+    pipeline 20765622 (07:31Z), also reached stage-job success via downstream 20765830
+    at 08:27:53Z. Konflux throughput recovered; no shipment-content change was needed.
+    image-consistency-check can now complete its image-health check and stage-testing
+    can be triggered.
   blocker: true
   related_tasks:
   - image-consistency-check
   - stage-testing
+  resolved_at: '2026-12-18T08:38:25Z'
 - issue: 'Aggregator cannot refresh job state for qe-private-deck f999 jobs (platform-wide,
     since ~2026-12-16). Jobs._fetch_job_info() calls https://prow.ci.openshift.org/prowjob?prowjob={id},
     now HTTP 404 "ProwJob not found" for private-deck jobs (verified on 4.22.28 job
