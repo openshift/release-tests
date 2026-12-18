@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.20.52
 created_at: '2026-12-17T14:00:24Z'
-updated_at: '2026-12-18T15:50:20Z'
+updated_at: '2026-12-18T15:50:34Z'
 metadata:
   jira_ticket: ART-27631
   advisory_ids:
@@ -122,8 +122,15 @@ issues:
     Pass on manual verification, so that task stays pending until aggregated:true
     appears. Release date is 2027-Jan-06, so there is schedule headroom.'
   reported_at: '2026-12-18T06:09:05Z'
-  resolved: false
-  resolution: null
+  resolved: true
+  resolution: Aggregator recovered on its own. At 2026-12-18 14:43Z (record branch
+    commit 7d2f7c279b) it stamped _releases/ocp-test-result-4.20.52-amd64.json with
+    aggregated=true, accepted=true and jobState=success for all 3 blocking jobs, 0
+    retries. This independently confirms the manual GCS finished.json verification
+    done at 06:00Z. analyze-promoted-build marked Pass on proper aggregation, no waiver
+    needed. The record branch resumed producing non-empty commits from ~14:43Z after
+    a run of empty ones.
   blocker: false
   related_tasks:
   - analyze-promoted-build
+  resolved_at: '2026-12-18T15:50:34Z'
