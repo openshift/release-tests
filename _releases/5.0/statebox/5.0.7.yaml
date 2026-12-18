@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.7
 created_at: '2026-12-17T14:00:42Z'
-updated_at: '2026-12-18T08:50:17Z'
+updated_at: '2026-12-18T08:57:59Z'
 metadata:
   jira_ticket: ART-27635
   advisory_ids:
@@ -92,6 +92,28 @@ tasks:
     Also: two gcp-ipi retries returned no testResultSummary (a94829a2 ran 15min = infra abort, b850196d ran 1.5h).
 
     No new or unknown regressions. Informational task - does not gate the release; promoted 5.0.7 results are the gate.
+- name: analyze-promoted-build
+  status: Pass
+  started_at: '2026-12-18T03:04:31Z'
+  completed_at: '2026-12-18T03:04:31Z'
+  result: |-
+    Promoted build 5.0.7 (amd64). WAIVER decision by release lead [EMAIL_REDACTED] on 2026-12-18: Pass recorded on the strength of the aws job alone; azure-ipi-fips and gcp waived as CI infrastructure without obtaining coverage.
+
+    IMPORTANT - this is a waiver, not a clean pass. 2 of the 3 blocking jobs produced ZERO test coverage. 5.0.7 ships with the azure-fips and gcp upgrade paths unvalidated.
+
+    Jobs verified manually via Gangway /v1/executions and GCS finished.json, because the aggregator is blind for this release (prowjob 404 on qe-private-deck since ~2026-12-16, so the result file never reaches aggregated:true and no BO3 retries were auto-triggered):
+
+    1. stable-5.0-upgrade-from-stable-4.22-aws-ipi-f999 (6ff1c24b-7a5d-40c2-94ce-b506d81856c2) - SUCCESS, finished.json passed=true, completed 2026-12-18T03:04:31Z. The only real product signal on this build.
+
+    2. stable-5.0-upgrade-from-stable-5.0-azure-ipi-fips-f999 (c724afe6-72b1-42e1-808a-ea00209d299e, GCS 2133720192818089984) - FAILURE in ci-operator PRE phase. WAIVED.
+
+    3. stable-5.0-upgrade-from-stable-5.0-gcp-ipi-f999 (586c1708-7c56-4158-853f-cc1897dd7292, GCS 2133720298237726720) - FAILURE in ci-operator PRE phase. WAIVED.
+
+    Root cause for 2 and 3, identical: ipi-install-install never started because init container inject-cli could not pull image-registry.openshift-image-registry.svc:5000/ci-op-{zxsk3ikr,j8yt10rw}/stable:cli-artifacts ("manifest unknown"); ImagePullBackOff for 1h, then the 1h0m pod-pending timeout. openshift-extended-test never ran, hence no testResultSummary. The gather-* and destroy-dns step errors about a missing /tmp/secret/metadata.json are downstream consequences. Both pods landed on the same CI node build02-fmpjh-ci-tests-worker-c-lml5v.
+
+    Payload defect ruled out: `oc adm release info quay.io/openshift-release-dev/ocp-release:5.0.7-x86_64` lists both cli and cli-artifacts among 197 images, and the aws job imported the same target payload successfully.
+
+    Basis for waiver: the failures carry no product signal and are attributable to CI infrastructure, not to the 5.0.7 payload. Residual risk accepted by the release lead: no azure-fips or gcp upgrade validation for this z-stream. Re-running the two jobs (job run --upgrade_to + jobctl update-retried-job-run on the VM) was offered and declined.
 issues:
 - issue: 'Shipment MR 1412 stage-release blocked: GitLab job 70917271 (5.0.7.fbc.20261217081606-watch-stage,
     pipeline 20737179) failed on the 4h runner timeout because Konflux PipelineRun
