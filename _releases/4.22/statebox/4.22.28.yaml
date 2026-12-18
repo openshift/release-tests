@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.22.28
 created_at: '2026-12-17T14:00:31Z'
-updated_at: '2026-12-18T08:39:22Z'
+updated_at: '2026-12-18T08:44:47Z'
 metadata:
   jira_ticket: ART-27632
   advisory_ids:
@@ -45,16 +45,20 @@ tasks:
     2026-12-17T16:31:42Z: INFO: push job for target <cdn_stage> is COMPLETE
     2026-12-17T16:31:42Z: INFO: task [Push to CDN Staging] status is changed to [Pass]
 - name: image-consistency-check
-  status: In Progress
+  status: Pass
   started_at: '2026-12-18T04:18:02Z'
-  completed_at: null
+  completed_at: '2026-12-18T08:44:43Z'
   result: |-
-    2026-12-18T04:18:02Z: INFO: Initialized StateBox for release 4.22.28 at openshift/release-tests/z-stream/_releases/4.22/statebox/4.22.28.yaml
-    2026-12-18T04:18:03Z: INFO: Loaded state from _releases/4.22/statebox/4.22.28.yaml (SHA: 5ae90548)
-    2026-12-18T04:18:03Z: INFO: task [Image Consistency Check] status is changed to [In Progress]
-    2026-12-18T04:18:08Z: INFO: Triggered image consistency check Prow job: cbb2c5dd-9ee2-4867-b861-b26a494ff4bc
-    2026-12-18T04:18:08Z: INFO: Prow job URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2133778817628508160
-    2026-12-18T04:18:09Z: INFO: sent slack message to <#team-qe-release>
+    2026-12-18T08:39:33Z: INFO: Initialized StateBox for release 4.22.28 at openshift/release-tests/z-stream/_releases/4.22/statebox/4.22.28.yaml
+    2026-12-18T08:39:33Z: INFO: Checking image consistency check Prow job status for job ID: cbb2c5dd-9ee2-4867-b861-b26a494ff4bc
+    2026-12-18T08:39:33Z: INFO: Job state: success, URL: https://prow.ci.openshift.org/view/gs/test-platform-results-public/logs/periodic-ci-openshift-release-tests-main-image-consistency-check/2133778817628508160
+    2026-12-18T08:39:33Z: INFO: Starting image health check for shipment MR 1413
+    2026-12-18T08:39:33Z: INFO: Stage release succeeded (verified by label)
+    2026-12-18T08:39:33Z: INFO: Processing MR 1413
+    2026-12-18T08:39:37Z: INFO: Found 828 images to check
+    2026-12-18T08:44:42Z: INFO: Completed image health check. Scanned 828 images, found 0 unhealthy
+    2026-12-18T08:44:43Z: INFO: Added image health summary to MR 1413
+    2026-12-18T08:44:43Z: INFO: task [Image Consistency Check] status is changed to [Pass]
 - name: analyze-candidate-build
   status: Pass
   started_at: '2026-12-18T05:28:23Z'
