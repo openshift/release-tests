@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.7
 created_at: '2026-12-17T14:00:42Z'
-updated_at: '2026-12-18T06:03:22Z'
+updated_at: '2026-12-18T06:03:42Z'
 metadata:
   jira_ticket: ART-27635
   advisory_ids:
@@ -167,3 +167,20 @@ issues:
   blocker: false
   related_tasks:
   - analyze-promoted-build
+- issue: 'Aggregator is blind for this release: ocp-test-result-5.0.7-amd64.json will
+    never reach aggregated:true. Jobs._fetch_job_info() (prow/job/job.py) resolves
+    state via prow.ci.openshift.org/prowjob?prowjob={id}, which has returned HTTP
+    404 "ProwJob not found" for qe-private-deck f999 jobs since ~2026-12-16 (still
+    200 for public jobs like image-consistency-check). The error is swallowed, entries
+    stay jobState:pending, all_jobs_are_completed() never turns true, and the aggregator
+    re-pushes identical content (empty commits on the record branch). Effect on 5.0.7:
+    no aggregated/accepted fields, and no BO3 retries auto-triggered for the 2 failed
+    jobs. Do NOT wait on aggregated:true and do NOT restart the aggregator - it runs
+    fine, its data source is gone. Verify each blocking job manually via GCS finished.json
+    plus Gangway /v1/executions/{jobID}, which still reports correct status. Real
+    fix: point _fetch_job_info() at Gangway. Also tracked on 4.22.28.'
+  reported_at: '2026-12-18T06:03:42Z'
+  resolved: false
+  resolution: null
+  blocker: false
+  related_tasks: []
