@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.7
 created_at: '2026-12-17T14:00:42Z'
-updated_at: '2026-12-18T06:03:42Z'
+updated_at: '2026-12-18T08:42:41Z'
 metadata:
   jira_ticket: ART-27635
   advisory_ids:
@@ -142,12 +142,21 @@ issues:
     already SUCCEEDED, but the post-job image health check needs a successful stage-release
     pipeline). ART must re-run the stage-release-triggers stage on MR 1412.'
   reported_at: '2026-12-18T05:28:34Z'
-  resolved: false
-  resolution: null
+  resolved: true
+  resolution: 'ART re-ran the stage-release-triggers stage on MR 1412. Two new pipelines
+    on 2026-12-18: 20765637 (08:33Z) and 20767664 (08:37Z), both with stage-job /
+    stage-release-triggers status=success and successful downstream pipelines 20765882
+    and 20767959. The parent pipelines read as "manual" only because the prod-job
+    / prod-release-triggers bridge is a manual gate awaiting ART''s prod-release step,
+    which is expected at this point and is what change-advisory-status later waits
+    on. The 4h runner timeout on the old job 70917271 (Konflux PipelineRun stuck in
+    PipelineRunPending) is cleared. stage-testing can now be triggered and image-consistency-check
+    can finalize.'
   blocker: true
   related_tasks:
   - stage-testing
   - image-consistency-check
+  resolved_at: '2026-12-18T08:42:41Z'
 - issue: 'Promoted 5.0.7 blocking tests: 2 of 3 jobs failed on CI infra with ZERO
     coverage. azure-ipi-fips-f999 (c724afe6-72b1-42e1-808a-ea00209d299e, GCS 2133720192818089984)
     and gcp-ipi-f999 (586c1708-7c56-4158-853f-cc1897dd7292, GCS 2133720298237726720)
