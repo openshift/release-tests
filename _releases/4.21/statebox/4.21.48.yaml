@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.21.48
 created_at: '2026-12-17T17:00:15Z'
-updated_at: '2026-12-18T05:49:42Z'
+updated_at: '2026-12-18T05:50:45Z'
 metadata:
   jira_ticket: ART-27633
   advisory_ids:
@@ -143,3 +143,18 @@ issues:
   blocker: true
   related_tasks:
   - check-cve-tracker-bug
+- issue: |-
+    Shipment MR 1416 stage-release pipeline failed - stage-testing cannot be triggered.
+
+    Root cause: GitLab job 'fbc.20261217090447-watch-stage' (job 70915388) hit the 4h runner timeout at 2026-12-17T21:11Z. Konflux PipelineRun 'fbc-openshift-openshift-4-21-stage-5qhmx' stayed [reason=PipelineRunPending][pods=0] the whole window - never scheduled. 'create-stage' succeeded, so the FBC stage release exists but never ran. Konflux/ART infra scheduling, not a product or QE defect.
+
+    Action: ART to retry stage-release-triggers on MR 1416, then re-run /release:drive 4.21.48.
+
+    Pipeline: https://gitlab.cee.redhat.com/hybrid-platforms/art/ocp-shipment-data/-/pipelines/20736480
+    Job: https://gitlab.cee.redhat.com/hybrid-platforms/art/ocp-shipment-data/-/jobs/70915388
+  reported_at: '2026-12-18T05:50:45Z'
+  resolved: false
+  resolution: null
+  blocker: true
+  related_tasks:
+  - stage-testing
