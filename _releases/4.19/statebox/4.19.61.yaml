@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.19.61
 created_at: '2026-12-17T14:00:13Z'
-updated_at: '2026-12-18T06:17:14Z'
+updated_at: '2026-12-18T08:23:46Z'
 metadata:
   jira_ticket: ART-27634
   advisory_ids:
@@ -74,28 +74,34 @@ tasks:
     scan did not run - check for the "Images scanned: N" comment on the shipment MR
     before assuming anything, and never re-trigger on the strength of the timeout alone.
 - name: stage-testing
-  status: In Progress
+  status: Pass
   started_at: '2026-12-18T06:01:02Z'
-  completed_at: null
+  completed_at: '2026-12-18T08:00:14Z'
   result: |-
-    CORRECTION of false 'Fail' recorded 2026-12-18T06:01:02Z. The Prow job WAS submitted successfully; only the post-submit status poll failed.
+    Stage testing PASSED.
 
-    Prow job ID: 79b43493-2de1-4ac1-948e-607d75c716b2
+    Prow job: 79b43493-2de1-4ac1-948e-607d75c716b2
     Job name: periodic-ci-openshift-openshift-tests-private-release-4.19-stage-testing-e2e-aws-ipi
     Build ID: 2133804772388507648
-    Job URL: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.19-stage-testing-e2e-aws-ipi/2133804772388507648
+    URL: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.19-stage-testing-e2e-aws-ipi/2133804772388507648
 
-    Verified live via Gangway at 2026-12-18T06:02Z:
-      job_status=PENDING, create_time=2026-12-18T06:00:42Z
+    Gangway /v1/executions: job_status=SUCCESS
+      create_time     2026-12-18T06:00:42Z
+      completion_time 2026-12-18T08:00:14Z   (1h 59m)
 
-    Root cause of the false Fail: prow/job/job.py get_job_results() resolves state via
-    https://prow.ci.openshift.org/prowjob?prowjob={id}, which returns HTTP 404 for
-    qe-private-deck jobs (regression since ~2026-12-16). After 5 polls / 25s the CLI
-    raised TimeoutError and cmd_stage_testing marked the task Fail.
+    GCS finished.json: {"passed":true,"result":"SUCCESS"}
 
-    DO NOT re-trigger stage-testing - that would launch a duplicate job. Check status via
-    Gangway /v1/executions/79b43493-2de1-4ac1-948e-607d75c716b2 or the GCS finished.json.
-    Expected duration 2-4 hours from 06:00Z.
+    Test results from openshift-extended-test junit (verified, not just step result):
+      import-NODE     3 cases, 0 failures, 0 skipped
+      import-SDN      3 cases, 0 failures, 0 skipped
+      import-STORAGE  5 cases, 0 failures, 1 skipped
+      TOTAL          11 cases, 0 failures, 1 skipped
+
+    Status recorded manually rather than via `oar stage-testing -i <job-id>`, because
+    get_job_results() resolves state through prow.ci.openshift.org/prowjob, which 404s for
+    qe-private-deck jobs (regression since ~2026-12-16) and would have written a second
+    false Fail. Verified through Gangway + GCS instead. This supersedes the earlier
+    'In Progress' correction note on this task.
 - name: analyze-promoted-build
   status: Pass
   started_at: '2026-12-17T21:17:17Z'
