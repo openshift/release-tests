@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 5.0.7
 created_at: '2026-12-17T14:00:42Z'
-updated_at: '2026-12-18T06:00:17Z'
+updated_at: '2026-12-18T06:03:22Z'
 metadata:
   jira_ticket: ART-27635
   advisory_ids:
@@ -148,3 +148,22 @@ issues:
   related_tasks:
   - stage-testing
   - image-consistency-check
+- issue: 'Promoted 5.0.7 blocking tests: 2 of 3 jobs failed on CI infra with ZERO
+    coverage. azure-ipi-fips-f999 (c724afe6-72b1-42e1-808a-ea00209d299e, GCS 2133720192818089984)
+    and gcp-ipi-f999 (586c1708-7c56-4158-853f-cc1897dd7292, GCS 2133720298237726720)
+    both failed in the ci-operator PRE phase: ipi-install-install never started because
+    init container inject-cli could not pull ci-op-{zxsk3ikr,j8yt10rw}/stable:cli-artifacts
+    ("manifest unknown"), ImagePullBackOff for 1h then the 1h pod-pending timeout.
+    No openshift-extended-test ran, so no testResultSummary and no product signal.
+    Both pods on node build02-fmpjh-ci-tests-worker-c-lml5v. NOT a payload defect:
+    `oc adm release info ocp-release:5.0.7-x86_64` shows both cli and cli-artifacts
+    present (197 images), and aws-ipi-f999 (6ff1c24b-7a5d-40c2-94ce-b506d81856c2)
+    imported the same target payload and returned SUCCESS. Needs re-trigger to get
+    real azure-fips/gcp upgrade coverage before QE approval; release date 2027-Jan-05
+    leaves runway.'
+  reported_at: '2026-12-18T06:03:22Z'
+  resolved: false
+  resolution: null
+  blocker: false
+  related_tasks:
+  - analyze-promoted-build
