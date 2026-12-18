@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.22.27
 created_at: '2026-12-15T11:00:32Z'
-updated_at: '2026-12-16T15:03:55Z'
+updated_at: '2026-12-18T16:58:54Z'
 metadata:
   jira_ticket: ART-27568
   advisory_ids:
@@ -86,17 +86,10 @@ tasks:
     upgrade-from-stable-4.22-azure-ipi-fips (success), upgrade-from-stable-4.22-gcp-ipi
     (success). aggregated=true, accepted=true.'
 - name: analyze-candidate-build
-  status: In Progress
+  status: Fail
   started_at: '2026-12-16T12:31:35Z'
-  completed_at: null
-  result: |-
-    No nightly candidate build was referenced in ConfigStore. Manually triggered 6 nightly jobs using stable promoted pullspec quay.io/openshift-release-dev/ocp-release:4.22.27-x86_64. Jobs running:
-    - aws-ipi-f999: 0c3990d5-db01-491a-b721-04e33fe2dd61 | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-aws-ipi-f999/2133173580144316416
-    - azure-ipi-fips-f999: 9e7d2e5a-81a5-4e1c-8a7b-5e24991391e0 | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-azure-ipi-fips-f999/2133173603246542848
-    - gcp-ipi-f999: 5c4db8f1-a032-4473-b34b-a819008b0c2a | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-gcp-ipi-f999/2133173626441043968
-    - aws-ipi-disruptive-f999: ff860afe-62d7-49b6-a730-c1f2404b73e0 | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-aws-ipi-disruptive-f999/2133173649526493184
-    - upgrade-from-stable-4.21-gcp-ipi-f999: 3b86d958-e0be-477c-a041-640ece789971 | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-stable-4.22-upgrade-from-stable-4.21-gcp-ipi-f999/2133173673027178496
-    - nightly-4.22-upgrade-from-stable-4.22-aws-ipi-f999: 15a47ef6-5956-47d1-bc73-69f1e1f1a18f | https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-nightly-4.22-upgrade-from-stable-4.22-aws-ipi-f999/2133173696230068224
+  completed_at: '2026-12-18T16:58:54Z'
+  result: Not evaluated - no nightly provided for the release.
 - name: change-advisory-status
   status: Pass
   started_at: '2026-12-16T14:03:22Z'
