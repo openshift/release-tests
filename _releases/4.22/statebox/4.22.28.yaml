@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.22.28
 created_at: '2026-12-17T14:00:31Z'
-updated_at: '2026-12-18T08:38:25Z'
+updated_at: '2026-12-18T08:39:22Z'
 metadata:
   jira_ticket: ART-27632
   advisory_ids:
@@ -74,6 +74,19 @@ tasks:
     3. ...stable-4.22-upgrade-from-stable-4.22-gcp-ipi-f999, jobID 5f3a6d5c-0e77-40d2-ab03-0a44e79778f8: finished.json result=SUCCESS passed=true; Gangway job_status=SUCCESS, completion_time 2026-12-17T22:18:29Z.
 
     3/3 required jobs succeeded on first attempt, no retries needed, BO3 not required. Equivalent to accepted=true. Gate check PASSED.
+- name: stage-testing
+  status: In Progress
+  started_at: '2026-12-18T08:38:42Z'
+  completed_at: null
+  result: |-
+    Triggered stage testing Prow job: c231588b-d9ff-4565-8dfd-ab71c7da9d2a
+    Prow job URL: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-stage-testing-e2e-aws-ipi/2133844390391582720
+    Job name: periodic-ci-openshift-openshift-tests-private-release-4.22-stage-testing-e2e-aws-ipi
+    Created: 2026-12-18T08:38:42Z
+
+    NOTE: `oar stage-testing` wrote a FALSE "Fail" at 08:39:01Z and this entry corrects it. The job was submitted successfully through Gangway; run_stage_testing() (prow/job/job.py:318) then called get_job_results(poll=True), which polls https://prow.ci.openshift.org/prowjob?prowjob={id} -- that endpoint 404s for all qe-private-deck jobs (see the non-blocking aggregator issue on this release), so it timed out after 5 attempts / 25s and cmd_stage_testing caught the TimeoutError and marked the task Fail. Verified alive via Gangway at 08:39Z: job_status=PENDING. DO NOT re-run `oar stage-testing` -- the trigger is not idempotent and would start a duplicate stage-testing run. Check status with the job id above.
+
+    Prerequisite confirmed: "Stage release succeeded (verified by label)"; MR 1413 pipeline 20767597 stage-release-triggers = success (downstream 20767677, 2026-12-18T08:31:48Z).
 issues:
 - issue: 'Shipment MR 1413 stage-release pipeline FAILED (GitLab pipeline 20726689
     / downstream 20735500, job 70887055 ''stage-job'', failed 2026-12-17T20:47:50Z).
