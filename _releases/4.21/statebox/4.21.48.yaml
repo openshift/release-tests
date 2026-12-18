@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.21.48
 created_at: '2026-12-17T17:00:15Z'
-updated_at: '2026-12-18T08:40:26Z'
+updated_at: '2026-12-18T08:43:23Z'
 metadata:
   jira_ticket: ART-27633
   advisory_ids:
@@ -82,6 +82,24 @@ tasks:
     Job URL: https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.21-stage-testing-e2e-aws-ipi/2133844406732591104
 
     Why OAR wrote Fail: job.py:450 _fetch_job_info queries https://prow.ci.openshift.org/prowjob?prowjob={id} (PUBLIC deck) but this job lives on qe-private-deck, so it returns 404 - both during the 25s submit poll and on `-i`. Known regression since ~2026-12-16. DO NOT re-trigger; verify status via Gangway at https://gangway-ci.apps.master.ci.devcluster.openshift.com/v1/executions/62d48159-0cde-412a-8557-02989ffc4124
+- name: analyze-candidate-build
+  status: Pass
+  started_at: '2026-12-17T21:52:38Z'
+  completed_at: '2026-12-17T21:52:38Z'
+  result: |-
+    Candidate build 4.21.0-0.nightly-2026-12-17-074656: all 6 blocking f999 jobs passed.
+
+    Result file _releases/ocp-test-result-...-amd64.json is STALE - it has no "aggregated" key and still shows gcp-ipi-f999 as pending, because the aggregator reads https://prow.ci.openshift.org/prowjob?prowjob={id} (public deck) for qe-private-deck jobs and gets 404. Known regression since ~2026-12-16. Verified job states directly via Gangway instead.
+
+    Job states (Gangway, host gangway-ci.apps.master.ci.devcluster.openshift.com):
+    - aws-ipi-f999: SUCCESS - 115 ext (0 fail) + 20 cucushift (0 fail) + 1 supp (0 fail)
+    - azure-ipi-fips-f999: SUCCESS - 115 ext (0 fail) + 20 cucushift (0 fail) + 1 supp (0 fail)
+    - aws-ipi-disruptive-f999: SUCCESS - 9 disruptive (0 fail)
+    - upgrade-from-stable-4.20-gcp-ipi-f999: SUCCESS
+    - upgrade-from-stable-4.21-aws-ipi-f999: SUCCESS
+    - gcp-ipi-f999 (906dcf51-1e10-4d04-a099-e232f925c6be): SUCCESS, completed 2026-12-17T21:52:38Z
+
+    Zero test failures across ~280 executed tests. No retries needed, so BO3 is trivially satisfied. No product defects.
 issues:
 - issue: |
     Found 3 missed CVE tracker bugs in shipments
