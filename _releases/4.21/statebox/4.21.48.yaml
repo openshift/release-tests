@@ -1,7 +1,7 @@
 schema_version: '1.0'
 release: 4.21.48
 created_at: '2026-12-17T17:00:15Z'
-updated_at: '2026-12-18T05:50:45Z'
+updated_at: '2026-12-18T05:51:03Z'
 metadata:
   jira_ticket: ART-27633
   advisory_ids:
@@ -158,3 +158,14 @@ issues:
   blocker: true
   related_tasks:
   - stage-testing
+- issue: |-
+    RHCOS advisory 179735 has a blocking security alert: 'erratum_tracker_has_no_flaws' - "Tracker OCPBUGS-128553 has no associated flaws."
+
+    Found by check-rhcos-security-alerts (Errata security_alerts API). Non-blocking for the QE pipeline but requires follow-up: email secalert@redhat.com to get the flaw association added, or have the tracker dropped from the advisory if it is not a security fix.
+
+    Also present (non-blocking): erratum_missing_notes_link.
+  reported_at: '2026-12-18T05:51:03Z'
+  resolved: false
+  resolution: null
+  blocker: false
+  related_tasks: []
