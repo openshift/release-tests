@@ -7,6 +7,31 @@ from oar.image_consistency_check.shipment import Shipment, ShipmentComponent
 
 class TestImageConsistencyCheckShipment(unittest.TestCase):
 
+    @patch.dict('os.environ', {'GITLAB_TOKEN': 'test-token'})
+    @patch('oar.image_consistency_check.shipment.Gitlab')
+    def test_version_from_shipment_title(self, mock_gitlab):
+        mr = mock_gitlab.return_value.projects.get.return_value.mergerequests.get.return_value
+        for title, expected in [
+            ("Shipment for 4.18.51", "4.18.51"),
+            (" Draft: Shipment for 4.18.51 (ship date: 2026-Dec-17) ", "4.18.51"),
+            ("Shipment for OCP 4.19.1 extra text", "4.19.1"),
+            ("Shipment for ocp 4.18.51", "4.18.51"),
+            ("Draft: Shipment for OCP 5.0.0-rc.6 (ship date: 2026-Dec-17)", "5.0.0-rc.6"),
+            ("Shipment for Ocp 5.0.0-ec.2", "5.0.0-ec.2"),
+        ]:
+            with self.subTest(title=title):
+                mr.title = title
+                self.assertEqual(Shipment(123).version, expected)
+
+        for title in [
+            "Shipment for logging 6.5.2",
+            "Shipment for logging 6.5.2 (was: Shipment for OCP 4.19.1)",
+        ]:
+            with self.subTest(title=title):
+                mr.title = title
+                with self.assertRaisesRegex(ValueError, "Invalid shipment MR title"):
+                    Shipment(123)
+
     @patch.dict('os.environ', {'GITLAB_TOKEN': ''}, clear=True)
     @patch('oar.image_consistency_check.shipment.Gitlab')
     def test_get_gitlab_token_missing(self, mock_gitlab):
