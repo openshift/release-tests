@@ -110,7 +110,25 @@
           "jobStartTime": "2026-12-21T19:38:05Z",
           "jobID": "3499b201-9f23-4fc7-a54d-a105fbf94897",
           "jobURL": "https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.23-automated-release-azure-ipi-fips-f999/2135097573503930368",
-          "jobState": "pending"
+          "jobState": "failure",
+          "jobCompletionTime": "2026-12-21T22:45:22Z",
+          "testResultSummary": {
+            "openshift-extended-test": {
+              "total": 102,
+              "failures": 1,
+              "errors": 0,
+              "skipped": 35,
+              "failingScenarios": [
+                "[sig-operators] OLM v1 oprun should Author:kuiwang-LEVEL0-ROSA-OSD_CCS-ARO-ConnectedOnly-NonHyperShiftHOST-OSD_CCS-Medium-75492-cluster extension can not be installed with wrong sa or insufficient permission sa"
+              ]
+            },
+            "openshift-extended-test-supplementary": {
+              "total": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          }
         },
         {
           "jobStartTime": "2026-12-21T19:38:25Z",
@@ -153,7 +171,26 @@
           "jobStartTime": "2026-12-21T19:39:08Z",
           "jobID": "bb81d28d-fb73-44df-8b8f-91e30a812764",
           "jobURL": "https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.23-automated-release-gcp-ipi-f999/2135097757394800640",
-          "jobState": "pending"
+          "jobState": "failure",
+          "jobCompletionTime": "2026-12-21T22:42:56Z",
+          "testResultSummary": {
+            "openshift-extended-test": {
+              "total": 102,
+              "failures": 2,
+              "errors": 0,
+              "skipped": 32,
+              "failingScenarios": [
+                "[sig-operators] OLM v1 opeco should Author:xzha-LEVEL0-ROSA-OSD_CCS-ARO-ConnectedOnly-NonHyperShiftHOST-High-74948-catalog offer the operator content through https server",
+                "[sig-operators] OLM v1 oprun should Author:kuiwang-LEVEL0-ROSA-OSD_CCS-ARO-ConnectedOnly-NonHyperShiftHOST-OSD_CCS-Medium-75492-cluster extension can not be installed with wrong sa or insufficient permission sa"
+              ]
+            },
+            "openshift-extended-test-supplementary": {
+              "total": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          }
         },
         {
           "jobStartTime": "2026-12-21T19:39:13Z",
@@ -229,5 +266,7 @@
     "phase": "Accepted",
     "pullSpec": "registry.ci.openshift.org/ocp/release:4.23.0-0.nightly-2026-12-21-110335",
     "downloadURL": "https://openshift-release-artifacts.apps.ci.l2s4.p1.openshiftapps.com/4.23.0-0.nightly-2026-12-21-110335"
-  }
+  },
+  "aggregated": true,
+  "accepted": false
 }
