@@ -68,13 +68,58 @@
           "jobStartTime": "2027-01-02T00:37:00Z",
           "jobID": "6db74001-f385-4a6d-b0eb-1bcb9f9d7e99",
           "jobURL": "https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-azure-ipi-fips-f999/2139158987516416000",
-          "jobState": "pending"
+          "jobState": "success",
+          "jobCompletionTime": "2027-01-02T03:25:09Z",
+          "testResultSummary": {
+            "openshift-extended-test": {
+              "total": 113,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 32
+            },
+            "cucushift-e2e": {
+              "total": 20,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "openshift-extended-test-supplementary": {
+              "total": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          }
         },
         {
           "jobStartTime": "2027-01-02T00:37:05Z",
           "jobID": "b4f5f1d5-ab75-479e-8c78-9f5c72777c1c",
           "jobURL": "https://qe-private-deck-ci.apps.master.ci.devcluster.openshift.com/view/gs/qe-private-deck/logs/periodic-ci-openshift-openshift-tests-private-release-4.22-automated-release-azure-ipi-fips-f999/2139159008836063232",
-          "jobState": "pending"
+          "jobState": "failure",
+          "jobCompletionTime": "2027-01-02T03:46:35Z",
+          "testResultSummary": {
+            "openshift-extended-test": {
+              "total": 113,
+              "failures": 1,
+              "errors": 0,
+              "skipped": 33,
+              "failingScenarios": [
+                "[sig-operators] OLM v1 opeco should Author:xzha-LEVEL0-ROSA-OSD_CCS-ARO-ConnectedOnly-NonHyperShiftHOST-High-74948-catalog offer the operator content through https server"
+              ]
+            },
+            "cucushift-e2e": {
+              "total": 20,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            },
+            "openshift-extended-test-supplementary": {
+              "total": 1,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0
+            }
+          }
         }
       ]
     },
@@ -156,5 +201,7 @@
     "phase": "Accepted",
     "pullSpec": "registry.ci.openshift.org/ocp/release:4.22.0-0.nightly-2027-01-01-094255",
     "downloadURL": "https://openshift-release-artifacts.apps.ci.l2s4.p1.openshiftapps.com/4.22.0-0.nightly-2027-01-01-094255"
-  }
+  },
+  "aggregated": true,
+  "accepted": false
 }
